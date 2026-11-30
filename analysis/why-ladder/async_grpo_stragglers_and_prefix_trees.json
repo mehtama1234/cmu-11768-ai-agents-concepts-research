@@ -1,0 +1,66 @@
+{
+  "id": "course_concept:async_grpo_stragglers_and_prefix_trees",
+  "title": "Async Producer-Consumer RL, Straggler Rollouts, and Prefix Trees",
+  "kind": "course_concept",
+  "theme": "Agentic RL Algorithms & Systems",
+  "sessions": [
+    "L12",
+    "A3"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-12-rl-systems.txt",
+    "sha256": "5e34e9b7aca64dbc1696e2f0c940ee61a258fcf4602b77096cdb6004958bf4fc",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Instead of pausing all GPUs at a synchronous barrier until the single longest agent rollout finishes, async RL overlaps rollout generation with weight updates (bounded by staleness checks and importance weighting) and packs shared multi-turn rollout prefixes into prefix trees.",
+    "why_it_helps": "Overlapping generation and updates eliminates GPU idle time caused by heavy-tailed straggler episodes, while prefix trees compute shared prompt stems once across a whole group of rollouts.",
+    "why_that_matters": "Agent rollouts have extreme length variance (quick failures vs. 50-turn debugging loops): our local lab shows synchronous barriers leave GPUs busy only 29.0% of the time under stragglers vs. 92.4% with async overlap, and Lecture 12 cites up to 9.43x rollout compression via prefix trees (`AReaL-DTA` / `ZoRRo`).",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A restaurant kitchen sends finished plates to tables as soon as each order is ready instead of holding seven salads under a heat lamp while waiting for one slow well-done steak.",
+    "disproof_test": "If all agent rollouts finished in identical wall-clock time, or if stale off-policy rollouts without importance weighting never degraded training stability, async overlap and staleness corrections would be unnecessary."
+  },
+  "mml": {
+    "question_and_purpose": "Why do expensive training computers sit mostly idle during agent practice, and what breaks when you stop making them wait?",
+    "everyday_words": [
+      "wait",
+      "slow",
+      "idle",
+      "stale",
+      "adjust"
+    ],
+    "layer_1_plain_answer": "Some agent tasks finish in two seconds while one slow task takes twenty. Making every worker wait for the slowest run leaves most computers idle. Running updates without waiting keeps machines busy, but older runs turn stale and need a weight adjust so learning stays steady.",
+    "answer_changing_condition": "If runs grow too stale before they are used—or if you skip the staleness adjustment—the updates push the model in the wrong direction and training collapses.",
+    "familiar_situation": "An assembly line with a small buffer between stations so a brief jam at one station does not freeze the entire factory, while expired parts are discarded.",
+    "what_analogy_does_not_preserve": "Factory parts do not change their own probability distribution when the machine updates, whereas in RL a stale rollout was sampled from an older policy and biases the gradient unless importance-weighted or dropped.",
+    "transfer": {
+      "unfamiliar_puzzle": "A lab switches from synchronous to asynchronous RL to fix 30% GPU utilization. Utilization hits 90%, but reward collapses after 100 steps with max staleness set to 16 and importance weighting off. What two levers fix it?",
+      "same_mechanism_note": "Both trade waiting_or_movement against off-policy drift: async removes barrier idle time, but requires bounded staleness and importance-weighting correction."
+    },
+    "rubric": {
+      "strong": "Recommends tightening the max staleness bound (e.g., <=4 steps) and enabling off-policy importance weighting (or clipping) to correct for policy lag between sampler and trainer.",
+      "partial": "Suggests reverting to synchronous training or lowering the learning rate without addressing staleness bounds and importance weighting.",
+      "misconception": "Assumes all completed rollouts are equally valid for policy gradient updates regardless of which checkpoint generated them."
+    },
+    "precise_terms": [
+      {
+        "term": "Asynchronous Producer-Consumer GRPO",
+        "plain_meaning": "Decoupling rollout workers from the trainer loop so GPUs stay utilized despite heavy-tailed straggler episodes."
+      },
+      {
+        "term": "Prefix-Tree Packing (AReaL-DTA / ZoRRo)",
+        "plain_meaning": "Merging shared prefixes across a group of multi-turn rollouts into a tree so redundant context attention is computed once."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L12 slides (lecture-12-rl-systems.txt): Prefix trees compress multi-turn tau^2-bench rollouts 9.43x (AReaL-DTA / ZoRRo); overlapping inference and weight updates removes straggler idle time but requires staleness/off-policy corrections.",
+        "A3 ASSIGNMENT.md (`scottyrl/train/async_grpo.py`): Controlled ablations `p43_number_search_async_stale4_iw` vs. `p43_number_search_async_stale4_noiw`."
+      ],
+      "evidence_boundaries": "The local lab models synthetic heavy-tailed rollout durations; actual GPU utilization depends on hardware topology, weight-sync bandwidth, and environment latency.",
+      "verification_script": "experiments/run_all.py"
+    }
+  }
+}

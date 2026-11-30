@@ -1,0 +1,64 @@
+{
+  "id": "course_concept:computer_use_gui_grounding",
+  "title": "Computer Use Agents: Visual Grounding vs. Structured UI State",
+  "kind": "course_concept",
+  "theme": "Vertical Agent Domains & SFT",
+  "sessions": [
+    "L7"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-07-computer-use-agents.txt",
+    "sha256": "3d755a216dcad5d995fd9d72378b873e776318190e7e9a4f24db70356737dc96",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Computer-use agents perceive live screens via pixels, accessibility trees, or DOM structures and act through low-level mouse/keyboard coordinates or semantic UI selectors inside sandboxed desktops.",
+    "why_it_helps": "Combining visual screenshots with structured accessibility or DOM trees resolves elements that lack text labels while keeping exact click coordinates tied to what is actually rendered on screen.",
+    "why_that_matters": "Real desktop and web apps rarely expose clean APIs; the core bottleneck is missing or ambiguous state information between what the user sees and what the agent clicks.",
+    "fundamental_limit": "information",
+    "simple_picture": "Trying to help a friend fix settings over the phone: reading a messy menu list alone misses icons, while seeing a blurry photo alone hides which button is disabled—having both makes every click clear.",
+    "disproof_test": "If pixel-only clicking achieved 100% coordinate precision across screen resolutions and dynamic popups without accessibility metadata, hybrid grounding would offer no gain."
+  },
+  "mml": {
+    "question_and_purpose": "Why can an assistant that writes great code still miss a simple button on a web page?",
+    "everyday_words": [
+      "screen",
+      "button",
+      "place",
+      "blind",
+      "click"
+    ],
+    "layer_1_plain_answer": "Code has clean text names, while a live screen mixes unlabeled icons, popups, and shifting layouts. If the helper guesses a button's place from text alone, it clicks blind. Pairing the picture of the screen with the page's hidden structure shows both where the button sits and whether it works.",
+    "answer_changing_condition": "When a clean API or command-line tool already exists for the app, clicking pixels is slower and more fragile than calling the API directly.",
+    "familiar_situation": "Navigating an unfamiliar TV remote in the dark versus turning on a lamp while reading the button legend.",
+    "what_analogy_does_not_preserve": "A physical remote never rearranges its buttons mid-press, whereas dynamic web pages shift coordinates as banners load, causing delayed clicks to hit the wrong target.",
+    "transfer": {
+      "unfamiliar_puzzle": "A browser agent automates expense approvals by clicking hardcoded `(x, y)` coordinates from a 1080p screenshot. When a cookie banner appears, it clicks 'Approve All' instead of 'Close'. What caused this?",
+      "same_mechanism_note": "Both hit the information limit: raw coordinates without semantic element grounding or post-render verification break whenever layout state shifts."
+    },
+    "rubric": {
+      "strong": "Identifies brittle coordinate grounding under layout shift, recommends binding actions to semantic DOM/accessibility elements (or APIs) plus pre-action verification for high-stakes clicks.",
+      "partial": "Suggests dismissing cookie banners first without fixing the underlying coordinate fragility.",
+      "misconception": "Assumes higher-resolution screenshots alone prevent misclicks on dynamic pages."
+    },
+    "precise_terms": [
+      {
+        "term": "Computer Use Agent (CUA)",
+        "plain_meaning": "An agent operating arbitrary software through GUI observations (screenshots/accessibility trees) and mouse/keyboard actions."
+      },
+      {
+        "term": "GUI Grounding",
+        "plain_meaning": "Mapping a natural-language intent ('click Submit') to the exact active screen coordinates or UI element handle."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L7 slides (lecture-07-computer-use-agents.txt, JY Koh, 94 pages): Observe-Reason-Act loop for CUAs, pixel vs. accessibility/DOM observations, grounding failure modes."
+      ],
+      "evidence_boundaries": "Accessibility trees are incomplete on canvas-rendered apps and games, where visual grounding remains mandatory.",
+      "verification_script": "none"
+    }
+  }
+}

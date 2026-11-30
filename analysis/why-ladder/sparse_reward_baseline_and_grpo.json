@@ -1,0 +1,67 @@
+{
+  "id": "course_concept:sparse_reward_baseline_and_grpo",
+  "title": "Sparse Multi-Turn Rewards, Baselines, and Group-Relative Advantages",
+  "kind": "course_concept",
+  "theme": "Agentic RL Algorithms & Systems",
+  "sessions": [
+    "L9",
+    "L11",
+    "A3"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-09-rl-basics.txt",
+    "sha256": "26f3ef8fade30eb6aeee3200262462187f63a73529c3d1492f7d4bf7a216ab28",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Instead of scaling policy gradients by raw binary 0/1 episode rewards (which give zero learning signal on failed rollouts), group-relative RL samples multiple rollouts per task and centers each reward against the group mean.",
+    "why_it_helps": "Centering against the group mean turns failed rollouts on solvable tasks into negative advantages (pushing bad moves down) and prevents easy tasks that succeed 95% of the time from overwhelming updates on hard tasks.",
+    "why_that_matters": "Sparse binary task outcomes give noisy, uninformative gradients when uncentered; group-relative baselines extract both positive and negative directional signal from the same binary verifier without training a separate critic network.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Comparing eight runners on the same hilly track against that track's average time instead of giving a trophy to everyone who finishes and ignoring anyone who trips.",
+    "disproof_test": "If raw 0/1 REINFORCE without a baseline learned at the same speed and stability as group-centered GRPO on Number Search and TextCraft-Synth, or if tasks with 0% or 100% group pass rate still produced non-zero group-relative gradients, the baseline explanation would fail."
+  },
+  "mml": {
+    "question_and_purpose": "If a helper gets 1 point for winning and 0 for failing, why does naive score-weighted practice never teach it to avoid bad moves?",
+    "everyday_words": [
+      "score",
+      "average",
+      "group",
+      "push",
+      "flat"
+    ],
+    "layer_1_plain_answer": "Multiplying a bad move by a zero score leaves the update flat, so the helper never learns to push bad moves down. Run a small group of tries on the same puzzle and compare each score to the group average. Now winners get pushed up and losers get pushed down.",
+    "answer_changing_condition": "If every try in the group fails or every try succeeds, the group average equals every score and the update goes flat again.",
+    "familiar_situation": "Grading a quiz on a curve within the same problem set so a tough question rewards anyone who beats the class average.",
+    "what_analogy_does_not_preserve": "A teacher can still read a student's work when the whole class scores zero, whereas group-relative RL gets zero gradient on all-fail prompts unless curriculum or hints bridge the gap.",
+    "transfer": {
+      "unfamiliar_puzzle": "A team runs group-relative RL with group size G=8 on a benchmark where the base model solves 0% of hard tasks. Training loss stays near zero for 500 steps. Why?",
+      "same_mechanism_note": "Both hit the incentive_or_proxy_gap / zero-variance limit: when all G rollouts receive reward 0, every centered advantage is identically 0, producing zero gradient."
+    },
+    "rubric": {
+      "strong": "Explains that identical rewards across all G rollouts yield zero centered advantage and zero gradient, and recommends easier curriculum tasks, SFT warm-start, or dense partial rewards.",
+      "partial": "Notes the tasks are too hard for the base model without connecting it to zero variance in group-relative advantages.",
+      "misconception": "Assumes increasing the learning rate will force the model to learn from all-zero batches."
+    },
+    "precise_terms": [
+      {
+        "term": "REINFORCE vs. GRPO Advantage",
+        "plain_meaning": "Replacing raw episode reward with group-centered (and optionally normalized) advantage across G rollouts of the same prompt."
+      },
+      {
+        "term": "Sparse Binary Outcome Reward",
+        "plain_meaning": "Giving 1 only when the entire multi-turn episode succeeds and 0 otherwise, as in Number Search and TextCraft-Synth."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L9 slides (lecture-09-rl-basics.txt) & L11 slides (lecture-11-rl-advanced.txt): Number Search running example, zero-update failure of raw 0/1 REINFORCE, baseline shifting, and GRPO.",
+        "A3 ASSIGNMENT.md (`scottyrl/advantages.py`): Students implement REINFORCE vs. GRPO and run controlled ablations (`p2a_number_search_reinforce` vs. `p2b_number_search_grpo`, `g=2` vs. `g=8`)."
+      ],
+      "evidence_boundaries": "Group-relative advantages eliminate the critic model's memory footprint but still assign uniform credit across all turns in a long trajectory unless combined with turn-level credit methods.",
+      "verification_script": "experiments/run_all.py"
+    }
+  }
+}

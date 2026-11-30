@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Progressive-Disclosure Skills, Episodic Memory, and Skill Induction · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L4</span><span class="pill pill-accent">A1</span><span class="pill">sample_support</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Progressive-Disclosure Skills, Episodic Memory, and Skill Induction</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> Why does giving a helper twenty detailed how-to guides at once often make it perform worse than giving it a short menu?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">menu</span><span class="pill">guide</span><span class="pill">clutter</span><span class="pill">focus</span><span class="pill">habit</span></div>
+        <p>Stuffing twenty full guides into view creates clutter that crowds out the helper&#x27;s focus and overrides good habits. Show a short menu of titles first, then open one full guide only when the job matches it.</p>
+        <p><strong>What changes the answer:</strong> A guide only helps when it matches the job closely; a vague or mismatched guide can push the helper off a working path.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Agents store reusable task workflows in modular skill files (`SKILL.md`), show only short names and descriptions in the base prompt (progressive disclosure), load the full guide only when invoked, and induce new skills from verified past trajectories.</li>
+          <li><strong>Why it helps:</strong> Hiding unused skill bodies keeps the active prompt short and focused on the current task, while reusing verified past routines avoids rediscovering multi-step procedures from scratch.</li>
+          <li><strong>Why that matters (sample_support):</strong> Prompt space and task examples are scarce: in Lecture 4&#x27;s SkillsBench data, focused skills lifted average pass rate from 33.9% to 50.5%, but piling on 4 or more skills reduced gains and hurt on 13 of 87 tasks by displacing better default habits; our local lab shows progressive disclosure cuts 20-skill prompt overhead by 89.6%.</li>
+          <li><strong>Simple picture:</strong> A mechanic keeps a clean wall index of repair manuals and pulls down only the brake manual when fixing brakes, instead of taping twenty full manuals onto the windshield.</li>
+          <li><strong>Disproof test:</strong> If dumping every available manual into the base prompt never degraded task success or raised token cost, or if induced skills never hurt on any task family, progressive disclosure and skill auditing would be unnecessary.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> A cook consulting a table of contents and opening one recipe page rather than spreading fifteen open cookbooks across the cutting board.</p>
+        <p><strong>What the analogy does not preserve:</strong> A human cook knows when to ignore a bad recipe halfway through, whereas a language model conditioned on loaded skill text can rigidly follow an outdated rule even when the repo contradicts it.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A support team auto-injects all 30 company troubleshooting playbooks into every ticket prompt. Ticket resolution drops and costs jump. How should they restructure the playbooks?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit sample_support and prompt clutter: progressive disclosure exposes compact triggers first and loads full instructions on demand, paired with evaluation to prune harmful playbooks.</p>
+            <ul>
+              <li><strong>Strong:</strong> Replaces eager injection with a compact name+description index loaded on demand, keeps skills focused (1-3 per task), and audits pass rates to remove playbooks that hurt default behavior.</li>
+              <li><strong>Partial:</strong> Suggests shortening the playbooks or retrieving fewer, without mentioning on-demand loading or measuring whether individual playbooks hurt.</li>
+              <li><strong>Misconception:</strong> Assumes more instructions in context always produce strictly higher task accuracy.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Progressive Disclosure (`SKILL.md`)</strong>: Exposing only YAML name/description metadata in the system prompt and loading the full skill instructions via `invoke_skill` when needed.</li><li><strong>Skill Induction (Voyager / Stitch / LILO)</strong>: Automatically extracting reusable parameterized routines or functions from verified past trajectories.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-04-memory-and-skills.txt</code> (SHA-256: <code>045bae03eb39eaea…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L4 slides (lecture-04-memory-and-skills.txt): SkillsBench raises avg pass rate 33.9% -&gt; 50.5%; tasks with 1-3 skills gain more than &gt;=4 skills; skills hurt on 13/87 tasks.</li><li>A1 ASSIGNMENT.md Part 1.4: Discover SKILL.md per directory, parse YAML frontmatter, expose name+description only until invoke_skill is called.</li></ul>
+        <p><strong>Evidence boundaries:</strong> SkillsBench results come from its 87-task suite; whether a specific self-induced skill helps depends on verifier quality and task repetition.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "id": "course_concept:progressive_disclosure_skills_and_induction",
+  "title": "Progressive-Disclosure Skills, Episodic Memory, and Skill Induction",
+  "kind": "course_concept",
+  "theme": "Memory, Skills & Grounded Planning",
+  "sessions": [
+    "L4",
+    "A1"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-04-memory-and-skills.txt",
+    "sha256": "045bae03eb39eaeaf6bc7ec7f51ba78ccd14b9bf4c3abfe1befdda4f33bd064b",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Agents store reusable task workflows in modular skill files (`SKILL.md`), show only short names and descriptions in the base prompt (progressive disclosure), load the full guide only when invoked, and induce new skills from verified past trajectories.",
+    "why_it_helps": "Hiding unused skill bodies keeps the active prompt short and focused on the current task, while reusing verified past routines avoids rediscovering multi-step procedures from scratch.",
+    "why_that_matters": "Prompt space and task examples are scarce: in Lecture 4's SkillsBench data, focused skills lifted average pass rate from 33.9% to 50.5%, but piling on 4 or more skills reduced gains and hurt on 13 of 87 tasks by displacing better default habits; our local lab shows progressive disclosure cuts 20-skill prompt overhead by 89.6%.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A mechanic keeps a clean wall index of repair manuals and pulls down only the brake manual when fixing brakes, instead of taping twenty full manuals onto the windshield.",
+    "disproof_test": "If dumping every available manual into the base prompt never degraded task success or raised token cost, or if induced skills never hurt on any task family, progressive disclosure and skill auditing would be unnecessary."
+  },
+  "mml": {
+    "question_and_purpose": "Why does giving a helper twenty detailed how-to guides at once often make it perform worse than giving it a short menu?",
+    "everyday_words": [
+      "menu",
+      "guide",
+      "clutter",
+      "focus",
+      "habit"
+    ],
+    "layer_1_plain_answer": "Stuffing twenty full guides into view creates clutter that crowds out the helper's focus and overrides good habits. Show a short menu of titles first, then open one full guide only when the job matches it.",
+    "answer_changing_condition": "A guide only helps when it matches the job closely; a vague or mismatched guide can push the helper off a working path.",
+    "familiar_situation": "A cook consulting a table of contents and opening one recipe page rather than spreading fifteen open cookbooks across the cutting board.",
+    "what_analogy_does_not_preserve": "A human cook knows when to ignore a bad recipe halfway through, whereas a language model conditioned on loaded skill text can rigidly follow an outdated rule even when the repo contradicts it.",
+    "transfer": {
+      "unfamiliar_puzzle": "A support team auto-injects all 30 company troubleshooting playbooks into every ticket prompt. Ticket resolution drops and costs jump. How should they restructure the playbooks?",
+      "same_mechanism_note": "Both hit sample_support and prompt clutter: progressive disclosure exposes compact triggers first and loads full instructions on demand, paired with evaluation to prune harmful playbooks."
+    },
+    "rubric": {
+      "strong": "Replaces eager injection with a compact name+description index loaded on demand, keeps skills focused (1-3 per task), and audits pass rates to remove playbooks that hurt default behavior.",
+      "partial": "Suggests shortening the playbooks or retrieving fewer, without mentioning on-demand loading or measuring whether individual playbooks hurt.",
+      "misconception": "Assumes more instructions in context always produce strictly higher task accuracy."
+    },
+    "precise_terms": [
+      {
+        "term": "Progressive Disclosure (`SKILL.md`)",
+        "plain_meaning": "Exposing only YAML name/description metadata in the system prompt and loading the full skill instructions via `invoke_skill` when needed."
+      },
+      {
+        "term": "Skill Induction (Voyager / Stitch / LILO)",
+        "plain_meaning": "Automatically extracting reusable parameterized routines or functions from verified past trajectories."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L4 slides (lecture-04-memory-and-skills.txt): SkillsBench raises avg pass rate 33.9% -> 50.5%; tasks with 1-3 skills gain more than >=4 skills; skills hurt on 13/87 tasks.",
+        "A1 ASSIGNMENT.md Part 1.4: Discover SKILL.md per directory, parse YAML frontmatter, expose name+description only until invoke_skill is called."
+      ],
+      "evidence_boundaries": "SkillsBench results come from its 87-task suite; whether a specific self-induced skill helps depends on verifier quality and task repetition.",
+      "verification_script": "experiments/run_all.py"
+    }
+  }
+}

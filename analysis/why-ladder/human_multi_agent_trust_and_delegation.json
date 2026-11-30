@@ -1,0 +1,68 @@
+{
+  "id": "course_concept:human_multi_agent_trust_and_delegation",
+  "title": "Trust, Verification Asymmetry, and Human/Multi-Agent Delegation",
+  "kind": "course_concept",
+  "theme": "Test-Time Search, Trust & Interaction",
+  "sessions": [
+    "L17",
+    "L18",
+    "L19",
+    "L22"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/2026-11-19-karthik-narasimhan.txt",
+    "sha256": "ea859914c6bd4ac9ecbfbe78fb5a00d07f4da2ada19f58ea2ad8f4e549cb283a",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Human-agent and multi-agent designs treat verification—not generation—as the scarce bottleneck, adding explicit ambiguity clarification, calibrated trust signals, and bounded delegation handoffs rather than maximizing silent autonomy.",
+    "why_it_helps": "Asking one clarifying question upfront prevents an agent from spending twenty turns building the wrong artifact, and exposing concise evidence lets humans verify outputs faster than re-doing the work themselves.",
+    "why_that_matters": "As Karthik Narasimhan emphasizes in Lecture 22 ('Generation is cheap'), when agents produce thousands of lines of code or reports cheaply, human review and shared grounding become the limiting factor for safe delegation.",
+    "fundamental_limit": "information",
+    "simple_picture": "A junior architect who sketches three quick options and asks about your budget before drafting a hundred blueprints saves weeks of wasted review.",
+    "disproof_test": "If users always specified 100% unambiguous goals on turn 1 and verifying a 2,000-line agent diff took zero human effort, clarification loops and trust calibration would add unnecessary friction."
+  },
+  "mml": {
+    "question_and_purpose": "Why does making an assistant generate work faster sometimes slow down the human team reviewing it?",
+    "everyday_words": [
+      "cheap",
+      "check",
+      "ask",
+      "trust",
+      "clear"
+    ],
+    "layer_1_plain_answer": "Generating drafts is now cheap, while checking whether a draft is right still takes scarce human attention. When a helper guesses on an unclear request and dumps a huge result, trust breaks down. Asking a quick question early and showing clear proof makes checking fast.",
+    "answer_changing_condition": "When an automated check can verify the output completely with zero human reading, maximum autonomy beats stopping to ask questions.",
+    "familiar_situation": "A coworker who emails a 40-page slide deck without checking the goal first versus one who sends a 5-line outline for a quick thumbs-up.",
+    "what_analogy_does_not_preserve": "A human coworker gradually learns your implicit preferences across months of shared context, whereas agents require explicit interaction protocols, memory, or preference updates to avoid asking the same question forever.",
+    "transfer": {
+      "unfamiliar_puzzle": "A team deploys coding agents that open 50 large pull requests a day. Merge velocity actually drops because senior engineers spend all day reviewing bloated diffs. What two changes restore velocity?",
+      "same_mechanism_note": "Both hit the information/verification bottleneck: cheap generation overwhelms human attention unless diffs are kept minimal, clarified upfront, and backed by automated verification evidence."
+    },
+    "rubric": {
+      "strong": "Identifies verification as the bottleneck ('generation is cheap'), recommends upfront plan/ambiguity clarification, smaller scoped diffs, and automated test/evidence bundles attached to every PR.",
+      "partial": "Suggests limiting how many PRs the agent opens without addressing automated verification or upfront clarification.",
+      "misconception": "Assumes generating more candidate PRs automatically increases engineering throughput."
+    },
+    "precise_terms": [
+      {
+        "term": "Generation-Verification Asymmetry",
+        "plain_meaning": "The gap between cheap LLM output generation and expensive human or formal verification of correctness."
+      },
+      {
+        "term": "Pragmatic Clarification & Calibrated Trust",
+        "plain_meaning": "Detecting underspecified human intent and surfacing uncertainty so delegation matches actual reliability."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L22 slides (2026-11-19-karthik-narasimhan.txt, 25 pages): 'How to Trust Your AI Agents' — 'Generation is cheap', verification and trust gap.",
+        "L17 (2026-10-27-zora-wang.txt), L18 (lecture-18-multi-agent-systems.txt), L19 (2026-11-10-valerie-chen.txt): Automation horizon doubling, multi-agent coordination tradeoffs, and human-AI ambiguity/collaboration."
+      ],
+      "evidence_boundaries": "Optimal autonomy vs. clarification frequency depends strongly on task stakes, user expertise, and whether deterministic automated verifiers exist.",
+      "verification_script": "none"
+    }
+  }
+}

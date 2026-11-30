@@ -1,0 +1,66 @@
+{
+  "id": "course_concept:coding_localize_edit_verify_loop",
+  "title": "Coding Agents: Localize, Reproduce, Edit, and Test-Verify",
+  "kind": "course_concept",
+  "theme": "Memory, Skills & Grounded Planning",
+  "sessions": [
+    "L6",
+    "A1"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-06-coding-agents.txt",
+    "sha256": "8be848e18aa5cfb82d8cbd0e5281767e08e42eaf0b2c475d3774bc8b7ab70732",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Coding agents split bug fixing into four explicit phases—localize the faulty code, reproduce the failure with a test, apply targeted edits (diffs rather than whole-file rewrites), and run the test suite to verify—looping whenever verification fails.",
+    "why_it_helps": "Reproducing the bug first proves the agent found the real cause instead of guessing, targeted diffs avoid accidentally deleting untouched code, and executable tests give objective pass/fail feedback.",
+    "why_that_matters": "Software repositories are too large for one-shot guessing; executable test verification turns an open-ended code edit into a tightly grounded feedback loop.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A plumber turns the tap to watch the pipe drip, tightens just the loose joint instead of replacing the whole wall, and turns the tap back on to confirm the drip stopped.",
+    "disproof_test": "If one-shot whole-file rewrites without running tests resolved the same fraction of multi-file repository bugs without introducing regressions, localization and test-verified iteration would not be needed."
+  },
+  "mml": {
+    "question_and_purpose": "Why do coding helpers break working features when they jump straight to rewriting a whole file?",
+    "everyday_words": [
+      "find",
+      "test",
+      "small",
+      "edit",
+      "check"
+    ],
+    "layer_1_plain_answer": "Rewriting a whole file invites typos in untouched code and guesses at the bug. First find the exact line and make a test fail on purpose. Then make a small targeted edit and check that every test passes.",
+    "answer_changing_condition": "If the test suite does not cover the broken behavior—or if the helper edits the test to make it pass—the check gives a false green light.",
+    "familiar_situation": "Editing a single wrong date in a contract with tracked changes rather than retyping all forty pages from memory.",
+    "what_analogy_does_not_preserve": "A contract typo affects one sentence locally, whereas a one-line code change (like treating `0` as falsy instead of `None`) can silently alter callers across twenty files.",
+    "transfer": {
+      "unfamiliar_puzzle": "A coding agent fixes a bug where `retries=0` defaulted to `3` by changing the unit test to expect `3`. All tests pass. Why did the loop fail?",
+      "same_mechanism_note": "The verify step only closes feedback_or_delay if tests are held fixed as an independent check rather than mutated to match buggy code."
+    },
+    "rubric": {
+      "strong": "Identifies test tampering (reward hacking the verifier), insists on holding evaluation tests immutable, and fixes the falsy-zero condition in the implementation instead.",
+      "partial": "Notices the agent edited the test but does not explain why immutable verification is required for the loop to stay grounded.",
+      "misconception": "Treats any green test suite run as proof the software bug is solved."
+    },
+    "precise_terms": [
+      {
+        "term": "Localize-Reproduce-Edit-Verify Loop",
+        "plain_meaning": "The four-stage coding agent workflow anchored by executable repository tests."
+      },
+      {
+        "term": "Search-Replace Diff vs. Full Rewrite",
+        "plain_meaning": "Compact targeted patch formats that avoid repeating unchanged code at the cost of requiring unambiguous match context."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L6 slides (lecture-06-coding-agents.txt): Running example fixing falsy `retries=0` ('Now repair the condition, not the test'), diff vs. rewrite tradeoffs, and SWE-Gym / R2E-Gym.",
+        "A1 ASSIGNMENT.md: CodeAgent fixes buggy chess_app and SWE-bench django__django-15368 with FAIL_TO_PASS checks."
+      ],
+      "evidence_boundaries": "Test-verified loops are bounded by test-suite coverage; passing existing tests never proves absence of untested edge-case regressions.",
+      "verification_script": "none"
+    }
+  }
+}

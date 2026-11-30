@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supervised Fine-Tuning on Agent Trajectories: Masking Observations · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L8</span><span class="pill">sample_support</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Supervised Fine-Tuning on Agent Trajectories: Masking Observations</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> When training a helper from saved transcripts, why must you hide the computer&#x27;s replies from the grading score?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">choice</span><span class="pill">reply</span><span class="pill">grade</span><span class="pill">copy</span><span class="pill">fake</span></div>
+        <p>In a saved session, the helper only controls its own choice, never the computer&#x27;s reply. If you grade the helper on predicting the reply, it wastes effort trying to copy random output and learns to fake replies. Grade only the helper&#x27;s own choices.</p>
+        <p><strong>What changes the answer:</strong> Even with clean grading, copying saved runs only teaches what is already in the examples; if the examples never show recovery from errors, the helper freezes when it goes off script.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> When fine-tuning an agent on recorded multi-turn trajectories, the training loss is computed only on the assistant&#x27;s own reasoning and action tokens while masking out all environment observation and tool-output tokens.</li>
+          <li><strong>Why it helps:</strong> Masking observation tokens stops the model from wasting capacity trying to predict unpredictable external outputs (like file contents or compiler errors) and focuses every gradient step on choosing the right next action.</li>
+          <li><strong>Why that matters (sample_support):</strong> Training examples are finite and expensive; imitating noisy environment text dilutes learning signal and teaches the model to hallucinate tool responses instead of waiting for real ones.</li>
+          <li><strong>Simple picture:</strong> A chess student studies grandmaster games by practicing only the grandmaster&#x27;s moves, not memorizing the opponent&#x27;s replies as if the student controlled both sides.</li>
+          <li><strong>Disproof test:</strong> If computing cross-entropy loss over raw tool-output logs produced higher real-environment solve rates and zero hallucinated tool outputs compared to action-only masking, observation masking would be unnecessary.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Rehearsing a play by memorizing only your own lines while reading your scene partner&#x27;s lines solely as cues.</p>
+        <p><strong>What the analogy does not preserve:</strong> In a play your partner&#x27;s lines are fixed, whereas in an agent environment small differences in your actions produce brand-new environment states not seen in the training transcripts (exposure bias).</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A team fine-tunes a coding model on 5,000 successful terminal logs without masking stdout. At deployment, the model starts typing fake &#x27;pytest: 12 passed&#x27; messages right after editing a file. Why?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit sample_support and loss-mask mismatch: unmasked observation tokens trained the model to generate environment outputs as if they were its own actions.</p>
+            <ul>
+              <li><strong>Strong:</strong> Explains that unmasked tool outputs trained the model to imitate stdout, recommends applying a strict action-only loss mask, and notes that SFT still needs error-recovery traces or RL for off-distribution states.</li>
+              <li><strong>Partial:</strong> Spots that stdout shouldn&#x27;t be generated and suggests post-processing stop tokens without fixing the training loss mask.</li>
+              <li><strong>Misconception:</strong> Thinks training on all tokens gives the model a better world model of terminal output for free.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Loss Masking on Agent Trajectories</strong>: Setting loss weight to 1 on assistant action/reasoning tokens and 0 on system, user, and tool-observation tokens.</li><li><strong>Rejection Sampling / Filtered SFT</strong>: Collecting candidate trajectories, keeping only verified successes, and fine-tuning on their masked action tokens.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-08-sft.txt</code> (SHA-256: <code>534fc5942b8b036c…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L8 slides (lecture-08-sft.txt, Yueqi Song, 49 pages): &#x27;A trajectory as recorded data&#x27;, action vs. observation token masking, and trajectory curation limits.</li><li>A3 ASSIGNMENT.md (`scottyrl/datagen.py`): Builds TokenSequence objects with explicit loss masks separating assistant tokens from environment observations.</li></ul>
+        <p><strong>Evidence boundaries:</strong> SFT with action masking teaches imitation of demonstrated paths but cannot easily learn from failed attempts or discover strategies absent from the demonstration dataset.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

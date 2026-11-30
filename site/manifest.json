@@ -1,0 +1,27 @@
+{
+  "course": "CMU 11-768: AI Agents (Fall 2026)",
+  "html_pages": 21,
+  "files": {
+    "concepts/affordance_grounded_planning.html": "6930785d0090a26a97fa4c53da6afab057ce372b239f0c6d903a8ef42dfa15d4",
+    "concepts/agent_frameworks_and_interface_shift.html": "116050ff48791625df478d656380a84f1f5f0bf4ba4caedc2bbb75f66fc472db",
+    "concepts/async_grpo_stragglers_and_prefix_trees.html": "d0cff1f73bece9657c9c93c3c5139b28e0445018dedcb38e4bb64e50b3a52044",
+    "concepts/coding_localize_edit_verify_loop.html": "ee5a78c4d8987ec478fe890896ded8d135c0452acbb92c0495f58e71fd7fe0d0",
+    "concepts/computer_use_gui_grounding.html": "64794c687ec3e61dc371bc71961463ca8548a68d0dc3243562992da9e64bdf1a",
+    "concepts/deep_research_retrieval_synthesis.html": "504456cf8adedb57a746ae7ef162da8430a167f2b398822e759a79f70bab05f3",
+    "concepts/harness_vs_weights_loop.html": "e177df2c806b704610e1b3ec8b053ea35df338f469ea69e2dc59d4c4ea432c90",
+    "concepts/human_multi_agent_trust_and_delegation.html": "458a7f948768d916db94c971ed6f4aa71ed7d9e0609378e99b0938db156ec40e",
+    "concepts/kv_cache_prefix_and_context_compaction.html": "c5bddacd74df0c34a1cb7ac2947d673f43df323d8f9b07f743c016ab09a4e289",
+    "concepts/pass_at_k_verifier_ceiling_and_harness_opt.html": "aefb70499ad07711c615001ead1ac8a61a493ae5d7f956b693637ecc15044ea6",
+    "concepts/progressive_disclosure_skills_and_induction.html": "6b9b771e1c58936e2997a835c6796938d71ff2b1870f00f4acf41edf36f58649",
+    "concepts/sandboxing_credentials_and_monitors.html": "045f04d5c14c34dcc534b6fc813ec3bed5ad00dee2228a0e6ce646bf9e134ace",
+    "concepts/sparse_reward_baseline_and_grpo.html": "e93872f38fd567ac214e4e69c15c408f1cba3689cbf300027ab78fe48148aadb",
+    "concepts/terminal_exclusion_macro_mcc_eval.html": "8701ebc6767f23da3d15149a29e08ee01eae355e47705283c2bcfd67f28a891b",
+    "concepts/tito_and_sequence_extension.html": "5d95c5a82de918204fa88e16ed45557e264968802b7f8e1c62645594f2af4072",
+    "concepts/tool_protocols_and_constrained_decoding.html": "657340d8af89847983c384a0ab97d5c99802fecb5d844ac8c022786222580eb2",
+    "concepts/trajectory_sft_action_masking.html": "8579d3db2922affefa1a74a17097c92f857eb4bf2e2201e6ecb233c5b13ab59c",
+    "concepts/tree_search_and_simulation_in_environments.html": "2a9123461185344cfcf8f1c1bd9555f88d0e013ff1418d47fc906c3e04d59cdc",
+    "index.html": "8aee71cd8fa3d035a69edde85877b6d03f240d94cc6eff79b361408885250a9d",
+    "labs.html": "bfabf88b130970eb5dbbb875afc579f489ce069466c86c0859ad84ee0bc1fad1",
+    "syllabus.html": "ab0f60002840125ca1d987affdf8d2ef1ae84b51ace2e45cc799c552b7770cb1"
+  }
+}

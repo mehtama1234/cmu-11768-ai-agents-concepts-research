@@ -1,0 +1,258 @@
+{
+  "course": "CMU 11-768: AI Agents (Fall 2026)",
+  "lab_count": 6,
+  "labs": {
+    "kv_prefix_and_compaction": {
+      "id": "kv_prefix_and_compaction",
+      "title": "KV-Cache Prefix Stability & 6k-Token Compaction (L3 / A1 Part 2)",
+      "metrics": {
+        "turns": 30,
+        "uncached_billable_tokens": 245250,
+        "stable_prefix_cached_billable_tokens": 37755,
+        "compacted_6k_billable_tokens": 30465,
+        "compaction_events": 3,
+        "cache_savings_pct": 84.6,
+        "compacted_savings_pct": 87.6,
+        "unpinned_constraint_survival_prob": 0.422,
+        "pinned_constraint_survival_prob": 1.0
+      },
+      "chart": {
+        "labels": [
+          "Prefix Broken (No Cache)",
+          "Stable Prefix (Cached)",
+          "6k Compaction + Cache"
+        ],
+        "values": [
+          245.2,
+          37.8,
+          30.5
+        ],
+        "unit": "k billable tokens"
+      }
+    },
+    "progressive_skills": {
+      "id": "progressive_skills",
+      "title": "Progressive Disclosure SKILL.md vs. Eager Injection (L4 / A1 Part 1.4)",
+      "metrics": {
+        "catalog_20_eager_tokens": 13000,
+        "catalog_20_progressive_tokens": 1350,
+        "catalog_20_reduction_pct": 89.6,
+        "rows": [
+          {
+            "catalog_size": 2,
+            "eager_prompt_tokens": 1300,
+            "progressive_prompt_tokens": 720,
+            "token_reduction_pct": 44.6
+          },
+          {
+            "catalog_size": 5,
+            "eager_prompt_tokens": 3250,
+            "progressive_prompt_tokens": 825,
+            "token_reduction_pct": 74.6
+          },
+          {
+            "catalog_size": 10,
+            "eager_prompt_tokens": 6500,
+            "progressive_prompt_tokens": 1000,
+            "token_reduction_pct": 84.6
+          },
+          {
+            "catalog_size": 20,
+            "eager_prompt_tokens": 13000,
+            "progressive_prompt_tokens": 1350,
+            "token_reduction_pct": 89.6
+          }
+        ]
+      },
+      "chart": {
+        "labels": [
+          "2 skills (Eager)",
+          "5 skills (Eager)",
+          "10 skills (Eager)",
+          "20 skills (Eager)",
+          "2 skills (Progressive)",
+          "5 skills (Progressive)",
+          "10 skills (Progressive)",
+          "20 skills (Progressive)"
+        ],
+        "values": [
+          1300,
+          3250,
+          6500,
+          13000,
+          720,
+          825,
+          1000,
+          1350
+        ],
+        "unit": "prompt tokens"
+      }
+    },
+    "eval_macro_mcc": {
+      "id": "eval_macro_mcc",
+      "title": "A2 Terminal-Exclusion Macro-MCC vs. Naive Accuracy (A2)",
+      "metrics": {
+        "n_runs": 200,
+        "rubber_stamp": {
+          "macro_mcc": 0.0,
+          "macro_accuracy": 0.781,
+          "per_family_mcc": {
+            "execution_failure": 0.0,
+            "wrong_data": 0.0,
+            "wrong_chart": 0.0,
+            "hard_to_read": 0.0
+          }
+        },
+        "noisy_vlm_baseline": {
+          "macro_mcc": 0.402,
+          "macro_accuracy": 0.79,
+          "per_family_mcc": {
+            "execution_failure": 0.164,
+            "wrong_data": 0.505,
+            "wrong_chart": 0.508,
+            "hard_to_read": 0.43
+          }
+        },
+        "grounded_validator": {
+          "macro_mcc": 0.778,
+          "macro_accuracy": 0.927,
+          "per_family_mcc": {
+            "execution_failure": 0.61,
+            "wrong_data": 0.863,
+            "wrong_chart": 0.865,
+            "hard_to_read": 0.776
+          }
+        }
+      },
+      "chart": {
+        "labels": [
+          "Rubber-Stamp (Acc)",
+          "Rubber-Stamp (MCC)",
+          "Noisy VLM (MCC)",
+          "Grounded (MCC)"
+        ],
+        "values": [
+          0.781,
+          0.0,
+          0.402,
+          0.778
+        ],
+        "unit": "score"
+      }
+    },
+    "tito_and_async_grpo": {
+      "id": "tito_and_async_grpo",
+      "title": "Sequence-Extension Stitching & Sync vs. Async GRPO Utilization (L12 / A3)",
+      "metrics": {
+        "turns": 12,
+        "stitched_tokens_processed": 6800,
+        "unstitched_tokens_processed": 48600,
+        "sequence_extension_speedup_x": 7.15,
+        "sync_gpu_utilization_pct": 25.4,
+        "async_gpu_utilization_pct": 92.4
+      },
+      "chart": {
+        "labels": [
+          "Sync GRPO Util (%)",
+          "Async GRPO Util (%)"
+        ],
+        "values": [
+          25.4,
+          92.4
+        ],
+        "unit": "% GPU utilization"
+      }
+    },
+    "pass_at_k_verifier_ceiling": {
+      "id": "pass_at_k_verifier_ceiling",
+      "title": "Repeated Sampling Pass@k vs. Verifier False-Positive Ceiling (L20)",
+      "metrics": {
+        "base_p": 0.2,
+        "verifier_true_accept_q": 0.9,
+        "verifier_false_accept_r": 0.15,
+        "asymptotic_verifier_ceiling": 0.6,
+        "rows": [
+          {
+            "k": 1,
+            "oracle_pass_at_k": 0.2,
+            "verifier_selected_acc": 0.18
+          },
+          {
+            "k": 4,
+            "oracle_pass_at_k": 0.59,
+            "verifier_selected_acc": 0.456
+          },
+          {
+            "k": 16,
+            "oracle_pass_at_k": 0.972,
+            "verifier_selected_acc": 0.598
+          },
+          {
+            "k": 64,
+            "oracle_pass_at_k": 1.0,
+            "verifier_selected_acc": 0.6
+          },
+          {
+            "k": 256,
+            "oracle_pass_at_k": 1.0,
+            "verifier_selected_acc": 0.6
+          }
+        ]
+      },
+      "chart": {
+        "labels": [
+          "k=1 Oracle",
+          "k=4 Oracle",
+          "k=16 Oracle",
+          "k=64 Oracle",
+          "k=256 Oracle",
+          "k=1 Verifier",
+          "k=4 Verifier",
+          "k=16 Verifier",
+          "k=64 Verifier",
+          "k=256 Verifier"
+        ],
+        "values": [
+          0.2,
+          0.59,
+          0.972,
+          1.0,
+          1.0,
+          0.18,
+          0.456,
+          0.598,
+          0.6,
+          0.6
+        ],
+        "unit": "solve rate"
+      }
+    },
+    "sandbox_and_monitor": {
+      "id": "sandbox_and_monitor",
+      "title": "Defense-in-Depth Containment Against Unsafe Tool Actions (L13 / L16)",
+      "metrics": {
+        "escape_rates": {
+          "No Sandbox, No Monitor": 1.0,
+          "Prompt-Only Guardrail": 0.38,
+          "Sandbox + Least-Privilege Creds": 0.09,
+          "Sandbox + Cred Isolation + Runtime Monitor": 0.015
+        }
+      },
+      "chart": {
+        "labels": [
+          "No Sandbox, No Monitor",
+          "Prompt-Only Guardrail",
+          "Sandbox + Least-Privilege Creds",
+          "Sandbox + Cred Isolation + Runtime Monitor"
+        ],
+        "values": [
+          100.0,
+          38.0,
+          9.0,
+          1.5
+        ],
+        "unit": "% unsafe escape rate"
+      }
+    }
+  }
+}

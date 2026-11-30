@@ -1,0 +1,439 @@
+--- PAGE 1 ---
+A G E N T I C  A I  |  L E C T U R E  1 4
+OpenHands
+Frameworks 1 · October 8, 2026
+1
+
+--- PAGE 2 ---
+Simple Frontend Demo
+2
+
+--- PAGE 3 ---
+Agent Canvas
+OpenHands Agent Canvas · Live demo ↗ 3
+
+--- PAGE 4 ---
+History
+4
+
+--- PAGE 5 ---
+Code completion
+Through 2023
+Copilot and early Cursor: code
+suggestions
+HumanEval: single functions,
+unit tests
+Human-led editing, execution,
+and checking
+A HumanEval-style task
+Input: a function speciﬁcation
+Output: a function implementation
+def has_close_elements(
+    numbers, threshold
+):
+    """Nearby number pairs"""
+    # Function completion
+Chen et al. · HumanEval GitHub Copilot · 2021 5
+
+--- PAGE 6 ---
+Repository-level evaluation
+October 2023 · SWE-bench
+Real issue + repository snapshot
+Patch + repository tests; diﬃcult early results
+Jimenez et al. · SWE-bench · Figure 1 6
+
+--- PAGE 7 ---
+Devin
+Cognition
+Introducing Devin, the first AI software engineer
+Introducing Devin, the first AI software engineer
+Watch on
+Cognition · Devin launch demo · March 12, 2024 ↗ 7
+
+--- PAGE 8 ---
+OpenDevin
+Frontend + agent + Docker sandbox · March 26, 2024
+Junyang Lin · Original callout ↗ Graham Neubig · Early frontend ↗ 8
+
+--- PAGE 9 ---
+Early coding agents
+April 2024
+SWE-agent
+File search, code edits, ﬁx
+veriﬁcation
+May 2024
+OpenDevin CodeAct 1.0
+Code execution, terminal
+commands, feedback
+Agent‒computer interfaces as a research topic
+SWE-agent · April 2 release CodeAct 1.0 · May 7 announcement 9
+
+--- PAGE 10 ---
+Benchmark progress
+2025
+Better models
+Reasoning, code editing, tool use
+Better agent systems
+Tools, test environments, context,
+recovery
+Benchmark performance: model + agent system
+Wang et al. · OpenHands Software Agent SDK · §5 10
+
+--- PAGE 11 ---
+Deployment
+2026
+Longer runs, interruptions, parallel tasks
+Progress visibility and result inspection
+Repeatable workﬂows, scoped access, veriﬁcation
+OpenHands SDK Neubig · Fujitsu talk · September 2026 11
+
+--- PAGE 12 ---
+The OpenHands
+Software Agent SDK
+12
+
+--- PAGE 13 ---
+Batteries included, but flexible
+Ready-to-use agent
+Models, tools, state, workspaces
+Customizable components
+Model choice, new tools,
+instructions, deployment
+Shared foundation for GUI, CLI, and integrations
+OpenHands Software Agent SDK · Browse the examples ↗ 13
+
+--- PAGE 14 ---
+Model and tools
+Model choice
+Terminal, editor, task
+tracker
+Reusable agent
+conﬁguration
+llm = LLM(
+    model=os.getenv("LLM_MODEL", "gpt-5.5"),
+    api_key=os.getenv("LLM_API_KEY"),
+)
+agent = Agent(
+    llm=llm,
+    tools=[
+        Tool(name=TerminalTool.name),
+        Tool(name=FileEditorTool.name),
+        Tool(name=TaskTrackerTool.name),
+    ],
+)
+Hello-world example · Browse the full source ↗ 14
+
+--- PAGE 15 ---
+Conversation
+Workspace: ﬁles and execution
+Conversation: task, actions, observations
+Run: action‒observation loop
+cwd = os.getcwd()
+conversation = Conversation(agent=agent, workspace=cwd)
+conversation.send_message(
+    "3 project facts in FACTS.txt"
+)
+conversation.run()
+Hello-world example · Browse the full source ↗ 15
+
+--- PAGE 16 ---
+Custom tools
+Action: typed input
+Executor: search
+implementation
+Observation: model-
+readable result
+class GrepAction(Action):
+    pattern: str = Field(
+        description="Regex to search for"
+    )
+    path: str = Field(default=".")
+class GrepObservation(Observation):
+    matches: list[str] = Field(
+        default_factory=list
+    )
+Custom grep tool · Browse the full source ↗ 16
+
+--- PAGE 17 ---
+Conversation persistence
+Saved events and conversation state
+Restoration: same ID and storage
+Workspace persistence: a separate concern
+conversation = Conversation(
+    agent=agent,
+    workspace=cwd,
+    persistence_dir="./.conversations",
+    conversation_id=conversation_id,
+)
+Persistence example · Browse the full source ↗ 17
+
+--- PAGE 18 ---
+Context management
+Older events → summary
+Original instructions + recent work
+Potential detail loss; ﬁles and tests as evidence
+condenser = LLMSummarizingCondenser(
+    llm=llm.model_copy(update={"usage_id": "condenser"}),
+    max_size=10,
+    keep_first=2,
+)
+agent = Agent(llm=llm, tools=tools, condenser=condenser)
+Context condenser · Browse the full source ↗ 18
+
+--- PAGE 19 ---
+Remote execution
+Agent Server inside Docker
+Same conversation API; remote task and events
+with DockerWorkspace(
+    server_image=server_image,
+    platform=detect_platform(),
+) as workspace:
+    agent = get_default_agent(llm=llm, cli_mode=True)
+    conversation = Conversation(agent=agent, workspace=workspace)
+    conversation.send_message(
+        "3 project facts in FACTS.txt"
+    )
+    conversation.run()
+Docker workspace · Browse the full source ↗ 19
+
+--- PAGE 20 ---
+Action confirmation
+Pause before action execution
+Pending action → human decision
+Rejection → revised plan
+conversation.set_confirmation_policy(AlwaysConfirm())
+conversation.send_message("Directory listing with ls -la")
+conversation.run()
+Confirmation example · Browse the full source ↗ 20
+
+--- PAGE 21 ---
+Single Agent vs.
+Multi-agent
+21
+
+--- PAGE 22 ---
+Specialized roles
+Early multi-agent workﬂows: specialized roles
+Manager Issue plan
+Reproducer Bug reproduction
+Fault localizer Bug location
+Editor Code changes
+Veriﬁer Fix veriﬁcation
+Chen et al. · CodeR · §2 Related: MetaGPT 22
+
+--- PAGE 23 ---
+A single-agent baseline
+One agent: reproduce, locate, edit, test
+Shared context across activities
+Separate roles: handoﬀs and maintenance
+Additional agents for a clear purpose
+Neubig · Don't Sleep on Single-agent Systems · 2024 23
+
+--- PAGE 24 ---
+General-purpose tools
+A small tool set, many combinations
+Edit files
+Source, conﬁguration,
+documentation
+Run commands
+Search, dependencies,
+tests
+Browse
+Documentation and
+visual inspection
+Neubig · Single-agent design · General action space 24
+
+--- PAGE 25 ---
+Skills
+Additional instructions for the same agent
+Project conventions and
+recurring procedures
+Relevant instructions on
+demand
+Earlier name: microagents
+agent_context = AgentContext(
+    skills=[Skill(
+        name="repo.md",
+        content=repo_instructions,
+        trigger=None,
+    )],
+)
+agent = Agent(
+    llm=llm, tools=tools,
+    agent_context=agent_context,
+)
+Skill activation example · Browse the full source ↗ 25
+
+--- PAGE 26 ---
+MCP tools
+Model Context Protocol: external tool connections
+Server-provided tool descriptions and execution
+Built-in and external tools together
+Server access and trust requirements
+mcp_config = {
+    "repomix": MCPServer(
+        command="npx", args=["-y", "repomix@1.4.2", "--mcp"]
+    ),
+}
+agent = Agent(llm=llm, tools=tools, mcp_config=mcp_config)
+MCP integration example · Browse the full source ↗ 26
+
+--- PAGE 27 ---
+Generalist problem solving
+OpenHands-Versa: coding + visual browsing + search + ﬁle access
+Shared tools across coding, research, and oﬃce work
+Soni et al. · OpenHands-Versa · Figure 1 27
+
+--- PAGE 28 ---
+Division of labor
+Parallel work Independent issues or repositories
+Independent
+review Patch checking; separate task and permissions
+Cost control Cheaper models for suitable tasks
+Task boundaries, shared context, coordination cost
+SDK · Delegation example Fujitsu talk · Pages 11, 13, 16 28
+
+--- PAGE 29 ---
+Agent Hosting
+and Interface
+29
+
+--- PAGE 30 ---
+Local and cloud execution
+Local computer
+Existing ﬁles, services, and context
+Machine availability during
+execution
+Cloud workspace
+Continued work with the laptop
+oﬀ
+Remote repository, dependencies,
+credentials
+SDK · Remote workspace examples 30
+
+--- PAGE 31 ---
+Interface choices
+Execution location × interaction interface
+Local execution Cloud execution
+IDE Editor workspace Remote workspace
+GUI Desktop application Browser application
+CLI Local terminal Remote session
+Integration Local service Hosted worker
+31
+
+--- PAGE 32 ---
+IDE
+Familiar coding
+workspace
+Files, diﬀs, and tests Task management and
+review
+Microsoft · VS Code with GitHub Copilot · Change review ↗ 32
+
+--- PAGE 33 ---
+Custom GUI
+A workspace organized
+around agent tasks
+Progress and parallel
+runs
+Previews, diﬀs, and
+approvals
+Setup and workspace
+management
+OpenHands Agent Canvas · Revisit the opening demo ↗ 33
+
+--- PAGE 34 ---
+Human effort and oversight
+20 regular copilot users · Python tasks · Copilot vs. OpenHands
+Lower active eﬀort; continued need for understanding and oversight
+Chen et al. · Code with Me or for Me? · Figure 4 34
+
+--- PAGE 35 ---
+CLI
+A familiar interface
+across environments
+Local and remote
+terminals
+Shell commands and
+scripts
+Separate visual
+previews
+Anthropic · Claude Code · Terminal demo ↗ 35
+
+--- PAGE 36 ---
+Integrations
+Agents in existing work
+channels
+Issues: task context
+PRs: diﬀs, tests,
+review
+Chat: requests and
+results
+GitHub · Copilot coding agent · PR review ↗ 36
+
+--- PAGE 37 ---
+Automations for
+Software Development
+37
+
+--- PAGE 38 ---
+Automation dashboard
+OpenHands OSS automation demo ↗ 38
+
+--- PAGE 39 ---
+An automation run
+Event → bounded task → inspectable result
+Trigger
+Issue, PR,
+or schedule
+→
+Context
+Repository,
+instructions,
+permissions
+→
+Run
+Isolated
+workspace
+→
+Artifact
+Patch,
+report,
+or comment
+→
+Check
+Person
+or policy
+Adapted from Neubig · Fujitsu talk · Page 8 39
+
+--- PAGE 40 ---
+Automation demo
+Existing issue-triage or PR-review run
+Trigger and instructions
+Repository and permissions
+Input event → run → output
+Output quality against the original task
+OpenHands OSS automation demo ↗ 40
+
+--- PAGE 41 ---
+Software factory
+Recurring tasks, explicit handoﬀs, checks
+Issue triage Request and acceptance criteria
+Implementation Patch, tests, pull request
+Code review Independent veriﬁcation
+Merge check Passing checks and approval on the current commit
+Adapted from Fujitsu talk · Page 13 OpenHands · Software-factory example 41
+
+--- PAGE 42 ---
+Learning from past runs
+Khatry et al. · SkillRefiner · Figure 1 42
+
+--- PAGE 43 ---
+Skill refinement results
+Held-out tasks · Accuracy (%) and PR-review F1
+Higher scores than initial skills across both agent models
+Khatry et al. · SkillRefiner · Table 1 43
+
+--- PAGE 44 ---
+Questions?
+Next Class: LangGraph
+44

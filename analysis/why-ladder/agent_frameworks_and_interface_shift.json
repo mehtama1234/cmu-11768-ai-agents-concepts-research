@@ -1,0 +1,66 @@
+{
+  "id": "course_concept:agent_frameworks_and_interface_shift",
+  "title": "Agent Frameworks, Workflows vs. Open Loops, and Post-IDE Interfaces",
+  "kind": "course_concept",
+  "theme": "Evaluation, Safety & Frameworks",
+  "sessions": [
+    "L14",
+    "L15"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-15-orchestration-and-monitoring.txt",
+    "sha256": "b0ef23c0391e6e231c036b5d8bac8def56db7d887a83364735c66b21dce1cee5",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Modern agent frameworks separate deterministic workflow graphs (fixed routing, retries, approvals) from open-ended event-stream agent loops (OpenHands), and shift human interaction from line-by-line IDE editing to asynchronous CLI, Slack, and GitHub PR review interfaces.",
+    "why_it_helps": "Using rigid workflow graphs where steps are predictable cuts variance and cost, while reserving open-ended loops for ambiguous debugging—and moving the interface to diffs, traces, and async tasks matches how humans actually supervise autonomous runs.",
+    "why_that_matters": "Mismatching structure to task uncertainty either over-constrains open-ended work or burns tokens letting an unconstrained loop reinvent a fixed pipeline; similarly, IDE-centric UIs obscure multi-agent trajectories that need trace-level observability.",
+    "fundamental_limit": "information",
+    "simple_picture": "Using a railway track for daily commuter trains (workflow) and an off-road truck for mountain rescue (open agent), with a dispatch board showing live positions instead of staring over one driver's shoulder.",
+    "disproof_test": "If unconstrained open-ended agent loops beat deterministic workflows on fixed structured pipelines in cost and reliability, or if humans editing zero lines of code still needed full IDE debuggers over trace/diff dashboards, the framework split would not hold."
+  },
+  "mml": {
+    "question_and_purpose": "When should you wire steps into a fixed flowchart versus letting an agent decide its own next move?",
+    "everyday_words": [
+      "track",
+      "free",
+      "path",
+      "watch",
+      "log"
+    ],
+    "layer_1_plain_answer": "When the path is known ahead of time, put the steps on a fixed track so nothing wanders off course. Give the helper free choice only where the right path depends on surprises found along the way. Either way, watch the full log of actions so you can spot where things went wrong.",
+    "answer_changing_condition": "As models get more capable, tasks that once required hand-wired tracks gradually move into simpler free loops—until strict compliance requires a hard track again.",
+    "familiar_situation": "A hospital uses a strict checklist for surgical instrument counts (fixed track) while letting the surgeon choose how to handle an unexpected finding (free loop).",
+    "what_analogy_does_not_preserve": "In software, you can replay an agent's exact event stream and diff before merging, whereas physical actions cannot be rolled back from a trace log.",
+    "transfer": {
+      "unfamiliar_puzzle": "A team builds a 5-agent autonomous chat loop just to extract invoice totals from PDFs and post them to Slack. It costs 20x too much and occasionally loops forever. How should they redesign it?",
+      "same_mechanism_note": "Both hit the information/structure tradeoff: a predictable pipeline belongs in a deterministic workflow graph with bounded retries, not an unconstrained multi-agent loop."
+    },
+    "rubric": {
+      "strong": "Replaces the open multi-agent loop with a deterministic workflow (OCR/extract -> schema validate -> Slack post) plus trace logging, reserving open agent loops only for exception handling.",
+      "partial": "Suggests capping max turns on the multi-agent loop without questioning whether an open loop is needed at all.",
+      "misconception": "Assumes adding more autonomous agents always makes a workflow smarter."
+    },
+    "precise_terms": [
+      {
+        "term": "Workflow Graph vs. Open Agent Loop",
+        "plain_meaning": "Fixed state-machine orchestration (e.g., LangGraph workflows) versus model-driven event-stream loops (e.g., OpenHands)."
+      },
+      {
+        "term": "Trajectory Observability",
+        "plain_meaning": "Structured capture of prompts, tool calls, diffs, and latencies (e.g., Laminar, MLflow) for debugging and auditing."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L14 slides/recording (lecture-14-openhands.txt): OpenHands architecture, CLI/Slack/GitHub vs. legacy IDE interface shift when humans stop hand-editing code.",
+        "L15 slides (lecture-15-orchestration-and-monitoring.txt): 'Structure around agent actions', 'Single agents vs. workflows', orchestration and monitoring."
+      ],
+      "evidence_boundaries": "The boundary between workflows and open agents shifts rapidly with model capability and compliance requirements.",
+      "verification_script": "none"
+    }
+  }
+}

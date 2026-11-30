@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Syllabus &amp; Readings · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="kit/tokens.css" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="index.html">Start</a>
+      <a href="syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+    <h1>CMU 11-768 Complete 30-Session Syllabus, Assignments &amp; Readings</h1>
+    <p>Extracted directly from <code>cmu-agents.com</code> (SHA-256 pinned in <code>raw-material/course-site/</code>).</p>
+    <h2 class="section-title">Assignments &amp; Project</h2>
+    <div class="desk-grid"><div class="desk-card"><span class="pill pill-accent">Due Mon, Sep 14, 2026</span><h3><a href="https://github.com/cmu-agents/assignment-1" target="_blank" rel="noopener">Assignment 1 · Harness</a></h3><p>Build the harness infrastructure for a coding agent on top of an open-source LLM.</p></div><div class="desk-card"><span class="pill pill-accent">Due Thu, Oct 1, 2026</span><h3><a href="https://github.com/cmu-agents/assignment-2" target="_blank" rel="noopener">Assignment 2 · Eval</a></h3><p>Design the evaluation framework needed to measure agent correctness and functionality.</p></div><div class="desk-card"><span class="pill pill-accent">Due Thu, Oct 29, 2026</span><h3><a href="https://github.com/cmu-agents/assignment-3" target="_blank" rel="noopener">Assignment 3 · Training</a></h3><p>Implement the training procedures used to adapt and improve the agent.</p></div><div class="desk-card"><span class="pill pill-accent">Due Report: Fri, Dec 4, 2026, 11:59 PM</span><h3><a href="#" target="_blank" rel="noopener">Half-semester research project</a></h3><p>Teams of 2–4 explore an advanced topic in LLM agents, participate in Project Hours, present a poster, and submit a report.</p></div></div>
+    <h2 class="section-title">Full Schedule &amp; 75 Primary Readings</h2>
+    <table class="desk-table">
+      <thead><tr><th>#</th><th>Date</th><th>Module</th><th>Session &amp; Readings</th><th>Materials</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Tue, Aug 25</td>
+          <td>Introduction and Agent Capabilities</td>
+          <td><strong>Course Overview: What Is an Agent?</strong><details><summary>3 readings</summary><ul><li><a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Toolformer</a></li><li><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct</a></li><li><a href="https://github.com/swe-agent/mini-swe-agent" target="_blank" rel="noopener">Mini-SWE-Agent</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-01-agents.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=UwfjzyLnvMg&amp;list=PLSN0qpDfUvTM&amp;index=1" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>2</td>
+          <td>Thu, Aug 27</td>
+          <td>Introduction and Agent Capabilities</td>
+          <td><strong>Agent Capabilities 1: Tool Use</strong><details><summary>4 readings</summary><ul><li><a href="https://arxiv.org/abs/2403.15452" target="_blank" rel="noopener">What Are Tools Anyway?</a></li><li><a href="https://arxiv.org/abs/2402.01030" target="_blank" rel="noopener">CodeAct</a></li><li><a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Toolformer</a></li><li><a href="https://arxiv.org/abs/2411.15100" target="_blank" rel="noopener">XGrammar</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-02-tool-use.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=jXChFB4JSyw&amp;list=PLSN0qpDfUvTM&amp;index=2" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>3</td>
+          <td>Tue, Sep 1</td>
+          <td>Introduction and Agent Capabilities</td>
+          <td><strong>Agent Capabilities 2: Context Management for Long-Context Agents</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-03-long-context.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=AiwCCvFW1uE&amp;list=PLSN0qpDfUvTM&amp;index=3" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>4</td>
+          <td>Thu, Sep 3</td>
+          <td>Introduction and Agent Capabilities</td>
+          <td><strong>Agent Capabilities 3: Skills and Memory</strong><details><summary>6 readings</summary><ul><li><a href="https://www.openhands.dev/blog/20260227-creating-effective-agent-skills" target="_blank" rel="noopener">OpenHands: How to Create Effective Agent Skills</a></li><li><a href="https://arxiv.org/abs/2602.12670" target="_blank" rel="noopener">SkillsBench</a></li><li><a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener">MemGPT</a></li><li><a href="https://arxiv.org/abs/2409.07429" target="_blank" rel="noopener">Agent Workflow Memory (AWM)</a></li><li><a href="https://arxiv.org/abs/2504.06821" target="_blank" rel="noopener">Agent Skill Induction (ASI)</a></li><li><a href="https://arxiv.org/abs/2509.25140" target="_blank" rel="noopener">ReasoningBank</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-04-memory-and-skills.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=6zigF2a-2Pw&amp;list=PLSN0qpDfUvTM&amp;index=4" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>5</td>
+          <td>Tue, Sep 8</td>
+          <td>Introduction and Agent Capabilities</td>
+          <td><strong>Agent Capabilities 4: Planning, Task Decomposition, and Multi-Agent Coordination</strong><details><summary>10 readings</summary><ul><li><a href="https://cursor.com/blog/plan-mode" target="_blank" rel="noopener">Cursor: Introducing Plan Mode</a></li><li><a href="https://arxiv.org/abs/2205.10625" target="_blank" rel="noopener">Least-to-Most Prompting</a></li><li><a href="https://arxiv.org/abs/2210.02406" target="_blank" rel="noopener">Decomposed Prompting</a></li><li><a href="https://arxiv.org/abs/2209.07753" target="_blank" rel="noopener">Code as Policies</a></li><li><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener">SayCan</a></li><li><a href="https://arxiv.org/abs/2503.09572" target="_blank" rel="noopener">Plan-and-Act</a></li><li><a href="https://arxiv.org/abs/2506.07976" target="_blank" rel="noopener">Thinking vs. Doing</a></li><li><a href="https://arxiv.org/abs/2602.16699" target="_blank" rel="noopener">Calibrate-Then-Act</a></li><li><a href="https://arxiv.org/abs/2605.06639" target="_blank" rel="noopener">Recursive Agent Optimization (RAO)</a></li><li><a href="https://arxiv.org/abs/2606.01533" target="_blank" rel="noopener">Multi-Agent Computer Use (MACU)</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-05-planning.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=S8v-dR4s29M&amp;list=PLSN0qpDfUvTM&amp;index=5" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>6</td>
+          <td>Thu, Sep 10</td>
+          <td>Domains</td>
+          <td><strong>Domains 1: Coding Agents</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-06-coding-agents.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=1BWeH1oOM7k&amp;list=PLSN0qpDfUvTM&amp;index=6" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>7</td>
+          <td>Tue, Sep 15</td>
+          <td>Domains</td>
+          <td><strong>Computer Use Agents</strong><details><summary>6 readings</summary><ul><li><a href="https://arxiv.org/abs/2307.13854" target="_blank" rel="noopener">WebArena</a></li><li><a href="https://arxiv.org/abs/2401.13649" target="_blank" rel="noopener">VisualWebArena</a></li><li><a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener">OSWorld</a></li><li><a href="https://arxiv.org/abs/2508.09123" target="_blank" rel="noopener">OpenCUA</a></li><li><a href="https://arxiv.org/abs/2605.25624" target="_blank" rel="noopener">CUA-Gym</a></li><li><a href="https://arxiv.org/abs/2606.01533" target="_blank" rel="noopener">Multi-Agent Computer Use (MACU)</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-07-computer-use-agents.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=jwGluLrrqjQ&amp;list=PLSN0qpDfUvTM&amp;index=7" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>8</td>
+          <td>Thu, Sep 17</td>
+          <td>Training Methods</td>
+          <td><strong>Training 1: Supervised Fine-Tuning (SFT)</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-08-sft.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=O3HSU0AoILc&amp;list=PLSN0qpDfUvTM&amp;index=8" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>9</td>
+          <td>Tue, Sep 22</td>
+          <td>Training Methods</td>
+          <td><strong>Training 2: Reinforcement Learning Basics</strong><details><summary>4 readings</summary><ul><li><a href="https://arxiv.org/abs/2308.08998" target="_blank" rel="noopener">ReST</a></li><li><a href="https://arxiv.org/abs/2312.06585" target="_blank" rel="noopener">ReST-EM</a></li><li><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a></li><li><a href="https://arxiv.org/abs/2503.20783" target="_blank" rel="noopener">DrGRPO</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-09-rl-basics.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=paAcPaaYZGM&amp;list=PLSN0qpDfUvTM&amp;index=9" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>10</td>
+          <td>Thu, Sep 24</td>
+          <td>Domains</td>
+          <td><strong>Domains 3: Deep Research Agents</strong><details><summary>6 readings</summary><ul><li><a href="https://www.nature.com/articles/s41586-025-10072-4" target="_blank" rel="noopener">OpenScholar</a></li><li><a href="https://arxiv.org/abs/2504.12516" target="_blank" rel="noopener">BrowseComp</a></li><li><a href="https://arxiv.org/abs/2506.11763" target="_blank" rel="noopener">DeepResearch Bench</a></li><li><a href="https://arxiv.org/abs/2510.24701" target="_blank" rel="noopener">Tongyi DeepResearch</a></li><li><a href="https://arxiv.org/abs/2511.19399" target="_blank" rel="noopener">DR Tulu</a></li><li><a href="https://arxiv.org/abs/2603.04384" target="_blank" rel="noopener">AgentIR</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-10-deep-research-agents.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=nKUBrXFQBUM&amp;list=PLSN0qpDfUvTM&amp;index=10" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>11</td>
+          <td>Tue, Sep 29</td>
+          <td>Training Methods</td>
+          <td><strong>Training 3: Advanced RL Algorithms</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-11-rl-advanced.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=jKx7_fOZRzg&amp;list=PLSN0qpDfUvTM&amp;index=11" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>12</td>
+          <td>Thu, Oct 1</td>
+          <td>Training Methods</td>
+          <td><strong>Training 4: RL Systems</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-12-rl-systems.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=dwR6NP9nI-8&amp;list=PLSN0qpDfUvTM&amp;index=12" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>13</td>
+          <td>Tue, Oct 6</td>
+          <td>Agent Safety</td>
+          <td><strong>Safety 1: Agent Safety</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-13-agent-safety.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=Mbonnq-PUGM&amp;list=PLSN0qpDfUvTM&amp;index=13" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>14</td>
+          <td>Thu, Oct 8</td>
+          <td>Agent Frameworks</td>
+          <td><strong>Frameworks 1: OpenHands</strong></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-14-openhands.pdf" target="_blank" rel="noopener">Slides PDF</a> · <a href="https://www.youtube.com/watch?v=VAzZkT68h2Q&amp;list=PLSN0qpDfUvTM&amp;index=14" target="_blank" rel="noopener">YouTube</a></td>
+        </tr>
+        
+        <tr>
+          <td>15</td>
+          <td>Tue, Oct 13</td>
+          <td>—</td>
+          <td><strong>Fall Break - No class</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>16</td>
+          <td>Thu, Oct 15</td>
+          <td>—</td>
+          <td><strong>Fall Break - No class</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>17</td>
+          <td>Tue, Oct 20</td>
+          <td>Agent Frameworks</td>
+          <td><strong>Frameworks 2: Orchestration and Monitoring</strong><details><summary>4 readings</summary><ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph" target="_blank" rel="noopener">Thinking in LangGraph</a></li><li><a href="https://transluce.org/docent/blog/terminal-bench" target="_blank" rel="noopener">Diagnosing a performance regression on Terminal-Bench with Docent</a></li><li><a href="https://arxiv.org/abs/2604.11072" target="_blank" rel="noopener">Hodoscope: Unsupervised Monitoring for AI Misbehaviors</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-15-orchestration-and-monitoring.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>18</td>
+          <td>Thu, Oct 22</td>
+          <td>Frameworks and Safety</td>
+          <td><strong>Safety 2: Observability and Monitoring</strong><details><summary>1 readings</summary><ul><li><a href="https://openai.com/index/securing-our-frontier-model-training-environment/" target="_blank" rel="noopener">Securing our frontier model training environment</a></li></ul></details></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>19</td>
+          <td>Tue, Oct 27</td>
+          <td>Interaction</td>
+          <td><strong>Agents and the Future of Work</strong><details><summary>5 readings</summary><ul><li><a href="https://arxiv.org/abs/2603.01203" target="_blank" rel="noopener">How Well Does Agent Development Reflect Real-World Work?</a></li><li><a href="https://arxiv.org/abs/2510.04374" target="_blank" rel="noopener">GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks</a></li><li><a href="https://arxiv.org/abs/2606.09833" target="_blank" rel="noopener">CollabSkill: Evaluating Human-Agent Collaboration on Real-World Tasks</a></li><li><a href="https://arxiv.org/abs/2609.04141" target="_blank" rel="noopener">Efficient Test-Time Adaptation through Human-AI Interaction</a></li><li><a href="https://arxiv.org/abs/2506.06576" target="_blank" rel="noopener">Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U.S. Workforce</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/2026-10-27-zora-wang.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>20</td>
+          <td>Thu, Oct 29</td>
+          <td>Interaction</td>
+          <td><strong>Interaction 1: Multi-Agent Interaction</strong><details><summary>6 readings</summary><ul><li><a href="https://arxiv.org/abs/2305.14325" target="_blank" rel="noopener">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a></li><li><a href="https://arxiv.org/abs/2606.01533" target="_blank" rel="noopener">Multi-Agent Computer Use</a></li><li><a href="https://arxiv.org/abs/2609.21032" target="_blank" rel="noopener">Scaling Discovery through Test-Time Communication</a></li><li><a href="https://arxiv.org/abs/2503.15478" target="_blank" rel="noopener">SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks</a></li><li><a href="https://arxiv.org/abs/2503.14481" target="_blank" rel="noopener">Don’t lie to your friends: Learning what you know from collaborative self-play</a></li><li><a href="https://arxiv.org/abs/2402.06782" target="_blank" rel="noopener">Debating with More Persuasive LLMs Leads to More Truthful Answers</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-18-multi-agent-systems.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>21</td>
+          <td>Tue, Nov 3</td>
+          <td>—</td>
+          <td><strong>University holiday (no class)</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>22</td>
+          <td>Thu, Nov 5</td>
+          <td>—</td>
+          <td><strong>Project hours</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>23</td>
+          <td>Tue, Nov 10</td>
+          <td>Interaction</td>
+          <td><strong>Interaction 2: Human-Agent Interaction</strong><details><summary>5 readings</summary><ul><li><a href="https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/" target="_blank" rel="noopener">Guidelines for Human-AI Interaction</a></li><li><a href="https://arxiv.org/abs/2510.25744" target="_blank" rel="noopener">Completion ≠ Collaboration: Scaling Collaborative Effort with Agents</a></li><li><a href="https://arxiv.org/abs/2510.09801" target="_blank" rel="noopener">How can we assess human-agent interactions? Case studies in software agent design</a></li><li><a href="https://arxiv.org/abs/2507.08149" target="_blank" rel="noopener">Code with Me or for Me? How Increasing AI Automation Transforms Developer Workflows</a></li><li><a href="https://arxiv.org/abs/2607.26375" target="_blank" rel="noopener">(Im)Paired Programming: Coding Agents Improve Productivity but Harm Understanding</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/2026-11-10-valerie-chen.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>24</td>
+          <td>Thu, Nov 12</td>
+          <td>Search and Inference</td>
+          <td><strong>Search 1: Reranking and Critic Models</strong><details><summary>4 readings</summary><ul><li><a href="https://arxiv.org/abs/2407.21787v3" target="_blank" rel="noopener">Large Language Monkeys: Scaling Inference Compute with Repeated Sampling</a></li><li><a href="https://arxiv.org/abs/2510.01123v1" target="_blank" rel="noopener">Rethinking Thinking Tokens: LLMs as Improvement Operators (PDR)</a></li><li><a href="https://arxiv.org/abs/2604.16529v1" target="_blank" rel="noopener">Scaling Test-Time Compute for Agentic Coding</a></li><li><a href="https://arxiv.org/abs/2603.28052v1" target="_blank" rel="noopener">Meta-Harness: End-to-End Optimization of Model Harnesses</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/lecture-20-search-basics.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>25</td>
+          <td>Tue, Nov 17</td>
+          <td>Search and Inference</td>
+          <td><strong>Search 2: Tree Search</strong><details><summary>6 readings</summary><ul><li><a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener">Tree of Thoughts</a></li><li><a href="https://arxiv.org/abs/2404.03683" target="_blank" rel="noopener">Stream of Search (SoS)</a></li><li><a href="https://arxiv.org/abs/2407.01476" target="_blank" rel="noopener">Tree Search for Language Model Agents</a></li><li><a href="https://arxiv.org/abs/2411.06559" target="_blank" rel="noopener">WebDreamer: Model-Based Planning for Web Agents</a></li><li><a href="https://arxiv.org/abs/2512.24601" target="_blank" rel="noopener">Recursive Language Models</a></li><li><a href="https://arxiv.org/abs/2606.01533" target="_blank" rel="noopener">Multi-Agent Computer Use (MACU)</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/2026-11-17-jy-koh.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>26</td>
+          <td>Thu, Nov 19</td>
+          <td>Advanced Topics</td>
+          <td><strong>How to Trust Your AI Agents</strong><details><summary>5 readings</summary><ul><li><a href="https://arxiv.org/abs/2207.01206" target="_blank" rel="noopener">WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents</a></li><li><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a></li><li><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a></li><li><a href="https://arxiv.org/abs/2507.02825" target="_blank" rel="noopener">Establishing Best Practices for Building Rigorous Agentic Benchmarks (Agentic Benchmark Checklist)</a></li><li><a href="https://doi.org/10.1518/hfes.46.1.50_30392" target="_blank" rel="noopener">Trust in Automation: Designing for Appropriate Reliance</a></li></ul></details></td>
+          <td><a href="https://www.cmu-agents.com/slides/2026-11-19-karthik-narasimhan.pdf" target="_blank" rel="noopener">Slides PDF</a></td>
+        </tr>
+        
+        <tr>
+          <td>27</td>
+          <td>Tue, Nov 24</td>
+          <td>Advanced Topics</td>
+          <td><strong>Lessons in Building a Coding Agent</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>28</td>
+          <td>Thu, Nov 26</td>
+          <td>—</td>
+          <td><strong>Thanksgiving - No class</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>29</td>
+          <td>Tue, Dec 1</td>
+          <td>—</td>
+          <td><strong>Final presentations (posters)</strong></td>
+          <td>—</td>
+        </tr>
+        
+        <tr>
+          <td>30</td>
+          <td>Thu, Dec 3</td>
+          <td>—</td>
+          <td><strong>Final presentations (posters)</strong></td>
+          <td>—</td>
+        </tr>
+        </tbody>
+    </table>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

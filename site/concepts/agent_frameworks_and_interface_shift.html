@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Frameworks, Workflows vs. Open Loops, and Post-IDE Interfaces · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L14</span><span class="pill pill-accent">L15</span><span class="pill">information</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Agent Frameworks, Workflows vs. Open Loops, and Post-IDE Interfaces</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> When should you wire steps into a fixed flowchart versus letting an agent decide its own next move?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">track</span><span class="pill">free</span><span class="pill">path</span><span class="pill">watch</span><span class="pill">log</span></div>
+        <p>When the path is known ahead of time, put the steps on a fixed track so nothing wanders off course. Give the helper free choice only where the right path depends on surprises found along the way. Either way, watch the full log of actions so you can spot where things went wrong.</p>
+        <p><strong>What changes the answer:</strong> As models get more capable, tasks that once required hand-wired tracks gradually move into simpler free loops—until strict compliance requires a hard track again.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Modern agent frameworks separate deterministic workflow graphs (fixed routing, retries, approvals) from open-ended event-stream agent loops (OpenHands), and shift human interaction from line-by-line IDE editing to asynchronous CLI, Slack, and GitHub PR review interfaces.</li>
+          <li><strong>Why it helps:</strong> Using rigid workflow graphs where steps are predictable cuts variance and cost, while reserving open-ended loops for ambiguous debugging—and moving the interface to diffs, traces, and async tasks matches how humans actually supervise autonomous runs.</li>
+          <li><strong>Why that matters (information):</strong> Mismatching structure to task uncertainty either over-constrains open-ended work or burns tokens letting an unconstrained loop reinvent a fixed pipeline; similarly, IDE-centric UIs obscure multi-agent trajectories that need trace-level observability.</li>
+          <li><strong>Simple picture:</strong> Using a railway track for daily commuter trains (workflow) and an off-road truck for mountain rescue (open agent), with a dispatch board showing live positions instead of staring over one driver&#x27;s shoulder.</li>
+          <li><strong>Disproof test:</strong> If unconstrained open-ended agent loops beat deterministic workflows on fixed structured pipelines in cost and reliability, or if humans editing zero lines of code still needed full IDE debuggers over trace/diff dashboards, the framework split would not hold.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> A hospital uses a strict checklist for surgical instrument counts (fixed track) while letting the surgeon choose how to handle an unexpected finding (free loop).</p>
+        <p><strong>What the analogy does not preserve:</strong> In software, you can replay an agent&#x27;s exact event stream and diff before merging, whereas physical actions cannot be rolled back from a trace log.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A team builds a 5-agent autonomous chat loop just to extract invoice totals from PDFs and post them to Slack. It costs 20x too much and occasionally loops forever. How should they redesign it?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit the information/structure tradeoff: a predictable pipeline belongs in a deterministic workflow graph with bounded retries, not an unconstrained multi-agent loop.</p>
+            <ul>
+              <li><strong>Strong:</strong> Replaces the open multi-agent loop with a deterministic workflow (OCR/extract -&gt; schema validate -&gt; Slack post) plus trace logging, reserving open agent loops only for exception handling.</li>
+              <li><strong>Partial:</strong> Suggests capping max turns on the multi-agent loop without questioning whether an open loop is needed at all.</li>
+              <li><strong>Misconception:</strong> Assumes adding more autonomous agents always makes a workflow smarter.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Workflow Graph vs. Open Agent Loop</strong>: Fixed state-machine orchestration (e.g., LangGraph workflows) versus model-driven event-stream loops (e.g., OpenHands).</li><li><strong>Trajectory Observability</strong>: Structured capture of prompts, tool calls, diffs, and latencies (e.g., Laminar, MLflow) for debugging and auditing.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-15-orchestration-and-monitoring.txt</code> (SHA-256: <code>b0ef23c0391e6e23…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L14 slides/recording (lecture-14-openhands.txt): OpenHands architecture, CLI/Slack/GitHub vs. legacy IDE interface shift when humans stop hand-editing code.</li><li>L15 slides (lecture-15-orchestration-and-monitoring.txt): &#x27;Structure around agent actions&#x27;, &#x27;Single agents vs. workflows&#x27;, orchestration and monitoring.</li></ul>
+        <p><strong>Evidence boundaries:</strong> The boundary between workflows and open agents shifts rapidly with model capability and compliance requirements.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

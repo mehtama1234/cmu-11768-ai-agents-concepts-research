@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Computer Use Agents: Visual Grounding vs. Structured UI State · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L7</span><span class="pill">information</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Computer Use Agents: Visual Grounding vs. Structured UI State</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> Why can an assistant that writes great code still miss a simple button on a web page?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">screen</span><span class="pill">button</span><span class="pill">place</span><span class="pill">blind</span><span class="pill">click</span></div>
+        <p>Code has clean text names, while a live screen mixes unlabeled icons, popups, and shifting layouts. If the helper guesses a button&#x27;s place from text alone, it clicks blind. Pairing the picture of the screen with the page&#x27;s hidden structure shows both where the button sits and whether it works.</p>
+        <p><strong>What changes the answer:</strong> When a clean API or command-line tool already exists for the app, clicking pixels is slower and more fragile than calling the API directly.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Computer-use agents perceive live screens via pixels, accessibility trees, or DOM structures and act through low-level mouse/keyboard coordinates or semantic UI selectors inside sandboxed desktops.</li>
+          <li><strong>Why it helps:</strong> Combining visual screenshots with structured accessibility or DOM trees resolves elements that lack text labels while keeping exact click coordinates tied to what is actually rendered on screen.</li>
+          <li><strong>Why that matters (information):</strong> Real desktop and web apps rarely expose clean APIs; the core bottleneck is missing or ambiguous state information between what the user sees and what the agent clicks.</li>
+          <li><strong>Simple picture:</strong> Trying to help a friend fix settings over the phone: reading a messy menu list alone misses icons, while seeing a blurry photo alone hides which button is disabled—having both makes every click clear.</li>
+          <li><strong>Disproof test:</strong> If pixel-only clicking achieved 100% coordinate precision across screen resolutions and dynamic popups without accessibility metadata, hybrid grounding would offer no gain.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Navigating an unfamiliar TV remote in the dark versus turning on a lamp while reading the button legend.</p>
+        <p><strong>What the analogy does not preserve:</strong> A physical remote never rearranges its buttons mid-press, whereas dynamic web pages shift coordinates as banners load, causing delayed clicks to hit the wrong target.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A browser agent automates expense approvals by clicking hardcoded `(x, y)` coordinates from a 1080p screenshot. When a cookie banner appears, it clicks &#x27;Approve All&#x27; instead of &#x27;Close&#x27;. What caused this?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit the information limit: raw coordinates without semantic element grounding or post-render verification break whenever layout state shifts.</p>
+            <ul>
+              <li><strong>Strong:</strong> Identifies brittle coordinate grounding under layout shift, recommends binding actions to semantic DOM/accessibility elements (or APIs) plus pre-action verification for high-stakes clicks.</li>
+              <li><strong>Partial:</strong> Suggests dismissing cookie banners first without fixing the underlying coordinate fragility.</li>
+              <li><strong>Misconception:</strong> Assumes higher-resolution screenshots alone prevent misclicks on dynamic pages.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Computer Use Agent (CUA)</strong>: An agent operating arbitrary software through GUI observations (screenshots/accessibility trees) and mouse/keyboard actions.</li><li><strong>GUI Grounding</strong>: Mapping a natural-language intent (&#x27;click Submit&#x27;) to the exact active screen coordinates or UI element handle.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-07-computer-use-agents.txt</code> (SHA-256: <code>3d755a216dcad5d9…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L7 slides (lecture-07-computer-use-agents.txt, JY Koh, 94 pages): Observe-Reason-Act loop for CUAs, pixel vs. accessibility/DOM observations, grounding failure modes.</li></ul>
+        <p><strong>Evidence boundaries:</strong> Accessibility trees are incomplete on canvas-rendered apps and games, where visual grounding remains mandatory.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

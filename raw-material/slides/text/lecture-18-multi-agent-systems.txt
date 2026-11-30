@@ -1,0 +1,392 @@
+--- PAGE 1 ---
+A I  A G E N T S  |  L E C T U R E  1 8
+Multi-agent Systems
+Saujas Vaduguru
+Carnegie Mellon University
+Interaction 1 · October 29, 2026
+1
+
+--- PAGE 2 ---
+What are multi-agent systems?
+Agent
+Agent
+Agent
+Environment
+actions modify environment state
+observation
+& reward
+observation
+& reward
+observation
+& reward
+action
+action
+joint
+action
+action
+Figure adapted from Albrecht, Christianos & Schäfer, Multi-Agent Reinforcement Learning (MIT Press, 2024) ↗ 2
+
+--- PAGE 3 ---
+Why multi-agent systems?
+Improved test-
+time compute
+Agents as abstractions that
+allow for more eﬀective use
+of resources
+Interacting with
+other entities
+Agents that work on
+inherently multi-agent
+problems
+Training and
+evaluation
+environments for
+agents
+Using other agents to train
+for and evaluate single
+agent behavior
+3
+
+--- PAGE 4 ---
+Multi-agent systems for test-time compute
+Context management
+The entire interaction builds up in context
+Serial execution
+All tasks have to be performed in a sequence,
+even if they don't have any dependencies
+Lack of specialization
+The same LLM has to perform all parts of the
+task
+Limited exploration
+Agents don't compare multiple approaches
+and get locked in to one solution
+A single agent typically works in a single stream
+4
+
+--- PAGE 5 ---
+Role-based decomposition
+Roles. An agent is created by an LLM prompted to play a speciﬁc role, typically
+based on a role a person plays in a team of humans
+Interaction. Agents in a system interact with other agents playing diﬀerent roles
+Orchestration. Agents are typically orchestrated with a ﬁxed workﬂow
+Communication. Agents may interact through messages passed to a subset of
+agents on a board, sent only to an orchestrator, or through artifacts
+In-Context Impersonation · Salewski et al., NeurIPS 2023 ↗ 5
+
+--- PAGE 6 ---
+Virtual software companies
+ChatDev · Qian et al., ACL 2024 ↗ 6
+
+--- PAGE 7 ---
+Implementing a multi-agent workflow
+calendar_agent = create_agent(
+    model, tools=[create_calendar_event, get_available_time_slots],
+    system_prompt="You are a calendar scheduling assistant. ..."
+)
+email_agent = create_agent(model, tools=[send_email], system_prompt="You are an email assistant. ...")
+@tool
+def schedule_event(request: str) -> str:
+    return calendar_agent.invoke({"messages": [{"role": "user", "content": request}]})["messages"][-1].text
+@tool
+def manage_email(request: str) -> str:
+    return email_agent.invoke({"messages": [{"role": "user", "content": request}]})["messages"][-1].text
+supervisor_agent = create_agent(
+    model, tools=[schedule_event, manage_email],
+    system_prompt="You are a helpful personal assistant. You can schedule calendar events and send emails. ..."
+)
+LangChain docs · Subagents: personal assistant ↗ Lecture 15: Orchestration and Monitoring (slides) ↗ 7
+
+--- PAGE 8 ---
+Open-ended delegation
+Pre-deﬁned roles and workﬂows are limiting
+Sub-problems may not fall into neat categories that map to human roles
+The number of agents needed for diﬀerent tasks may be diﬀerent
+Open-ended delegation uses generic agents, but coordinates among multiple
+instances
+Depending on the speciﬁc method, the number may also be spawned as needed
+8
+
+--- PAGE 9 ---
+Multi-agent debate
+User Input: A treasure hunter found a buried treasure chest ﬁlled with gems. There were 175 diamonds, 35 fewer
+rubies than diamonds, and twice the number of emeralds than the rubies. How many of the gems were there in the
+chest?
+Round 1
+User Input: Using the solutions from other agents as additional information, can you give an updated response....
+(Copy Agent 2’s reply) (Copy Agent 1’s reply)
+Round 2
+User Input: Using the solutions from other agents as additional information, can you give an updated response....
+(Copy Agent 2’s reply) (Copy Agent 1’s reply)
+Round 3
+Agent 1: Let x be the number of rubies. Then the
+number of diamonds is 175. And the number of…
+Agent 2: If there were 175 diamonds, then the
+number of rubies is 35 fewer, or 175 - 35 = 140…
+Agent 1: Given the information provided in other
+agents' solutions, we have two answers: One age…
+Agent 2: After reviewing the solutions provided by
+other agents, I agree with the second agent who…
+Agent 1: After reviewing the solutions provided by
+other agents, I agree with the second agent who…
+Agent 2: After reviewing the solutions provided by
+other agents, I also agree that the number of rubi…
+Figure adapted from Du et al., Multiagent Debate, ICML 2024 ↗ 9
+
+--- PAGE 10 ---
+Multi-agent debate results
+Du et al., Multiagent Debate, ICML 2024 ↗ 10
+
+--- PAGE 11 ---
+Launching subagents on demand
+ROOT AGENT depth=0
+Task
+Plan a 3-day Kyoto trip in early
+April for a family. We want cherry
+blossoms, one quiet temple, one…
+1 Action
+Find cherry-blossom…
+less-crowded viewing…
+early April…
+Find Quiet temple + kid activity
++ … near Gion
+Env
+["Philosopher’s path early…",
+ "Shoren-In Temple; Kyoto…"]
+2 Action
+finish("3-day Kyoto plan:…
+Philosopher’s Path, …")
+SUB-AGENT A depth=1
+Task
+Find cherry blossom timing & less-
+crowded viewing spots in Kyoto…
+2 Action
+finish("Philosopher’s path in
+morning; Kyoto Botanical…")
+SUB-AGENT B depth=1
+Task
+Find Quiet temple + kid activity…
+1 Action
+One quiet Kyoto…
+One kid-friendly…
+2 Action
+finish("Shō ren-in, Kyoto…")
+SUB-SUB-AGENT B.1 depth=2
+Task
+One quiet Kyoto temple, early April.
+Best option.
+1 Action
+search_web("quiet temple…")
+Env
+[{"title": "Shō ren-in…"}, …]
+2 Action
+finish("Shō ren-in Temple")
+SUB-SUB-AGENT B.2 depth=2
+Task
+One kid-friendly Kyoto activity…
+1 Action
+finish("Kyoto Railway Museum")
+Figure adapted from Gandhi et al., Recursive Agent Optimization, arXiv 2026 ↗ 11
+
+--- PAGE 12 ---
+Programmatic primitives for subagent
+coordination
+Tool that launches an clone of the agent with the argument as its goal
+Run in parallel and gather results
+Use await to sequence operations
+Use Python’s built-in async context management tools to share state
+async def launch_subagent(subgoal, ...) -> Any:
+    ...
+12
+
+--- PAGE 13 ---
+Delegating to subagents uses context effectively
+Gandhi et al., Recursive Agent Optimization, arXiv 2026 ↗ 13
+
+--- PAGE 14 ---
+Managed delegation to subagents
+MACU · Koh, Salakhutdinov & Fried, Multi-Agent Computer Use, arXiv 2026 ↗ 14
+
+--- PAGE 15 ---
+Delegation improves performance on longer,
+more parallelizable tasks
+MACU · Koh, Salakhutdinov & Fried, Multi-Agent Computer Use, arXiv 2026 ↗ 15
+
+--- PAGE 16 ---
+Coordinating asynchronous agents
+CAID · Geng & Neubig, Effective Strategies for Asynchronous Software Engineering Agents, arXiv 2026 ↗ 16
+
+--- PAGE 17 ---
+Coordinating asynchronous agents
+Manager produces a DAG for planning
+Manager communicates using structured JSON messages
+Agents use Git to work in parallel with managed conﬂicts
+Repurposing human coordination tools for agent coordination
+CAID · Geng & Neubig, Effective Strategies for Asynchronous Software Engineering Agents, arXiv 2026 ↗ 17
+
+--- PAGE 18 ---
+Blackboard coordination
+Salemi et al., LLM-Based Multi-Agent Blackboard System for Information Discovery in Data Science, arXiv 2025 ↗ 18
+
+--- PAGE 19 ---
+Waiting on subagents
+DeLM · Mao et al., Decentralized Multi-Agent Systems with Shared Context, arXiv 2026 ↗ 19
+
+--- PAGE 20 ---
+Decentralized, asynchronous action
+DeLM · Mao et al., Decentralized Multi-Agent Systems with Shared Context, arXiv 2026 ↗ 20
+
+--- PAGE 21 ---
+Decentralized, asynchronous action
+Orchestration
+Task queue is public
+Each task is marked with the agent doing
+that task
+Communication
+Public message board as shared context
+Append-only
+Typed entries that may carry attachments
+DeLM · Mao et al., Decentralized Multi-Agent Systems with Shared Context, arXiv 2026 ↗ 21
+
+--- PAGE 22 ---
+Using Git to coordinate an agent swarm
+GitSwarm · Shah et al., Decentralized Compounding Inference, arXiv 2026 ↗ 22
+
+--- PAGE 23 ---
+Communicating swarms do better than agents
+acting alone
+Park et al., Scaling Discovery through Test-Time Communication, arXiv 2026 ↗ 23
+
+--- PAGE 24 ---
+…but not always
+Communication does not outperform pass@k on Terminal-Bench 2.0.
+Method Mean Accuracy Max Accuracy
+Single agent pass@1 52.53% ‒
+Independent pass@2 62.36% 64.04%
+Communicating team@2 60.67% 61.80%
+Table 3 from Park et al., Scaling Discovery through Test-Time Communication, arXiv 2026 ↗ 24
+
+--- PAGE 25 ---
+Verified progress sharing allows for effective
+collaboration
+Park et al., Scaling Discovery through Test-Time Communication, arXiv 2026 ↗ 25
+
+--- PAGE 26 ---
+Interacting with other entities
+26
+
+--- PAGE 27 ---
+Human-agent interaction as a multi-agent
+system
+SWEET-RL · Zhou et al., Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks, arXiv 2025 ↗ 27
+
+--- PAGE 28 ---
+User simulators
+Tomlin and Lin, What does it take to build a human-like user simulator?, blog 2025 ↗ 28
+
+--- PAGE 29 ---
+Learning from simulated interactions
+PPP · Sun et al., Training Proactive and Personalized LLM Agents, COLM 2026 ↗ 29
+
+--- PAGE 30 ---
+Learning from simulated interactions
+R = R
+ 
++Prod R
+ 
++Proact R
+ 
+.Pers
+PPP · Sun et al., Training Proactive and Personalized LLM Agents, COLM 2026 ↗ 30
+
+--- PAGE 31 ---
+Overfitting and simulator collapse
+Yu et al., One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL, arXiv 2026 ↗ 31
+
+--- PAGE 32 ---
+Communicating with a diverse group of agents
+prevents collapse
+Yu et al., One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL, arXiv 2026 ↗ 32
+
+--- PAGE 33 ---
+Conventions and emergent communication
+GlossoGen · Stengel-Eskin et al., Emergent Language in Complex Multi-Agent LLM Interactions, arXiv 2026 ↗ 33
+
+--- PAGE 34 ---
+Conventions and emergent communication
+GlossoGen · Stengel-Eskin et al., Emergent Language in Complex Multi-Agent LLM Interactions, arXiv 2026 ↗ 34
+
+--- PAGE 35 ---
+Communicating through directory names
+METR, Independent investigation of the OpenAI / Hugging Face hacking incident, 2026 ↗ 35
+
+--- PAGE 36 ---
+Simulating an agentic marketplace
+Magentic Marketplace · Bansal et al., An Open-Source Environment for Studying Agentic Markets, arXiv 2025 ↗ 36
+
+--- PAGE 37 ---
+Simulating a town of generative agents
+Generative Agents · Park et al., Interactive Simulacra of Human Behavior, UIST 2023 ↗ 37
+
+--- PAGE 38 ---
+Training and evaluation
+environments for agents
+38
+
+--- PAGE 39 ---
+Expressing uncertainty in responses
+Zhou et al., Relying on the Unreliable, ACL 2024 ↗ 39
+
+--- PAGE 40 ---
+Multi-agent information seeking game
+Eisenstein et al., Don't lie to your friends: Learning what you know from collaborative self-play, CoLM 2025 ↗ 40
+
+--- PAGE 41 ---
+When is it optimal to hedge?
+The game setup elicits calibration as the
+equilibrium outcome
+ = chance that agent  guesses correctly
+with search
+ = chance that the agent guesses
+correctly from parametric knowledge
+ = cost of search
+α  
+i i
+β
+δ
+Eisenstein et al., Don't lie to your friends: Learning what you know from collaborative self-play, CoLM 2025 ↗ 41
+
+--- PAGE 42 ---
+How can we trust a powerful agent?
+Khan et al., Debating with More Persuasive LLMs Leads to More Truthful Answers, ICML 2024 ↗ 42
+
+--- PAGE 43 ---
+Debate helps judges arrive at better conclusions
+Khan et al., Debating with More Persuasive LLMs Leads to More Truthful Answers, ICML 2024 ↗ 43
+
+--- PAGE 44 ---
+AI agents in multi-agent systems
+Improved test-
+time compute
+Role-based
+decompositions
+Orchestrated delegation
+Asynchronous action
+and swarms
+Interacting with
+other entities
+Human-agent
+interaction as a multi-
+agent system
+Training collaborative
+models
+Emergent
+communication
+Training and
+evaluation
+environments for
+agents
+Learning calibration in
+multi-agent games
+Supervision through
+debate
+44

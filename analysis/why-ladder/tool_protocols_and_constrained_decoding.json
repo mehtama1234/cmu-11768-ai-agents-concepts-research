@@ -1,0 +1,66 @@
+{
+  "id": "course_concept:tool_protocols_and_constrained_decoding",
+  "title": "Tool Protocols, Grammar Masks, and Code as a Meta-Tool",
+  "kind": "course_concept",
+  "theme": "Harness Engineering & Core Primitives",
+  "sessions": [
+    "L2",
+    "A1"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-02-tool-use.txt",
+    "sha256": "10ece7857e1f443fb1a0d27743f99a50da934ca19b2161533410fecaf56c5f25",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Agents expose typed tool schemas, enforce valid JSON/grammar structure at token sampling time via pushdown-automaton (PDA) masks, return malformed calls as recoverable observations, and compose multi-step calls inside executable code.",
+    "why_it_helps": "Grammar masks block syntax-breaking tokens before they are sampled, while turning bad tool calls into text observations lets the model self-correct instead of crashing the run.",
+    "why_that_matters": "It enforces the hard syntactic boundary between free-form text and typed external systems, while cutting multi-turn round-trips when code composes several tool calls at once.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A bank teller window with a slot shaped only for valid deposit slips: a crumpled napkin cannot enter, and if a line is blank the clerk hands it back with a sticky note instead of closing the bank.",
+    "disproof_test": "If unconstrained free-text tool calls parsed with zero errors and never triggered wrong arguments, or if constrained decoding guaranteed factual correctness and safe permissions, grammar masking would be unnecessary or sufficient on its own."
+  },
+  "mml": {
+    "question_and_purpose": "How do you let a text writer press real buttons on a computer without crashing the machine on a missing bracket?",
+    "everyday_words": [
+      "slot",
+      "format",
+      "buttons",
+      "error",
+      "retry"
+    ],
+    "layer_1_plain_answer": "Shape the output slot so only valid button commands fit through it. When a command still fails, hand the error message back so the writer can retry. Just remember that a neat format never proves the button choice is wise.",
+    "answer_changing_condition": "Format locks stop broken brackets, but they cannot stop a valid command from deleting the wrong file or using a false number.",
+    "familiar_situation": "An online tax form that refuses letters in a phone-number box and highlights missing fields instead of deleting your whole return.",
+    "what_analogy_does_not_preserve": "A web form checks whole fields after you type them, whereas token-level grammar masking checks every partial word piece mid-generation because one token can span multiple syntax symbols.",
+    "transfer": {
+      "unfamiliar_puzzle": "A team adds strict JSON schema locking to its database assistant so queries never fail to parse, then removes human approval on DELETE calls. Why is the system still unsafe?",
+      "same_mechanism_note": "Both hit boundary_constraint: syntactic validity constrains form only, not truth, permissions, or task intent."
+    },
+    "rubric": {
+      "strong": "Explains that schema locking guarantees valid syntax only, not safe intent or permissions, so destructive actions still require separate authorization and sandboxing.",
+      "partial": "Notes that DELETE is risky but conflates valid JSON with validated business logic.",
+      "misconception": "Believes strict schema enforcement eliminates the need for permission checks."
+    },
+    "precise_terms": [
+      {
+        "term": "Constrained Decoding (PDA Masking)",
+        "plain_meaning": "Masking out invalid next tokens using a pushdown automaton stack so generated tool calls always match a grammar."
+      },
+      {
+        "term": "Programmatic Tool Calling (CodeAct)",
+        "plain_meaning": "Letting the agent write short code scripts that invoke and compose multiple tools inside one sandboxed turn."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L2 slides (lecture-02-tool-use.txt): Explains PDA stack tracking across token boundaries and explicitly states 'Constraints ensure form—not truth, permissions, tool choice, or task success.'",
+        "A1 ASSIGNMENT.md Part 1.3 & 3: Parallel tool calls with recoverable JSON/unknown-tool observations and sandboxed run_python ChessAgent."
+      ],
+      "evidence_boundaries": "Grammar masks guarantee syntax compliance only and add CPU-side stack maintenance overhead that must be cached and overlapped with GPU inference.",
+      "verification_script": "experiments/run_all.py"
+    }
+  }
+}

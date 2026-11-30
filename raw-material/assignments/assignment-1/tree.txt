@@ -1,0 +1,13 @@
+.env.example
+.gitignore
+.gitmodules
+ASSIGNMENT.md
+Makefile
+README.md
+chess_app
+pyproject.toml
+scripts
+src
+tasks
+tests
+uv.lock

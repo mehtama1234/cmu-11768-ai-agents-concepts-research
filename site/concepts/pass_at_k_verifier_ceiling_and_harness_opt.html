@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repeated Sampling Pass@k, Verifier Ceilings, and Harness Optimization · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L20</span><span class="pill">incentive_or_proxy_gap</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Repeated Sampling Pass@k, Verifier Ceilings, and Harness Optimization</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> If trying a hard problem sixty-four times almost always produces one right answer, why does the final picked answer still get stuck?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">tries</span><span class="pill">picker</span><span class="pill">fool</span><span class="pill">ceiling</span><span class="pill">share</span></div>
+        <p>More tries make it likely that one try succeeds, but a noisy picker gets fooled by wrong answers that look neat. Once wrong tries fool the picker too often, extra tries hit a hard ceiling. Better pickers—or letting later tries share summaries of earlier ones—break past that wall.</p>
+        <p><strong>What changes the answer:</strong> When an exact check like a complete unit test suite never accepts a wrong answer, extra tries keep paying off without hitting a false-accept ceiling.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> At inference time, systems sample `k` independent trajectories, select or distill them using outcome verifiers, execution-output voting, Parallel-Distill-Refine (PDR), or Recursive Tournament Voting (RTV)—and can even use a proposer agent to iteratively edit the harness code over fixed model weights.</li>
+          <li><strong>Why it helps:</strong> Independent sampling raises the probability that at least one attempt solves the task (`1 - (1-p)^k`), while distillation (PDR/RTV) merges partial insights across candidates instead of throwing away near-miss runs.</li>
+          <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Extra sampling hits a hard ceiling set by verifier false positives: in our local L20 lab (`p=0.20, q=0.90, r=0.15`), oracle `Pass@64` reaches 1.000, yet verifier-selected accuracy plateaus at 0.600 because false accepts flood the candidate pool.</li>
+          <li><strong>Simple picture:</strong> Hiring sixty-four lockpickers guarantees someone opens the safe, but if the night guard mistakes ten broken locks for opened ones, hiring more pickers will not raise your odds of picking the real winner.</li>
+          <li><strong>Disproof test:</strong> If scaling `k` from 4 to 256 kept raising verifier-selected accuracy toward 100% even when the verifier had a 15% false-positive rate, verifier error would not cap test-time scaling.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Auditioning a hundred singers for a choir when the judge is tone-deaf—more auditions put great singers in the room, yet the judge still picks at random among loud performers.</p>
+        <p><strong>What the analogy does not preserve:</strong> Unlike independent singers, test-time distillation methods like PDR and RTV let later attempts read summaries of earlier candidates to synthesize a stronger hybrid solution.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A coding team scales best-of-N sampling from N=4 to N=128 using an LLM judge that has a 20% false-positive rate on subtle edge cases. Solve rate jumps from N=1 to N=4, then flatlines from N=16 to N=128. Why?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit incentive_or_proxy_gap: false positives scale linearly with N alongside true positives, capping best-of-N precision at p*q / (p*q + (1-p)*r).</p>
+            <ul>
+              <li><strong>Strong:</strong> Explains the Bayes false-positive ceiling of an imperfect verifier as N grows, and recommends executable verification, output-equivalence voting, or distill-and-refine (PDR/RTV) instead of naive best-of-128.</li>
+              <li><strong>Partial:</strong> Notes the LLM judge is noisy and suggests improving the judge prompt without explaining why scaling N flatlines.</li>
+              <li><strong>Misconception:</strong> Assumes sampling N=1000 will eventually overcome a 20% verifier false-positive rate.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Pass@k vs. Verifier Ceiling</strong>: The gap between at least one of k rollouts succeeding and an imperfect verifier selecting a truly correct rollout.</li><li><strong>Parallel-Distill-Refine (PDR) &amp; RTV</strong>: Summarizing multiple candidate rollouts and conditioning later attempts on tournament-selected summaries.</li><li><strong>Automated Harness Optimization</strong>: Using a proposer coding agent to edit the agent harness over fixed model weights based on logged scores and traces.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-20-search-basics.txt</code> (SHA-256: <code>d354f46fb7a2d7fb…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L20 slides (lecture-20-search-basics.txt, 31 pages): Pass@k scaling, SWE-Gym outcome verifier, &#x27;Verifier / reward model errors limit the gains from repeated sampling&#x27;, PDR, Recursive Tournament Voting on 100 SWE-bench tasks, and fixed-weight harness optimization.</li></ul>
+        <p><strong>Evidence boundaries:</strong> The local lab assumes independent samples with constant per-sample probability p; correlated failure modes across samples lower Pass@k further.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

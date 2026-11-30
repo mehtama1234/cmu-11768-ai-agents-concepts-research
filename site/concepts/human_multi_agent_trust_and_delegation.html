@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trust, Verification Asymmetry, and Human/Multi-Agent Delegation · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L17</span><span class="pill pill-accent">L18</span><span class="pill pill-accent">L19</span><span class="pill pill-accent">L22</span><span class="pill">information</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Trust, Verification Asymmetry, and Human/Multi-Agent Delegation</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> Why does making an assistant generate work faster sometimes slow down the human team reviewing it?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">cheap</span><span class="pill">check</span><span class="pill">ask</span><span class="pill">trust</span><span class="pill">clear</span></div>
+        <p>Generating drafts is now cheap, while checking whether a draft is right still takes scarce human attention. When a helper guesses on an unclear request and dumps a huge result, trust breaks down. Asking a quick question early and showing clear proof makes checking fast.</p>
+        <p><strong>What changes the answer:</strong> When an automated check can verify the output completely with zero human reading, maximum autonomy beats stopping to ask questions.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Human-agent and multi-agent designs treat verification—not generation—as the scarce bottleneck, adding explicit ambiguity clarification, calibrated trust signals, and bounded delegation handoffs rather than maximizing silent autonomy.</li>
+          <li><strong>Why it helps:</strong> Asking one clarifying question upfront prevents an agent from spending twenty turns building the wrong artifact, and exposing concise evidence lets humans verify outputs faster than re-doing the work themselves.</li>
+          <li><strong>Why that matters (information):</strong> As Karthik Narasimhan emphasizes in Lecture 22 (&#x27;Generation is cheap&#x27;), when agents produce thousands of lines of code or reports cheaply, human review and shared grounding become the limiting factor for safe delegation.</li>
+          <li><strong>Simple picture:</strong> A junior architect who sketches three quick options and asks about your budget before drafting a hundred blueprints saves weeks of wasted review.</li>
+          <li><strong>Disproof test:</strong> If users always specified 100% unambiguous goals on turn 1 and verifying a 2,000-line agent diff took zero human effort, clarification loops and trust calibration would add unnecessary friction.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> A coworker who emails a 40-page slide deck without checking the goal first versus one who sends a 5-line outline for a quick thumbs-up.</p>
+        <p><strong>What the analogy does not preserve:</strong> A human coworker gradually learns your implicit preferences across months of shared context, whereas agents require explicit interaction protocols, memory, or preference updates to avoid asking the same question forever.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A team deploys coding agents that open 50 large pull requests a day. Merge velocity actually drops because senior engineers spend all day reviewing bloated diffs. What two changes restore velocity?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit the information/verification bottleneck: cheap generation overwhelms human attention unless diffs are kept minimal, clarified upfront, and backed by automated verification evidence.</p>
+            <ul>
+              <li><strong>Strong:</strong> Identifies verification as the bottleneck (&#x27;generation is cheap&#x27;), recommends upfront plan/ambiguity clarification, smaller scoped diffs, and automated test/evidence bundles attached to every PR.</li>
+              <li><strong>Partial:</strong> Suggests limiting how many PRs the agent opens without addressing automated verification or upfront clarification.</li>
+              <li><strong>Misconception:</strong> Assumes generating more candidate PRs automatically increases engineering throughput.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Generation-Verification Asymmetry</strong>: The gap between cheap LLM output generation and expensive human or formal verification of correctness.</li><li><strong>Pragmatic Clarification &amp; Calibrated Trust</strong>: Detecting underspecified human intent and surfacing uncertainty so delegation matches actual reliability.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/2026-11-19-karthik-narasimhan.txt</code> (SHA-256: <code>ea859914c6bd4ac9…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L22 slides (2026-11-19-karthik-narasimhan.txt, 25 pages): &#x27;How to Trust Your AI Agents&#x27; — &#x27;Generation is cheap&#x27;, verification and trust gap.</li><li>L17 (2026-10-27-zora-wang.txt), L18 (lecture-18-multi-agent-systems.txt), L19 (2026-11-10-valerie-chen.txt): Automation horizon doubling, multi-agent coordination tradeoffs, and human-AI ambiguity/collaboration.</li></ul>
+        <p><strong>Evidence boundaries:</strong> Optimal autonomy vs. clarification frequency depends strongly on task stakes, user expertise, and whether deterministic automated verifiers exist.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

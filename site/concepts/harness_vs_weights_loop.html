@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harness First, Weights Second: The Agent Loop Tradeoff · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L1</span><span class="pill pill-accent">A1</span><span class="pill">feedback_or_delay</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Harness First, Weights Second: The Agent Loop Tradeoff</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> When a software helper keeps making the same mistake, should you rewrite the helper&#x27;s habits or put guardrails around its workbench first?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">loop</span><span class="pill">guardrails</span><span class="pill">mistakes</span><span class="pill">habits</span><span class="pill">workbench</span></div>
+        <p>Put guardrails on the workbench first so the loop catches mistakes right away. Changing deep habits takes time and money you rarely have on day one. Once you see which mistakes repeat every week, train those fixes into the helper&#x27;s habits.</p>
+        <p><strong>What changes the answer:</strong> If the helper cannot follow even simple workbench rules, no outer guardrail can save it until its core habits are trained.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Instead of waiting to retrain a language model for every failure, builders wrap the model in an iterative observe-think-act loop (harness) that checks outputs, retries failed calls, and manages state, then absorb stable fixes into training later.</li>
+          <li><strong>Why it helps:</strong> External loop checks intercept bad actions right after they happen and feed real environment errors back into the next turn, letting a fixed model recover without updating a single weight.</li>
+          <li><strong>Why that matters (feedback_or_delay):</strong> It shortens the feedback loop from weeks of GPU retraining to minutes of code edits, while revealing which recurring errors justify permanent weight updates.</li>
+          <li><strong>Simple picture:</strong> A kitchen adds a printed checklist and timer beside a new cook today so dishes stop burning, then trains the cook over months until the checklist is no longer needed.</li>
+          <li><strong>Disproof test:</strong> If retraining a model from scratch were cheaper and faster than editing loop code, or if wrapping a model in error-checking loops never raised task completion on unseen bugs, harness-first iteration would lose its advantage.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Adding a spell-checker and pre-flight checklist to a print shop before sending staff back to typography school.</p>
+        <p><strong>What the analogy does not preserve:</strong> Human staff learn passively from seeing checklist warnings over time, whereas a frozen language model resets every session and repeats the same mistake forever unless weights or saved rules change.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A warehouse robot arm often drops wet boxes. Engineers can either spend two months retraining its vision policy or add a gripper slip sensor and retry loop this afternoon. Which comes first and when should they still retrain?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both face feedback_or_delay: an outer loop fixes failures immediately with cheap feedback, while retraining is reserved for persistent errors that outer retries cannot cheaply absorb.</p>
+            <ul>
+              <li><strong>Strong:</strong> Starts with the slip-sensor retry loop for immediate recovery, logs failure traces, and schedules policy retraining once recurring slip patterns justify the training cost.</li>
+              <li><strong>Partial:</strong> Picks the retry loop for speed but never explains when or why permanent retraining becomes necessary.</li>
+              <li><strong>Misconception:</strong> Assumes outer guardrails are a permanent substitute for improving the underlying model.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Agent Harness / ReAct Loop</strong>: The outer program loop that sends observations to the model, runs its requested actions, and feeds tool results back.</li><li><strong>Harness-to-Weights Migration</strong>: Solving an agent failure in surrounding code first, then folding that capability into model fine-tuning or RL once data and compute allow.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-01-agents.txt</code> (SHA-256: <code>724ad7ef0fdd6343…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L1 slides (pages 1-39): Defines agents as observe-reason-act loops and contrasts building capabilities via LLM training vs. harness engineering.</li><li>A1 ASSIGNMENT.md Part 1.1-1.2: Students implement domain-agnostic Agent.build_prompt and Agent.run ReAct loop with step_limit and finished flag.</li></ul>
+        <p><strong>Evidence boundaries:</strong> Lecture 1 frames harness-first as an empirical engineering pattern, not a universal law; tasks requiring deep new reasoning still hit a ceiling without training.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

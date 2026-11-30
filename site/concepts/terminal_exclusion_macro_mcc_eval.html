@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evaluating Multi-Step Agents: Macro-MCC and Grounded Validators · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">A2</span><span class="pill">incentive_or_proxy_gap</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Evaluating Multi-Step Agents: Macro-MCC and Grounded Validators</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> How can an automated judge get over eighty percent accuracy while catching zero real mistakes?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">rare</span><span class="pill">blind</span><span class="pill">judge</span><span class="pill">score</span><span class="pill">balance</span></div>
+        <p>When most runs have no error in a given category, a blind judge that always says &#x27;looks fine&#x27; gets a high accuracy score while catching nothing. A balanced score checks both hits and misses across rare errors, exposing empty rubber-stamping right away.</p>
+        <p><strong>What changes the answer:</strong> If a small test set has zero real errors in a category, even a balanced score cannot tell a sharp judge from a blind one.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Assignment 2 scores multi-step data-visualization agent validators across four distinct error families (`execution_failure`, `wrong_data`, `wrong_chart`, `hard_to_read`) using terminal-exclusion macro Matthews Correlation Coefficient (MCC) over single-run trajectories plus rendered figures.</li>
+          <li><strong>Why it helps:</strong> MCC penalizes rubber-stamp validators that exploit class imbalance by always saying &#x27;pass&#x27;, while excluding terminal execution crashes from chart-quality families prevents double-counting missing figures as visual design errors.</li>
+          <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Naive accuracy hides useless judges: in our local A2 simulation over 200 runs, a rubber-stamp validator that flags zero errors scores 80.7% macro accuracy yet exactly 0.000 macro-MCC, whereas a grounded validator reaches 0.818 macro-MCC.</li>
+          <li><strong>Simple picture:</strong> A fire-alarm inspector who writes &#x27;safe&#x27; on every building gets 90% accuracy because most buildings are not on fire, yet fails completely at the only job that matters—spotting real hazards.</li>
+          <li><strong>Disproof test:</strong> If raw accuracy cleanly separated rubber-stamp judges from real error detectors on imbalanced agent failure datasets, or if grading a single final screenshot without the trajectory caught wrong data aggregations, macro-MCC and trajectory inspection would be unnecessary.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Testing a smoke detector only on days with no smoke—it stays quiet every day, so you never learn if the battery is dead.</p>
+        <p><strong>What the analogy does not preserve:</strong> A smoke detector has one binary trigger, whereas an agent validator must separate fatal crashes from subtle data-filtering bugs and visual clipping across both code traces and final images.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A team evaluates a SQL-agent judge on 500 runs where only 6% have silent join-duplication bugs. A new prompt raises judge accuracy from 91% to 94% because it stops flagging join bugs altogether. What metric catches this regression?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit incentive_or_proxy_gap: raw accuracy rewards majority-class collapse on rare failures, while MCC drops to 0 when predictions become constant.</p>
+            <ul>
+              <li><strong>Strong:</strong> Identifies majority-class collapse under raw accuracy, switches to MCC (or balanced precision/recall per error family), and verifies both positive and negative class support.</li>
+              <li><strong>Partial:</strong> Notices the judge stopped catching bugs and suggests checking recall, without explaining why accuracy rose or how MCC handles both classes symmetrically.</li>
+              <li><strong>Misconception:</strong> Treats a 3% accuracy gain as proof the new judge prompt is an improvement.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Matthews Correlation Coefficient (MCC)</strong>: A balanced correlation score in [-1, 1] over TP/TN/FP/FN that equals 0 for constant rubber-stamp predictors.</li><li><strong>Terminal Exclusion (`execution_failure`)</strong>: Excluding runs with no valid output figure from downstream visual/data error categories so one crash is not scored four times.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/assignments/assignment-2/ASSIGNMENT.md</code> (SHA-256: <code>e7b30362645f9555…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>A2 ASSIGNMENT.md (lines 33-108): Fixed validator model `Qwen/Qwen3-VL-30B-A3B-Instruct-FP8`, 4 error families, terminal `execution_failure` exclusion, and `macro_mcc` formula.</li></ul>
+        <p><strong>Evidence boundaries:</strong> MCC measures classification correlation only; A2 explicitly notes that the quality of grounded evidence in validator explanations must be audited separately.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

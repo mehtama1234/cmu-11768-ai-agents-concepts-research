@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.pdf
+raw-material/slides/pdfs/
+.pytest_cache/
+node_modules/

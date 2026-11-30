@@ -1,0 +1,64 @@
+{
+  "id": "course_concept:deep_research_retrieval_synthesis",
+  "title": "Deep Research Agents: Iterative Search, Embeddings, and Grounded Synthesis",
+  "kind": "course_concept",
+  "theme": "Vertical Agent Domains & SFT",
+  "sessions": [
+    "L10"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-10-deep-research-agents.txt",
+    "sha256": "bc8314a82932835bfa40ddb5f7b3112edac0d3692ed70d06028a4ab865f3c00a",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Deep research agents replace single-shot retrieval with multi-hop search loops over web APIs and domain-specific vector stores, issuing follow-up queries, checking source contradictions, and tying claims to retrieved passages.",
+    "why_it_helps": "Complex questions rarely live in one document; iterative query refinement fetches missing evidence revealed by earlier reads instead of forcing the model to guess from stale pretraining weights.",
+    "why_that_matters": "A model cannot synthesize facts it never retrieved; multi-step search expands the agent's evidence window to match the true information needed for an answer.",
+    "fundamental_limit": "information",
+    "simple_picture": "An investigative reporter reads one public filing, spots a subsidiary name she did not know existed, searches that new name, and footnotes every claim to the exact page she inspected.",
+    "disproof_test": "If a single static search query retrieved all necessary evidence for multi-hop technical questions with zero hallucinated citations, iterative research loops would be redundant."
+  },
+  "mml": {
+    "question_and_purpose": "Why does a single web search fail on hard research questions even when the answer is publicly online?",
+    "everyday_words": [
+      "clues",
+      "search",
+      "follow",
+      "sources",
+      "proof"
+    ],
+    "layer_1_plain_answer": "On a hard question, you do not know the right search words until you read the first set of clues. A single search stops too early and forces guessing. Following new clues across several rounds gathers the sources needed to back every claim with proof.",
+    "answer_changing_condition": "If the underlying index is outdated, noisy, or biased, extra search rounds just collect more low-quality pages unless the agent filters sources.",
+    "familiar_situation": "Tracing a family tree at a library where each census record reveals a new town name you have to look up next.",
+    "what_analogy_does_not_preserve": "Library records are curated primary archives, whereas live web search mixes primary papers with SEO spam and AI-generated summaries that can echo each other's mistakes.",
+    "transfer": {
+      "unfamiliar_puzzle": "A financial research assistant embeds 10,000 SEC filings, runs one top-5 vector search per user question, and writes a 5-page memo. Analysts find it misses footnote debt tucked in a separate exhibit. Why?",
+      "same_mechanism_note": "Both hit the information limit: single-shot top-k retrieval cannot follow cross-references discovered inside the first retrieved document."
+    },
+    "rubric": {
+      "strong": "Diagnoses the single-shot retrieval limit, proposes multi-hop query expansion to follow exhibit references, and requires citation grounding to exact filing sections.",
+      "partial": "Suggests raising top-k from 5 to 20 without adding iterative follow-up queries for cross-referenced exhibits.",
+      "misconception": "Assumes a bigger embedding model alone solves multi-hop cross-document lookup."
+    },
+    "precise_terms": [
+      {
+        "term": "Multi-Hop Deep Research Loop",
+        "plain_meaning": "Iteratively searching, reading, identifying information gaps, and issuing refined follow-up queries before synthesizing a cited report."
+      },
+      {
+        "term": "Dense Embedding / Vector Store",
+        "plain_meaning": "Encoding documents offline into numeric vectors so semantic queries can retrieve relevant passages quickly."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L10 slides (lecture-10-deep-research-agents.txt, Akari Asai, 124 pages): Deep research agent loops, domain-specific data stores, embedding foundations, and citation-grounded synthesis."
+      ],
+      "evidence_boundaries": "Multi-hop search increases latency and token cost and still fails if the corpus lacks the ground-truth document or contains poisoned sources.",
+      "verification_script": "none"
+    }
+  }
+}

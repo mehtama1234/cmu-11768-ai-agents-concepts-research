@@ -1,0 +1,12 @@
+.gitignore
+ASSIGNMENT.md
+README.md
+assets
+configs
+data
+pyproject.toml
+scottyrl
+scripts
+skyrl_tinker_modal
+tests
+uv.lock

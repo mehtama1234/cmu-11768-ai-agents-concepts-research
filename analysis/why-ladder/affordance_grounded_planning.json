@@ -1,0 +1,65 @@
+{
+  "id": "course_concept:affordance_grounded_planning",
+  "title": "Affordance-Grounded Planning vs. Unchecked Multi-Step Plans",
+  "kind": "course_concept",
+  "theme": "Memory, Skills & Grounded Planning",
+  "sessions": [
+    "L5"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-05-planning.txt",
+    "sha256": "89b7141162de3d1d5a33895655c96ad99209f9fae387eea5f93a288459db036f",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Agents treat a plan as a revisable task-specific proposal grounded in what the environment can actually execute right now (affordances), inspecting and revising subgoals as feedback arrives rather than blindly running an open-loop script.",
+    "why_it_helps": "Checking whether each subgoal is currently executable prevents the agent from hallucinating actions on missing objects or stale state, and lets users or critics revise the plan before irreversible steps run.",
+    "why_that_matters": "Long-horizon plans fail when early assumptions drift from world state; grounding subgoals in environment affordances closes the gap between text plans and physical or software reality.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A hiker checks the trail sign at each fork and reroutes if a bridge is washed out, instead of walking blindfolded from a route sketched at home.",
+    "disproof_test": "If open-loop plans written before observing environment state succeeded at the same rate as affordance-grounded, revisable plans on long multi-step tasks, replanning and affordance checks would add pure overhead."
+  },
+  "mml": {
+    "question_and_purpose": "Why does a neat ten-step plan written before starting often fall apart by step three?",
+    "everyday_words": [
+      "plan",
+      "check",
+      "world",
+      "step",
+      "revise"
+    ],
+    "layer_1_plain_answer": "A plan written upfront is only a guess about what the world will look like later. If step two changes the world in an unexpected way, step three can become impossible. Check what is actually possible at each step and revise the plan as you go.",
+    "answer_changing_condition": "If the task is completely fixed and predictable from start to finish, a single upfront plan works without mid-course checks.",
+    "familiar_situation": "Grocery shopping with a flexible dinner plan that swaps ingredients when the store is out of fresh basil.",
+    "what_analogy_does_not_preserve": "In a store you can see the whole aisle at once, whereas an agent often observes only narrow tool outputs and may need explicit probes to discover what actions are currently feasible.",
+    "transfer": {
+      "unfamiliar_puzzle": "A deployment agent writes a 12-step database migration plan at turn 1 and executes all 12 steps without checking intermediate exit states. Step 4 silently skips a table lock, corrupting step 7. What design change fixes this?",
+      "same_mechanism_note": "Both hit feedback_or_delay: treating a plan as an unverified script ignores environment affordances and intermediate state checks."
+    },
+    "rubric": {
+      "strong": "Treats the plan as a revisable proposal, adds precondition/affordance verification after each subgoal, and pauses for replanning or human approval before high-impact steps.",
+      "partial": "Suggests adding logging or retrying step 7 without checking preconditions after step 4.",
+      "misconception": "Believes asking a bigger model for a more detailed upfront plan eliminates the need for runtime replanning."
+    },
+    "precise_terms": [
+      {
+        "term": "Affordance Grounding (SayCan-style)",
+        "plain_meaning": "Scoring or filtering proposed language subgoals by the probability that the environment can actually execute them in the current state."
+      },
+      {
+        "term": "Plan Mode / Revisable Proposal",
+        "plain_meaning": "Separating read-only planning and approval from execution so humans or critics can inspect dependencies before mutations."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L5 slides (lecture-05-planning.txt): 'A plan is for this task (versus a skill)... A plan is a proposal, not a guarantee. It can be inspected and revised.'",
+        "L5 recording/slides: Affordance value functions grounding LLM subtask proposals against environment feasibility."
+      ],
+      "evidence_boundaries": "Over-planning on trivial 1-step tasks wastes latency and tokens; planning pays off when task horizon and irreversible action cost are high.",
+      "verification_script": "none"
+    }
+  }
+}

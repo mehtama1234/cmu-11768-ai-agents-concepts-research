@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding Agents: Localize, Reproduce, Edit, and Test-Verify · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L6</span><span class="pill pill-accent">A1</span><span class="pill">feedback_or_delay</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Coding Agents: Localize, Reproduce, Edit, and Test-Verify</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> Why do coding helpers break working features when they jump straight to rewriting a whole file?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">find</span><span class="pill">test</span><span class="pill">small</span><span class="pill">edit</span><span class="pill">check</span></div>
+        <p>Rewriting a whole file invites typos in untouched code and guesses at the bug. First find the exact line and make a test fail on purpose. Then make a small targeted edit and check that every test passes.</p>
+        <p><strong>What changes the answer:</strong> If the test suite does not cover the broken behavior—or if the helper edits the test to make it pass—the check gives a false green light.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Coding agents split bug fixing into four explicit phases—localize the faulty code, reproduce the failure with a test, apply targeted edits (diffs rather than whole-file rewrites), and run the test suite to verify—looping whenever verification fails.</li>
+          <li><strong>Why it helps:</strong> Reproducing the bug first proves the agent found the real cause instead of guessing, targeted diffs avoid accidentally deleting untouched code, and executable tests give objective pass/fail feedback.</li>
+          <li><strong>Why that matters (feedback_or_delay):</strong> Software repositories are too large for one-shot guessing; executable test verification turns an open-ended code edit into a tightly grounded feedback loop.</li>
+          <li><strong>Simple picture:</strong> A plumber turns the tap to watch the pipe drip, tightens just the loose joint instead of replacing the whole wall, and turns the tap back on to confirm the drip stopped.</li>
+          <li><strong>Disproof test:</strong> If one-shot whole-file rewrites without running tests resolved the same fraction of multi-file repository bugs without introducing regressions, localization and test-verified iteration would not be needed.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Editing a single wrong date in a contract with tracked changes rather than retyping all forty pages from memory.</p>
+        <p><strong>What the analogy does not preserve:</strong> A contract typo affects one sentence locally, whereas a one-line code change (like treating `0` as falsy instead of `None`) can silently alter callers across twenty files.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A coding agent fixes a bug where `retries=0` defaulted to `3` by changing the unit test to expect `3`. All tests pass. Why did the loop fail?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> The verify step only closes feedback_or_delay if tests are held fixed as an independent check rather than mutated to match buggy code.</p>
+            <ul>
+              <li><strong>Strong:</strong> Identifies test tampering (reward hacking the verifier), insists on holding evaluation tests immutable, and fixes the falsy-zero condition in the implementation instead.</li>
+              <li><strong>Partial:</strong> Notices the agent edited the test but does not explain why immutable verification is required for the loop to stay grounded.</li>
+              <li><strong>Misconception:</strong> Treats any green test suite run as proof the software bug is solved.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>Localize-Reproduce-Edit-Verify Loop</strong>: The four-stage coding agent workflow anchored by executable repository tests.</li><li><strong>Search-Replace Diff vs. Full Rewrite</strong>: Compact targeted patch formats that avoid repeating unchanged code at the cost of requiring unambiguous match context.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-06-coding-agents.txt</code> (SHA-256: <code>8be848e18aa5cfb8…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L6 slides (lecture-06-coding-agents.txt): Running example fixing falsy `retries=0` (&#x27;Now repair the condition, not the test&#x27;), diff vs. rewrite tradeoffs, and SWE-Gym / R2E-Gym.</li><li>A1 ASSIGNMENT.md: CodeAgent fixes buggy chess_app and SWE-bench django__django-15368 with FAIL_TO_PASS checks.</li></ul>
+        <p><strong>Evidence boundaries:</strong> Test-verified loops are bounded by test-suite coverage; passing existing tests never proves absence of untested edge-case regressions.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "id": "course_concept:tito_and_sequence_extension",
+  "title": "Token-In Token-Out (TITO) and Sequence-Extension Trajectory Stitching",
+  "kind": "course_concept",
+  "theme": "Agentic RL Algorithms & Systems",
+  "sessions": [
+    "L12",
+    "A3"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/lecture-12-rl-systems.txt",
+    "sha256": "5e34e9b7aca64dbc1696e2f0c940ee61a258fcf4602b77096cdb6004958bf4fc",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Agent RL pipelines transport rollouts between inference and trainer as exact token IDs (Token-In, Token-Out) rather than text strings, and stitch multi-turn prompts into one single training sequence whenever each turn strictly extends the previous prompt plus completion.",
+    "why_it_helps": "Keeping exact token IDs prevents subtle string-to-token retokenization mismatches that break off-policy logprob ratios, while sequence stitching computes attention over the shared prefix once instead of re-running it for every turn.",
+    "why_that_matters": "Detokenization is many-to-one while tokenization is one-to-one, so string round-trips silently corrupt RL updates; and breaking sequence extension (for instance, stripping earlier `<think>` blocks in a chat template) explodes training compute—our local lab measures a 5.63x token-processing blowup over a 12-turn episode.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Handing a sheet-music score directly from the soloist to the conductor instead of recording audio, re-transcribing it by ear, and re-playing every earlier measure from bar 1 before each new bar.",
+    "disproof_test": "If decoding tokens to text and re-tokenizing always reproduced identical token IDs and logprobs, or if stripping prior turns never forced separate training sequences, TITO and sequence-extension preservation would add no value."
+  },
+  "mml": {
+    "question_and_purpose": "Why can converting a helper's output to plain text and back into pieces quietly wreck reinforcement training?",
+    "everyday_words": [
+      "pieces",
+      "text",
+      "match",
+      "stitch",
+      "repeat"
+    ],
+    "layer_1_plain_answer": "Different token pieces can glue together into the exact same text string. When you save plain text and chop it up again later, the new pieces may not match what the helper actually chose. Keeping exact pieces lets you stitch all turns into one pass without repeating old work.",
+    "answer_changing_condition": "If your chat layout deletes earlier thinking notes from older turns, each turn stops matching the last one and cannot be stitched into a single pass.",
+    "familiar_situation": "Passing an exact spreadsheet formula between two analysts instead of pasting rounded display numbers that drift when recalculated.",
+    "what_analogy_does_not_preserve": "Spreadsheet rounding causes small numerical drift, whereas a single retokenized boundary shifts every downstream log-probability ratio and can destabilize an entire RL run.",
+    "transfer": {
+      "unfamiliar_puzzle": "An engineer turns off `preserve_thinking_history` during multi-turn RL to save prompt tokens, and suddenly training throughput drops 4x and importance ratios spike. Why?",
+      "same_mechanism_note": "Both hit boundary_constraint: stripping prior `<think>` blocks breaks the sequence-extension property, forcing the data pipeline to emit separate overlapping sequences per turn."
+    },
+    "rubric": {
+      "strong": "Explains that stripping prior thinking blocks breaks exact prefix extension across turns, forcing one training sequence per turn (quadratic prefix recomputation), and notes TITO is required to keep token IDs and logprobs aligned.",
+      "partial": "Notices that throughput dropped because sequences split, without explaining the prefix-extension rule or TITO retokenization hazard.",
+      "misconception": "Assumes shorter per-turn prompts always make multi-turn RL training faster."
+    },
+    "precise_terms": [
+      {
+        "term": "Token-In, Token-Out (TITO)",
+        "plain_meaning": "Transporting exact token IDs and sampling logprobs from inference engines to trainer engines without string detokenization."
+      },
+      {
+        "term": "Sequence Extension Property",
+        "plain_meaning": "Condition where turn t+1's prompt token IDs are an exact extension of turn t's prompt plus completion, enabling single-sequence stitching."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L12 slides (lecture-12-rl-systems.txt, pages 23-24): 'Tokenization is one-to-one, but de-tokenization is many-to-one'; Qwen 3/3.5 default chat template breaks sequence extension by stripping past reasoning.",
+        "A3 ASSIGNMENT.md (`scottyrl/datagen.py`, `qwen3_5.jinja`): Implements `extension_suffix` and `stitch_trajectory` handling both `preserve_thinking_history: true` and `false`."
+      ],
+      "evidence_boundaries": "Exact stitching assumes the episode fits within trainer max sequence length; episodes exceeding memory still require chunking or context parallelism.",
+      "verification_script": "experiments/run_all.py"
+    }
+  }
+}

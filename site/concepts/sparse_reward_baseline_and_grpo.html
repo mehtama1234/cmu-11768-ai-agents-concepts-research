@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sparse Multi-Turn Rewards, Baselines, and Group-Relative Advantages · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L9</span><span class="pill pill-accent">L11</span><span class="pill pill-accent">A3</span><span class="pill">incentive_or_proxy_gap</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Sparse Multi-Turn Rewards, Baselines, and Group-Relative Advantages</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> If a helper gets 1 point for winning and 0 for failing, why does naive score-weighted practice never teach it to avoid bad moves?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">score</span><span class="pill">average</span><span class="pill">group</span><span class="pill">push</span><span class="pill">flat</span></div>
+        <p>Multiplying a bad move by a zero score leaves the update flat, so the helper never learns to push bad moves down. Run a small group of tries on the same puzzle and compare each score to the group average. Now winners get pushed up and losers get pushed down.</p>
+        <p><strong>What changes the answer:</strong> If every try in the group fails or every try succeeds, the group average equals every score and the update goes flat again.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Instead of scaling policy gradients by raw binary 0/1 episode rewards (which give zero learning signal on failed rollouts), group-relative RL samples multiple rollouts per task and centers each reward against the group mean.</li>
+          <li><strong>Why it helps:</strong> Centering against the group mean turns failed rollouts on solvable tasks into negative advantages (pushing bad moves down) and prevents easy tasks that succeed 95% of the time from overwhelming updates on hard tasks.</li>
+          <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Sparse binary task outcomes give noisy, uninformative gradients when uncentered; group-relative baselines extract both positive and negative directional signal from the same binary verifier without training a separate critic network.</li>
+          <li><strong>Simple picture:</strong> Comparing eight runners on the same hilly track against that track&#x27;s average time instead of giving a trophy to everyone who finishes and ignoring anyone who trips.</li>
+          <li><strong>Disproof test:</strong> If raw 0/1 REINFORCE without a baseline learned at the same speed and stability as group-centered GRPO on Number Search and TextCraft-Synth, or if tasks with 0% or 100% group pass rate still produced non-zero group-relative gradients, the baseline explanation would fail.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Grading a quiz on a curve within the same problem set so a tough question rewards anyone who beats the class average.</p>
+        <p><strong>What the analogy does not preserve:</strong> A teacher can still read a student&#x27;s work when the whole class scores zero, whereas group-relative RL gets zero gradient on all-fail prompts unless curriculum or hints bridge the gap.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>A team runs group-relative RL with group size G=8 on a benchmark where the base model solves 0% of hard tasks. Training loss stays near zero for 500 steps. Why?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit the incentive_or_proxy_gap / zero-variance limit: when all G rollouts receive reward 0, every centered advantage is identically 0, producing zero gradient.</p>
+            <ul>
+              <li><strong>Strong:</strong> Explains that identical rewards across all G rollouts yield zero centered advantage and zero gradient, and recommends easier curriculum tasks, SFT warm-start, or dense partial rewards.</li>
+              <li><strong>Partial:</strong> Notes the tasks are too hard for the base model without connecting it to zero variance in group-relative advantages.</li>
+              <li><strong>Misconception:</strong> Assumes increasing the learning rate will force the model to learn from all-zero batches.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>REINFORCE vs. GRPO Advantage</strong>: Replacing raw episode reward with group-centered (and optionally normalized) advantage across G rollouts of the same prompt.</li><li><strong>Sparse Binary Outcome Reward</strong>: Giving 1 only when the entire multi-turn episode succeeds and 0 otherwise, as in Number Search and TextCraft-Synth.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-09-rl-basics.txt</code> (SHA-256: <code>26f3ef8fade30eb6…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L9 slides (lecture-09-rl-basics.txt) &amp; L11 slides (lecture-11-rl-advanced.txt): Number Search running example, zero-update failure of raw 0/1 REINFORCE, baseline shifting, and GRPO.</li><li>A3 ASSIGNMENT.md (`scottyrl/advantages.py`): Students implement REINFORCE vs. GRPO and run controlled ablations (`p2a_number_search_reinforce` vs. `p2b_number_search_grpo`, `g=2` vs. `g=8`).</li></ul>
+        <p><strong>Evidence boundaries:</strong> Group-relative advantages eliminate the critic model&#x27;s memory footprint but still assign uniform credit across all turns in a long trajectory unless combined with turn-level credit methods.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

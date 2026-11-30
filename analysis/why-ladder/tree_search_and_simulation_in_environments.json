@@ -1,0 +1,64 @@
+{
+  "id": "course_concept:tree_search_and_simulation_in_environments",
+  "title": "Tree Search, Backtracking, and Simulation in Interactive Environments",
+  "kind": "course_concept",
+  "theme": "Test-Time Search, Trust & Interaction",
+  "sessions": [
+    "L21"
+  ],
+  "provenance": {
+    "source": "raw-material/slides/text/2026-11-17-jy-koh.txt",
+    "sha256": "f2110d62585e5a34db56cd8a60355518f383c1df9eb2f619eec40df5e934a6f6",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Rather than restarting every candidate trajectory from the initial state (flat repeated sampling), tree search branches from intermediate environment states, uses a value function or simulator to prune dead ends, and backtracks to promising states.",
+    "why_it_helps": "Branching mid-trajectory reuses early progress instead of paying to replay the whole prefix from scratch, and value-guided pruning concentrates compute on states most likely to reach the goal.",
+    "why_that_matters": "Interactive environments make every action costly in time and side effects; structured tree search saves wasted steps when states can be snapshotted or simulated, but breaks when real-world actions cannot be undone.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Saving your video game right before a tricky boss fight so you can try three different tactics from the door, instead of replaying the whole game from level one each time.",
+    "disproof_test": "If flat independent restarts from turn 0 reached the same solve rate per unit compute as value-guided tree search on reversible multi-step environments, branching and backtracking would yield no speedup."
+  },
+  "mml": {
+    "question_and_purpose": "When is branching from a midpoint better than starting over, and when is backtracking impossible?",
+    "everyday_words": [
+      "branch",
+      "undo",
+      "midpoint",
+      "waste",
+      "real"
+    ],
+    "layer_1_plain_answer": "Starting over from zero wastes time replaying steps you already got right. Saving a midpoint lets you branch and test several moves cheaply. That only works when the environment lets you undo—you cannot rewind a real email once sent.",
+    "answer_changing_condition": "If the environment has irreversible side effects or no fast way to snapshot state, you must either simulate offline or avoid branching on live actions.",
+    "familiar_situation": "Using git branches to try two different refactors on a codebase before merging the cleaner one.",
+    "what_analogy_does_not_preserve": "A git branch is exact and free to reset, whereas web apps, external APIs, and physical robots often have hidden server-side state that cannot be rolled back cleanly.",
+    "transfer": {
+      "unfamiliar_puzzle": "An e-commerce agent tries to use tree search on a live shopping site by placing orders on three branches and picking the cheapest checkout. Why does this fail catastrophically?",
+      "same_mechanism_note": "Both hit the reversibility boundary of waiting_or_movement: tree search requires cheap, side-effect-free state resets or a faithful simulator."
+    },
+    "rubric": {
+      "strong": "Explains that live checkout actions are irreversible side effects, so tree search must stop before committing (or run inside a read-only/simulated sandbox) rather than branching across live purchases.",
+      "partial": "Says not to place real orders without connecting reversibility to the core requirement of tree search.",
+      "misconception": "Thinks browser Back-button navigation makes any web task reversible for tree search."
+    },
+    "precise_terms": [
+      {
+        "term": "State-Space Tree Search (MCTS / Best-First)",
+        "plain_meaning": "Branching, evaluating, and backtracking across intermediate environment states instead of flat episode restarts."
+      },
+      {
+        "term": "World-Model / Sandbox Simulation",
+        "plain_meaning": "Testing candidate action branches in a reversible replica before committing to the real environment."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "L21 slides (2026-11-17-jy-koh.txt, JY Koh, 100 pages): 'Sampling and refining -> Structured Search', 'Search, simulation, and delegation' in interactive environments."
+      ],
+      "evidence_boundaries": "Tree search value depends heavily on value-model calibration and cheap environment snapshotting; a miscalibrated value model prunes the true solution branch.",
+      "verification_script": "none"
+    }
+  }
+}

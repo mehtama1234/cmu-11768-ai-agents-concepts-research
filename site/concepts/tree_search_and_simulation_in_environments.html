@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tree Search, Backtracking, and Simulation in Interactive Environments · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="../kit/tokens.css" />
+  <link rel="stylesheet" href="../reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="../index.html">Start</a>
+      <a href="../syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="../labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <div><span class="pill pill-accent">L21</span><span class="pill">waiting_or_movement</span><span class="pill">draft_awaiting_meaning_review</span></div>
+        <h1>Tree Search, Backtracking, and Simulation in Interactive Environments</h1>
+        <div class="meta-box">
+          <strong>Everyday Puzzle:</strong> When is branching from a midpoint better than starting over, and when is backtracking impossible?
+        </div>
+        <h2 class="section-title">Layer 1 · Everyday Answer</h2>
+        <div><span class="pill">branch</span><span class="pill">undo</span><span class="pill">midpoint</span><span class="pill">waste</span><span class="pill">real</span></div>
+        <p>Starting over from zero wastes time replaying steps you already got right. Saving a midpoint lets you branch and test several moves cheaply. That only works when the environment lets you undo—you cannot rewind a real email once sent.</p>
+        <p><strong>What changes the answer:</strong> If the environment has irreversible side effects or no fast way to snapshot state, you must either simulate offline or avoid branching on live actions.</p>
+
+        <h2 class="section-title">5-Rung Why-Ladder</h2>
+        <ol>
+          <li><strong>What changed:</strong> Rather than restarting every candidate trajectory from the initial state (flat repeated sampling), tree search branches from intermediate environment states, uses a value function or simulator to prune dead ends, and backtracks to promising states.</li>
+          <li><strong>Why it helps:</strong> Branching mid-trajectory reuses early progress instead of paying to replay the whole prefix from scratch, and value-guided pruning concentrates compute on states most likely to reach the goal.</li>
+          <li><strong>Why that matters (waiting_or_movement):</strong> Interactive environments make every action costly in time and side effects; structured tree search saves wasted steps when states can be snapshotted or simulated, but breaks when real-world actions cannot be undone.</li>
+          <li><strong>Simple picture:</strong> Saving your video game right before a tricky boss fight so you can try three different tactics from the door, instead of replaying the whole game from level one each time.</li>
+          <li><strong>Disproof test:</strong> If flat independent restarts from turn 0 reached the same solve rate per unit compute as value-guided tree search on reversible multi-step environments, branching and backtracking would yield no speedup.</li>
+        </ol>
+
+        <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
+        <p><strong>Familiar situation:</strong> Using git branches to try two different refactors on a codebase before merging the cleaner one.</p>
+        <p><strong>What the analogy does not preserve:</strong> A git branch is exact and free to reset, whereas web apps, external APIs, and physical robots often have hidden server-side state that cannot be rolled back cleanly.</p>
+        <div class="desk-card">
+          <h3>Transfer Puzzle</h3>
+          <p>An e-commerce agent tries to use tree search on a live shopping site by placing orders on three branches and picking the cheapest checkout. Why does this fail catastrophically?</p>
+          <details>
+            <summary><strong>Reveal Rubric &amp; Mechanism</strong></summary>
+            <p><em>Same mechanism:</em> Both hit the reversibility boundary of waiting_or_movement: tree search requires cheap, side-effect-free state resets or a faithful simulator.</p>
+            <ul>
+              <li><strong>Strong:</strong> Explains that live checkout actions are irreversible side effects, so tree search must stop before committing (or run inside a read-only/simulated sandbox) rather than branching across live purchases.</li>
+              <li><strong>Partial:</strong> Says not to place real orders without connecting reversibility to the core requirement of tree search.</li>
+              <li><strong>Misconception:</strong> Thinks browser Back-button navigation makes any web task reversible for tree search.</li>
+            </ul>
+          </details>
+        </div>
+
+        <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
+        <ul><li><strong>State-Space Tree Search (MCTS / Best-First)</strong>: Branching, evaluating, and backtracking across intermediate environment states instead of flat episode restarts.</li><li><strong>World-Model / Sandbox Simulation</strong>: Testing candidate action branches in a reversible replica before committing to the real environment.</li></ul>
+        <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/2026-11-17-jy-koh.txt</code> (SHA-256: <code>f2110d62585e5a34…</code> · scope: <code>selected_sections_read</code>)</p>
+        <ul><li>L21 slides (2026-11-17-jy-koh.txt, JY Koh, 100 pages): &#x27;Sampling and refining -&gt; Structured Search&#x27;, &#x27;Search, simulation, and delegation&#x27; in interactive environments.</li></ul>
+        <p><strong>Evidence boundaries:</strong> Tree search value depends heavily on value-model calibration and cheap environment snapshotting; a miscalibrated value model prunes the true solution branch.</p>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

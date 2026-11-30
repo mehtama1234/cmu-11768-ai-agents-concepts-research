@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zero-GPU Labs · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="kit/tokens.css" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="index.html">Start</a>
+      <a href="syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+    <h1>Zero-GPU Local Verification Labs</h1>
+    <p>Deterministic pure-Python experiments (<code>experiments/run_all.py</code>) verifying each CMU 11-768 theme's core mechanism and boundary condition.</p>
+    <div class="desk-grid">
+        <article class="desk-card">
+          <span class="pill pill-accent">Measured Local Run</span>
+          <h3>KV-Cache Prefix Stability &amp; 6k-Token Compaction (L3 / A1 Part 2)</h3>
+          <div class="bar-row"><div class="bar-label"><span>Prefix Broken (No Cache)</span><strong>245.2 k billable tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Stable Prefix (Cached)</span><strong>37.8 k billable tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:15.4%"></div></div></div><div class="bar-row"><div class="bar-label"><span>6k Compaction + Cache</span><strong>30.5 k billable tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:12.4%"></div></div></div>
+          <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
+  &quot;turns&quot;: 30,
+  &quot;uncached_billable_tokens&quot;: 245250,
+  &quot;stable_prefix_cached_billable_tokens&quot;: 37755,
+  &quot;compacted_6k_billable_tokens&quot;: 30465,
+  &quot;compaction_events&quot;: 3,
+  &quot;cache_savings_pct&quot;: 84.6,
+  &quot;compacted_savings_pct&quot;: 87.6,
+  &quot;unpinned_constraint_survival_prob&quot;: 0.422,
+  &quot;pinned_constraint_survival_prob&quot;: 1.0
+}</pre></details>
+        </article>
+        
+        <article class="desk-card">
+          <span class="pill pill-accent">Measured Local Run</span>
+          <h3>Progressive Disclosure SKILL.md vs. Eager Injection (L4 / A1 Part 1.4)</h3>
+          <div class="bar-row"><div class="bar-label"><span>2 skills (Eager)</span><strong>1300 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:10.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>5 skills (Eager)</span><strong>3250 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:25.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>10 skills (Eager)</span><strong>6500 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:50.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>20 skills (Eager)</span><strong>13000 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>2 skills (Progressive)</span><strong>720 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:5.5%"></div></div></div><div class="bar-row"><div class="bar-label"><span>5 skills (Progressive)</span><strong>825 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:6.3%"></div></div></div><div class="bar-row"><div class="bar-label"><span>10 skills (Progressive)</span><strong>1000 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:7.7%"></div></div></div><div class="bar-row"><div class="bar-label"><span>20 skills (Progressive)</span><strong>1350 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:10.4%"></div></div></div>
+          <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
+  &quot;catalog_20_eager_tokens&quot;: 13000,
+  &quot;catalog_20_progressive_tokens&quot;: 1350,
+  &quot;catalog_20_reduction_pct&quot;: 89.6,
+  &quot;rows&quot;: [
+    {
+      &quot;catalog_size&quot;: 2,
+      &quot;eager_prompt_tokens&quot;: 1300,
+      &quot;progressive_prompt_tokens&quot;: 720,
+      &quot;token_reduction_pct&quot;: 44.6
+    },
+    {
+      &quot;catalog_size&quot;: 5,
+      &quot;eager_prompt_tokens&quot;: 3250,
+      &quot;progressive_prompt_tokens&quot;: 825,
+      &quot;token_reduction_pct&quot;: 74.6
+    },
+    {
+      &quot;catalog_size&quot;: 10,
+      &quot;eager_prompt_tokens&quot;: 6500,
+      &quot;progressive_prompt_tokens&quot;: 1000,
+      &quot;token_reduction_pct&quot;: 84.6
+    },
+    {
+      &quot;catalog_size&quot;: 20,
+      &quot;eager_prompt_tokens&quot;: 13000,
+      &quot;progressive_prompt_tokens&quot;: 1350,
+      &quot;token_reduction_pct&quot;: 89.6
+    }
+  ]
+}</pre></details>
+        </article>
+        
+        <article class="desk-card">
+          <span class="pill pill-accent">Measured Local Run</span>
+          <h3>A2 Terminal-Exclusion Macro-MCC vs. Naive Accuracy (A2)</h3>
+          <div class="bar-row"><div class="bar-label"><span>Rubber-Stamp (Acc)</span><strong>0.781 score</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Rubber-Stamp (MCC)</span><strong>0.0 score</strong></div><div class="bar-track"><div class="bar-fill" style="width:2.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Noisy VLM (MCC)</span><strong>0.402 score</strong></div><div class="bar-track"><div class="bar-fill" style="width:51.5%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Grounded (MCC)</span><strong>0.778 score</strong></div><div class="bar-track"><div class="bar-fill" style="width:99.6%"></div></div></div>
+          <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
+  &quot;n_runs&quot;: 200,
+  &quot;rubber_stamp&quot;: {
+    &quot;macro_mcc&quot;: 0.0,
+    &quot;macro_accuracy&quot;: 0.781,
+    &quot;per_family_mcc&quot;: {
+      &quot;execution_failure&quot;: 0.0,
+      &quot;wrong_data&quot;: 0.0,
+      &quot;wrong_chart&quot;: 0.0,
+      &quot;hard_to_read&quot;: 0.0
+    }
+  },
+  &quot;noisy_vlm_baseline&quot;: {
+    &quot;macro_mcc&quot;: 0.402,
+    &quot;macro_accuracy&quot;: 0.79,
+    &quot;per_family_mcc&quot;: {
+      &quot;execution_failure&quot;: 0.164,
+      &quot;wrong_data&quot;: 0.505,
+      &quot;wrong_chart&quot;: 0.508,
+      &quot;hard_to_read&quot;: 0.43
+    }
+  },
+  &quot;grounded_validator&quot;: {
+    &quot;macro_mcc&quot;: 0.778,
+    &quot;macro_accuracy&quot;: 0.927,
+    &quot;per_family_mcc&quot;: {
+      &quot;execution_failure&quot;: 0.61,
+      &quot;wrong_data&quot;: 0.863,
+      &quot;wrong_chart&quot;: 0.865,
+      &quot;hard_to_read&quot;: 0.776
+    }
+  }
+}</pre></details>
+        </article>
+        
+        <article class="desk-card">
+          <span class="pill pill-accent">Measured Local Run</span>
+          <h3>Sequence-Extension Stitching &amp; Sync vs. Async GRPO Utilization (L12 / A3)</h3>
+          <div class="bar-row"><div class="bar-label"><span>Sync GRPO Util (%)</span><strong>25.4 % GPU utilization</strong></div><div class="bar-track"><div class="bar-fill" style="width:27.5%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Async GRPO Util (%)</span><strong>92.4 % GPU utilization</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div>
+          <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
+  &quot;turns&quot;: 12,
+  &quot;stitched_tokens_processed&quot;: 6800,
+  &quot;unstitched_tokens_processed&quot;: 48600,
+  &quot;sequence_extension_speedup_x&quot;: 7.15,
+  &quot;sync_gpu_utilization_pct&quot;: 25.4,
+  &quot;async_gpu_utilization_pct&quot;: 92.4
+}</pre></details>
+        </article>
+        
+        <article class="desk-card">
+          <span class="pill pill-accent">Measured Local Run</span>
+          <h3>Repeated Sampling Pass@k vs. Verifier False-Positive Ceiling (L20)</h3>
+          <div class="bar-row"><div class="bar-label"><span>k=1 Oracle</span><strong>0.2 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:20.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=4 Oracle</span><strong>0.59 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:59.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=16 Oracle</span><strong>0.972 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:97.2%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=64 Oracle</span><strong>1.0 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=256 Oracle</span><strong>1.0 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=1 Verifier</span><strong>0.18 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:18.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=4 Verifier</span><strong>0.456 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:45.6%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=16 Verifier</span><strong>0.598 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:59.8%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=64 Verifier</span><strong>0.6 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:60.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>k=256 Verifier</span><strong>0.6 solve rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:60.0%"></div></div></div>
+          <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
+  &quot;base_p&quot;: 0.2,
+  &quot;verifier_true_accept_q&quot;: 0.9,
+  &quot;verifier_false_accept_r&quot;: 0.15,
+  &quot;asymptotic_verifier_ceiling&quot;: 0.6,
+  &quot;rows&quot;: [
+    {
+      &quot;k&quot;: 1,
+      &quot;oracle_pass_at_k&quot;: 0.2,
+      &quot;verifier_selected_acc&quot;: 0.18
+    },
+    {
+      &quot;k&quot;: 4,
+      &quot;oracle_pass_at_k&quot;: 0.59,
+      &quot;verifier_selected_acc&quot;: 0.456
+    },
+    {
+      &quot;k&quot;: 16,
+      &quot;oracle_pass_at_k&quot;: 0.972,
+      &quot;verifier_selected_acc&quot;: 0.598
+    },
+    {
+      &quot;k&quot;: 64,
+      &quot;oracle_pass_at_k&quot;: 1.0,
+      &quot;verifier_selected_acc&quot;: 0.6
+    },
+    {
+      &quot;k&quot;: 256,
+      &quot;oracle_pass_at_k&quot;: 1.0,
+      &quot;verifier_selected_acc&quot;: 0.6
+    }
+  ]
+}</pre></details>
+        </article>
+        
+        <article class="desk-card">
+          <span class="pill pill-accent">Measured Local Run</span>
+          <h3>Defense-in-Depth Containment Against Unsafe Tool Actions (L13 / L16)</h3>
+          <div class="bar-row"><div class="bar-label"><span>No Sandbox, No Monitor</span><strong>100.0 % unsafe escape rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Prompt-Only Guardrail</span><strong>38.0 % unsafe escape rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:38.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Sandbox + Least-Privilege Creds</span><strong>9.0 % unsafe escape rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:9.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Sandbox + Cred Isolation + Runtime Monitor</span><strong>1.5 % unsafe escape rate</strong></div><div class="bar-track"><div class="bar-fill" style="width:2.0%"></div></div></div>
+          <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
+  &quot;escape_rates&quot;: {
+    &quot;No Sandbox, No Monitor&quot;: 1.0,
+    &quot;Prompt-Only Guardrail&quot;: 0.38,
+    &quot;Sandbox + Least-Privilege Creds&quot;: 0.09,
+    &quot;Sandbox + Cred Isolation + Runtime Monitor&quot;: 0.015
+  }
+}</pre></details>
+        </article>
+        </div>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

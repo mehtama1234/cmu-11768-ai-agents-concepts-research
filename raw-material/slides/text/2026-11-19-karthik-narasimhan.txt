@@ -1,0 +1,474 @@
+--- PAGE 1 ---
+?
+How to Trust 
+Your AI Agents
+Evaluation when generation is cheap
+Karthik Narasimhan
+Princeton University
+
+--- PAGE 2 ---
+A quick poll
+
+Review every line
+Who reads everything an agent 
+writes before using it?
+Cost: your hours
+?
+What goes in the middle?
+
+YOLO
+Who has merged or sent agent 
+output they didn’t fully read?
+Cost: silent errors
+All human time All risk
+
+--- PAGE 3 ---
+Generation is cheap. 
+Verification is expensive.
+Every era of AI has depended on the source (who) and expense (time, 
+money) of obtaining ground truth.
+The verification ladder
+Human labels Environment reward Developer tests Simulated user + final state ?
+
+--- PAGE 4 ---
+Ground truth: the presenter’s say-soPart 1 · How evaluation shaped the field
+The demo era
+Success = impressive demo.
+SHRDLU, ELIZA, expert systems. Each worked 
+inside its own small world.
+Brittle outside the script
+No way to measure progress
+> Pick up a big red block.
+OK.
+SHRDLU, Terry Winograd, MIT, c. 1970
+
+--- PAGE 5 ---
+Rung 1 · Human labelsPart 1 · How evaluation shaped the field
+The task era
+STEP 1
+Define a 
+narrow task
+Parsing, digits, QA
+STEP 2
+Pay humans 
+for gold labels
+Expensive
+STEP 3
+Train a model 
+to reproduce 
+them
+Mostly classifiers
+STEP 4
+Report 
+accuracy
+Checking is free
+One field 
+becomes three
+NLP Vision RL
+Penn Treebank · 1993
+(S (NP The cat) (VP sat))
+MNIST · 1998
+3 8 1 7
+TREC QA · 1999
+Q: Who wrote Hamlet?
+
+--- PAGE 6 ---
+Rung 1 · Human labelsPart 1 · How evaluation shaped the field
+Bigger datasets
+Penn Treebank
+1993 
+4.5M words
+MNIST
+1998 
+70K digits
+ImageNet
+2009 
+now 14M images
+MS COCO
+2014 
+330K images
+SQuAD
+2016 
+100K questions
+GLUE → 
+SuperGLUE
+2018–19
+1990 2020
+Atari (ALE)
+2013 
+arcade games
+Go · Gym + MuJoCo
+2016 
+a board game and 
+simulated robots
+Datasets got larger and harder, but each one 
+stayed fixed.
+Labeled datasets RL environments
+
+--- PAGE 7 ---
+Rung 1 · Human labelsPart 1 · How evaluation shaped the field
+Saturation
+Years from release to human-level performance
+MNIST
+1998 ~18
+ImageNet
+2009 ~6
+GLUE
+2018 ~1
+SuperGLUE, the harder successor, lasted less than two years.
+Static benchmarks 
+have a half-life.
+Goodhart’s law: once a 
+measure becomes the 
+target, it stops being a 
+good measure.
+Source: Kiela et al., 2021, “Dynabench: Rethinking Benchmarking in NLP”
+
+--- PAGE 8 ---
+Rung 2 · Environment rewardPart 2 · Agent benchmarks
+From labels to environments
+Predict
+Input Model Label
+One step. To check it, compare with the gold label.
+Act
+Agent
+action
+observation, reward
+Environment
+Many steps, many valid solutions, side effects. To check 
+it, a program has to decide what counts as success.
+Early versions
+Text games · LSTM-DQN, 2015
+> go north
+TextWorld · Jericho
+Generated and classic text games
+MiniWoB · 2017
+Small web tasks: click, type, submit
+
+--- PAGE 9 ---
+Rung 2 · Environment rewardPart 2 · Agent benchmarks
+WebShop (2022)
+1M+
+real products
+~12K
+instructions written by people
+The reward is computed automatically: how well the chosen 
+product matches a hidden goal product.
+Principle
+A realistic environment with a reward that scales 
+without human graders
+Left open
+The reward is a proxy for what the user wanted
+Yao, Chen, Yang, Narasimhan, 2022, “WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents”
+
+--- PAGE 10 ---
+Rung 3 · Developer testsPart 2 · Agent benchmarks
+SWE-bench (2023)
+2,000+
+real GitHub issues
+2% → 90%+
+solved, 2023 to today
+Principle
+Real tasks, checked by running 
+the developers’ tests
+Left open
+Tests miss things, so 
+the benchmark needed 
+checking too
+Jimenez, Yang et al., 2023, “SWE-bench” · Today’s number is on the human-validated Verified subset.
+
+--- PAGE 11 ---
+Rung 4 · Simulated user + final statePart 2 · Agent benchmarks
+τ-bench (2024)
+Metric
+pass^k: the agent solves the same 
+task on all k tries
+Principle
+Simulate the user, then check the 
+final database state
+Lesson
+Capability (pass@1) and reliability 
+(pass^k) come apart
+Yao, Shinn, Razavi, Narasimhan, 2024, “τ-bench” · In the plot, solid lines are pass^k and dotted lines are pass@k.
+
+--- PAGE 12 ---
+Part 2 · Agent benchmarks
+The verification ladder
+RUNG 1
+Human labels
+ImageNet, SQuAD, 
+GLUE
+Cost: paid per label
+RUNG 2
+Environment 
+reward
+WebShop
+Cost: build the 
+environment once
+RUNG 3
+Developer tests
+SWE-bench
+Cost: reuse tests that 
+already exist
+RUNG 4
+User simulation + 
+final state checks
+τ-bench
+Cost: model calls for 
+every run
+RUNG 5
+?
+Long tasks with no 
+ready-made check
+Where each one falls short
+Saturates quickly Reward is a proxy Tests are incomplete One pass isn’t reliability Still open
+Each step automates more of the checking, but for a narrower set of tasks.
+
+--- PAGE 13 ---
+Rung 4 · Simulated user + final statePart 2 · Agent benchmarks
+Current landscape
+WebArena (Zhou et al., 2023)
+More web and OS benchmarks
+Mind2Web VisualWebArena WebVoyager
+WorkArena BrowseComp OSWorld-Verified
+Professional work
+GDPval Finance Agent
+BigLaw Bench
+Coding and terminal
+SWE-bench Pro
+Terminal-Bench 2.0
+Research and ML
+MLE-bench RE-Bench
+PaperBench
+Assistants and tool use
+GAIA
+τ²-bench MCP-Atlas
+The same problems keep showing up
+Saturated quickly Test data may leak into training Bugs in the benchmarks themselves
+On benchmark bugs: Zhu et al., 2025, agentic benchmark checklist
+
+--- PAGE 14 ---
+Rung 5 · ?Part 2 · Agent benchmarks
+Time horizons
+Length of task an agent finishes half the time (log scale)
+1 minute
+1 hour
+1 work day
+1 week
+2023 2024 2025 2026 2027
+4–7 months
+for that task length to double
+A one-minute task is easy to check, 
+but what about a one-week task?
+The next rung is missing
+Who checks a week of agent work?
+After METR (Kwa et al., 2025, and later updates), approximate
+
+--- PAGE 15 ---
+Part 3 · What’s next
+The verification problem
+1
+Errors are subtle and nuanced
+Hard for a person to spot
+2
+There is too much output
+More than anyone can review
+Checking used to be much cheaper than doing. For 
+long tasks, that gap is closing.
+Human time needed
+Task length
+Time to verify
+Time to generate
+A sketch, not data
+
+--- PAGE 16 ---
+Part 3 · What’s next
+Two pillars
+PILLAR 1
+Reliability
+A property of the agent. Does it work 
+every time?
+PILLAR 2
+Trust
+A property of the person and the agent 
+together. Does the person know when to 
+rely on it?
+Easy to verify Hard to verify
+Reliable agent Delegate Blind faith
+Unreliable 
+agent Spot-check Don’t use
+The goal is for us to have calibrated reliance on AI agents. Trusting too little 
+and trusting too much are both failures.
+Lee and See, 2004, “Trust in Automation: Designing for Appropriate Reliance”
+
+--- PAGE 17 ---
+Pillar 1 · Reliability
+Evaluation as a continuous process
+1. Deploy 2. Log every run
+3. Find failures4. Write new tests
+The test set keeps 
+changing, so it can’t be 
+memorized
+Living benchmarks
+New tasks added all the time, like SWE-bench-Live 
+and LiveCodeBench
+Production monitoring
+Keep measuring after launch, on real usage
+Continuous red-teaming
+Keep looking for new ways the agent breaks
+
+--- PAGE 18 ---
+Pillar 1 · Reliability
+Reliability as a metric
+Agent A
+~60%
+pass@1
+~60%
+pass^8
+Agent B
+~60%
+pass@1
+0%
+pass^8
+Both score the same on a single try, 
+but they behave very differently.
+Also report
+Variance across seeds
+Reworded instructions
+Changes to the environment
+Cost and latency
+
+--- PAGE 19 ---
+Pillar 1 · Reliability
+Testing at scale
+1,000s or millions
+of simulated runs per agent
+Rare failures only show up in volume. 
+Group the failed runs to see which kinds of 
+failure you have.
+Other AREas that do this
+Self-driving: simulated miles
+Software: fuzzing
+Skipped a policy check Wrong tool inputs
+Gave up early
+
+--- PAGE 20 ---
+Pillar 1 · Reliability
+Scoring the whole trajectory
+1. Read the 
+request
+2. Look up the 
+order
+3. Skip the ID 
+check
+Policy violation
+4. Cancel the 
+order
+Checker unsure: 
+ask a person
+5. Refund to a 
+new card
+Unsafe action
+6. Tell the 
+user it’s done
+Pass
+Outcome score
+The order did get cancelled 2 flags
+Process score
+Two steps a careful person would not take
+Humans are the scarce resource. Send them the important steps where the automatic 
+checker is least sure.
+
+--- PAGE 21 ---
+Pillar 2 · Trust
+How we already trust
+ People
+Track record
+Credentials
+Audits
+Accountability
+ Software
+Tests
+Types
+Code review
+Continuous integration
+ Agents
+?
+?
+?
+?
+
+--- PAGE 22 ---
+Pillar 2 · Trust
+Show your work
+Output only
+Here is the patch.
+To check it, the person has to read 
+the entire thing or redo the work.
+Output plus evidence
+Here is the patch. Tests it ran Citations
+Logs Proofs, e.g. Lean
+A reason for each change
+The person checks the evidence instead of redoing the work.
+
+--- PAGE 23 ---
+Pillar 2 · Trust
+Where to look
+  def apply_refund(order, amount):
++     if amount > order.total:
++         raise ValueError("too large")
+      ledger.credit(order.user, amount)
++     db.run("DELETE FROM holds", order.user) Low confidence
++     order.status = "refunded"
++     notify(order.user, "refund")
++     audit.log("refund", order.id)
+The agent points the reviewer 
+to the few lines that need a 
+careful read.
+Ways to do it
+Calibrated confidence
+Flags on uncertain parts
+Summaries of what it did
+Review by risk
+Spot-checks and audits
+
+--- PAGE 24 ---
+Pillar 2 · Trust
+Earned autonomy
+Agents get more freedom on a type of task as their track record on it 
+grows, the way driving automation is described in levels.
+A good agent also knows when to ask
+LEVEL 1
+Suggest
+The person does 
+the work
+LEVEL 2
+Draft
+The person approves 
+every step
+LEVEL 3
+Act, ask first on 
+risky steps
+LEVEL 4
+Act, with 
+sample audits
+LEVEL 5
+Act alone
+On this type of 
+task only
+
+--- PAGE 25 ---
+Evaluation in AI has steadily 
+moved from careful human 
+checking to automation.
+The current problem is making verification keep 
+up with what agents can do.
+RUNG 5 
+Reliability 
+measured at scale
+Evidence with the 
+output
+Attention where it 
+matters
+Autonomy that is 
+earned

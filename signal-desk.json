@@ -2,7 +2,7 @@
   "domain_id": "cmu-11768-ai-agents-concepts-research",
   "source_type": "course",
   "drive_subfolder": "cmu-11768-ai-agents-concepts-research",
-  "watch_urls": [],
+  "watch_urls": ["https://www.cmu-agents.com/"],
   "include_roots": [
     "analysis",
     "raw-material",

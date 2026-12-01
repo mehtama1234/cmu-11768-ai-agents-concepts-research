@@ -1,0 +1,120 @@
+{
+  "domain_id": "cmu-11768-ai-agents-concepts-research",
+  "labs_passed": 8,
+  "labs_total": 8,
+  "labs": [
+    {
+      "lab_id": "lab01_harness_loops_and_tool_protocols",
+      "topic": "harness-loops-and-tool-protocols",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "episodes": 200,
+        "turns_per_episode": 30,
+        "unmasked_crash_completion_pct": 41.5,
+        "pda_masked_recoverable_completion_pct": 87.0,
+        "codeact_roundtrip_reduction_x": 6.0
+      },
+      "takeaway": "Over 30-turn episodes, a 3% unmasked parse error compounds into 58.5% crashes, whereas PDA masking + recoverable error observations lift completion to 87.0% and CodeAct cuts round-trips 6x."
+    },
+    {
+      "lab_id": "lab02_context_economics_and_compaction",
+      "topic": "context-economics-and-compaction",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "turns": 30,
+        "prefix_broken_billable_tokens": 245250,
+        "stable_prefix_cached_tokens": 37755,
+        "compacted_6k_billable_tokens": 30465,
+        "cache_savings_pct": 84.6,
+        "compaction_events": 3,
+        "unpinned_rule_survival_prob": 0.422,
+        "pinned_rule_survival_prob": 1.0
+      },
+      "takeaway": "Stable prefix caching cuts 30-turn billable tokens by 84.6% (245250 -> 37755), while pinning rules outside 3 compactions prevents constraint survival from dropping to 0.422."
+    },
+    {
+      "lab_id": "lab03_skills_memory_and_grounded_planning",
+      "topic": "skills-memory-and-grounded-planning",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "catalog_20_eager_tokens": 13000,
+        "catalog_20_progressive_tokens": 1350,
+        "prompt_token_reduction_pct": 89.6,
+        "open_loop_8step_success_pct": 26.0,
+        "affordance_replanned_success_pct": 84.0
+      },
+      "takeaway": "Progressive disclosure cuts 20-skill prompt overhead by 89.6% (13000 -> 1350 tokens), and affordance-checked replanning lifts 8-step task completion from 26.0% to 84.0% under state drift."
+    },
+    {
+      "lab_id": "lab04_coding_gui_and_deep_research_domains",
+      "topic": "coding-gui-and-deep-research-domains",
+      "fundamental_limit": "information",
+      "metrics": {
+        "trials": 300,
+        "gui_pixel_only_click_pct": 62.3,
+        "gui_hybrid_dom_click_pct": 95.0,
+        "research_single_hop_recall_pct": 32.0,
+        "research_multi_hop_recall_pct": 91.0
+      },
+      "takeaway": "Hybrid DOM+visual grounding lifts GUI click success from 62.3% to 95.0% under layout shifts, and multi-hop search lifts cross-referenced recall from 32.0% to 91.0%."
+    },
+    {
+      "lab_id": "lab05_trajectory_sft_and_group_rl",
+      "topic": "trajectory-sft-and-group-rl",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "unmasked_observation_loss_share_pct": 85.0,
+        "masked_observation_loss_share_pct": 0.0,
+        "reinforce_negative_updates_on_failures": 0,
+        "grpo_negative_updates_on_failures": 6,
+        "grpo_win_advantage": 0.75,
+        "grpo_fail_advantage": -0.25,
+        "all_zero_group_total_gradient_signal": 0.0
+      },
+      "takeaway": "Unmasked SFT wastes 85.0% of token loss on uncontrollable stdout; meanwhile raw 0/1 REINFORCE gives 0 negative updates on 6 failures vs. 6 negative updates (-0.25) under GRPO—until all-zero groups collapse signal to 0.0."
+    },
+    {
+      "lab_id": "lab06_tito_sequence_extension_and_async_rl",
+      "topic": "tito-sequence-extension-and-async-rl",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "turns": 12,
+        "stitched_tokens": 6800,
+        "unstitched_tokens": 48600,
+        "sequence_extension_speedup_x": 7.15,
+        "sync_grpo_gpu_utilization_pct": 25.4,
+        "async_grpo_gpu_utilization_pct": 92.4
+      },
+      "takeaway": "Preserving sequence extension stitches 12 turns into 6800 vs. 48600 tokens (7.15x less work), while async producer-consumer GRPO lifts GPU utilization from 25.4% under straggler barriers to 92.4%."
+    },
+    {
+      "lab_id": "lab07_agent_evals_sandboxing_and_monitoring",
+      "topic": "agent-evals-sandboxing-and-monitoring",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "rubber_stamp_macro_accuracy": 0.782,
+        "rubber_stamp_macro_mcc": 0.0,
+        "grounded_validator_macro_mcc": 0.778,
+        "grounded_validator_macro_accuracy": 0.926,
+        "prompt_only_unsafe_escape_pct": 38.0,
+        "defense_in_depth_unsafe_escape_pct": 1.5
+      },
+      "takeaway": "A blind rubber-stamp judge scores 78.2% accuracy yet 0.000 macro-MCC (vs. 0.778 for a grounded validator), while layering sandbox + credential proxy + runtime monitor cuts unsafe action escape from 38.0% to 1.5%."
+    },
+    {
+      "lab_id": "lab08_trajectory_search_frameworks_and_trust",
+      "topic": "trajectory-search-frameworks-and-trust",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "oracle_pass_at_64": 1.0,
+        "verifier_selected_at_64": 0.6,
+        "asymptotic_verifier_ceiling": 0.6,
+        "bloated_prs_cleared_per_day": 9,
+        "bloated_prs_backlog_per_day": 31,
+        "scoped_verified_prs_cleared_per_day": 12,
+        "scoped_verified_backlog_per_day": 0
+      },
+      "takeaway": "At k=64, oracle Pass@64 reaches 1.0 while a 15%-FPR verifier caps selection at 0.6 (ceiling 0.6); similarly, dumping 40 bloated PRs/day creates a 31-PR daily backlog whereas 12 clarified, test-verified PRs clear with 0 backlog."
+    }
+  ]
+}

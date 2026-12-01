@@ -24,5 +24,5 @@ More tries almost guarantee one right answer, yet a noisy picker gets fooled by 
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Pass@k Verifier Ceiling & PDR/RTV** (Selection cap from noisy pickers, eased by distilling summaries across tries), **Reversible Tree Search** (Branching from saved midpoints only when actions can be undone or simulated), **Generation-Verification Asymmetry** (Cheap fast generation colliding with scarce human checking bandwidth)
-- **Source:** `research/deep-surveys/trajectory-search-frameworks-and-trust.md` (SHA-256: `d46859632d471d78…`)
+- **Source:** `research/deep-surveys/trajectory-search-frameworks-and-trust.md` (SHA-256: `816c96775ce0f452…`)
 - **What proof does not establish:** When an exact automated verifier covers 100% of correctness with zero human reading, silent autonomous scaling beats pausing for human clarification.

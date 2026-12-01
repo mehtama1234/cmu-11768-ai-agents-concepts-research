@@ -24,5 +24,5 @@ Wrap the writer in an outer loop with a shaped output slot so only valid button 
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **ReAct Agent Harness** (Outer observe-think-act loop around a frozen model), **PDA Constrained Decoding** (Token-level output slot blocking syntax-breaking tokens), **Programmatic Tool Calling (CodeAct)** (Using sandboxed code scripts to compose multiple tool actions in one turn)
-- **Source:** `research/deep-surveys/harness-loops-and-tool-protocols.md` (SHA-256: `ab5fd2e7e36f48d8…`)
+- **Source:** `research/deep-surveys/harness-loops-and-tool-protocols.md` (SHA-256: `5fa5577888e3ccc3…`)
 - **What proof does not establish:** Grammar masks guarantee form only—never factual truth, safe permissions, or optimal tool choice—so destructive tools still require sandboxing and authorization.

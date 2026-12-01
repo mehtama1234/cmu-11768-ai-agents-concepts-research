@@ -24,5 +24,5 @@ In saved logs, the helper controls only its own choice, never the computer reply
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Action-Only Loss Masking** (Grading only the helper's own choices while masking computer replies), **Group-Relative Policy Optimization (GRPO)** (Comparing a group of tries on the same puzzle against their group average without a critic)
-- **Source:** `research/deep-surveys/trajectory-sft-and-group-rl.md` (SHA-256: `058e803c76f8265d…`)
+- **Source:** `research/deep-surveys/trajectory-sft-and-group-rl.md` (SHA-256: `305cfdef09d9c9d9…`)
 - **What proof does not establish:** When a task is too hard (0/G solve) or too easy (G/G solve), group variance is zero and GRPO produces zero gradient; outcome rewards also assign uniform credit across all turns.

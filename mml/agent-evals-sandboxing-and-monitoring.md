@@ -24,5 +24,5 @@ When failures are rare, a blind judge that stamps 'good' on every run earns high
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Terminal-Exclusion Macro-MCC** (Balanced correlation score across error families that scores blind rubber-stampers at 0.000), **Least-Privilege Credential Proxy** (Keeping master keys outside the sandbox fence and exposing only narrow capped actions), **Runtime Trajectory Monitor** (Active watch layer inspecting tool calls and results mid-run to block unsafe moves)
-- **Source:** `research/deep-surveys/agent-evals-sandboxing-and-monitoring.md` (SHA-256: `d2963598c4cf87d9…`)
+- **Source:** `research/deep-surveys/agent-evals-sandboxing-and-monitoring.md` (SHA-256: `b580c80a73f61fd1…`)
 - **What proof does not establish:** MCC does not automatically check explanation grounding, and sandboxes plus monitors cannot catch subtle semantic bugs that stay within permitted scopes.

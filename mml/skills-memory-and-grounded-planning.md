@@ -24,5 +24,5 @@ Loading twenty full guides at once creates clutter that crowds out focus and ove
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Progressive Disclosure (`SKILL.md`)** (Short menu in base prompt, full guide loaded on demand), **Skill Induction (Voyager / Stitch / LILO)** (Extracting reusable parameterized routines from verified past trajectories), **Affordance-Grounded Planning** (Filtering proposed plan subgoals by what the environment can actually execute right now)
-- **Source:** `research/deep-surveys/skills-memory-and-grounded-planning.md` (SHA-256: `6b2ca27e17296d75…`)
+- **Source:** `research/deep-surveys/skills-memory-and-grounded-planning.md` (SHA-256: `2cc0148fe6de8f89…`)
 - **What proof does not establish:** Poorly written trigger descriptions cause false-negative misses or near-miss misfires, and self-induced skills can hurt performance (13/87 tasks in SkillsBench) if not regression-tested.

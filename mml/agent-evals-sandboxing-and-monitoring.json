@@ -68,7 +68,7 @@
     "source": "research/deep-surveys/agent-evals-sandboxing-and-monitoring.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "MCC does not automatically check explanation grounding, and sandboxes plus monitors cannot catch subtle semantic bugs that stay within permitted scopes.",
-    "source_sha256": "d2963598c4cf87d9d36fac1bf6629e8476fd93ec94ae0cb3dbc7a7e274de75c5"
+    "source_sha256": "b580c80a73f61fd10ab734f02be0a896b6b966511e257d8b09a80702faa5976e"
   },
   "challenge": "If our agent runs inside Docker, aren't our production databases safe? No—if read/write DB credentials are mounted into the container's `.env`, any prompt injection or shell command inside Docker can still drop production tables.",
   "transfer": {

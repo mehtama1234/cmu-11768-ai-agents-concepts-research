@@ -24,5 +24,5 @@ One slow episode forces every other machine to wait idle at the finish line, so 
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Token-In, Token-Out (TITO)** (Transporting exact token pieces instead of plain text between sampler and trainer), **Sequence-Extension Stitching & Prefix Trees (AReaL-DTA)** (Merging shared turn prefixes into one pass or tree to avoid repeated attention work), **Async Producer-Consumer GRPO** (Overlapping rollout workers with weight updates under bounded staleness and importance weighting)
-- **Source:** `research/deep-surveys/tito-sequence-extension-and-async-rl.md` (SHA-256: `ca7f0720f7c579b3…`)
+- **Source:** `research/deep-surveys/tito-sequence-extension-and-async-rl.md` (SHA-256: `e7c6230cd656fd82…`)
 - **What proof does not establish:** If max staleness is too loose or importance weighting is disabled, off-policy lag destabilizes training; episodes longer than trainer memory still require chunking or context parallelism.

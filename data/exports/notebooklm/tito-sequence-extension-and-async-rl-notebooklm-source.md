@@ -17,6 +17,20 @@
 
 ## Evidence Boundaries
 - Unbounded staleness or omitting importance weighting causes off-policy policy-lag collapse; exact stitching is still bounded by trainer max sequence length.
+<!-- DEEP-ENRICHMENT -->
+## Code-Level Walkthrough (`raw-material/assignments/code/assignment-3/scottyrl/`)
+- **`scottyrl/datagen.py` (`extension_suffix`, `stitch_trajectory`, `trajectory_to_training_sequences`):** Checks whether turn `t+1`'s `prompt_tokens` is a strict token-ID extension of `accumulated` (previous prompt + completion). When true, stitches the whole episode into one masked `TokenSequence` with exact sampling logprobs (TITO); when false (e.g., `<|endoftext|>` stop or stripped `<think>` history), cleanly splits into separate training sequences.
+- **`scottyrl/chat_templates/qwen3_5.jinja`:** Exposes `enable_thinking` and `preserve_thinking_history` template knobs so multi-turn rollouts can preserve sequence extension across turns.
+- **`scottyrl/train/async_grpo.py` (`AsyncGRPOTrainer`):** Decouples `rollout_worker(results, task_iter)` from the learner via an async queue; `active_policy()` captures `(policy, version)` atomically, `collect_fresh_batch(results, stats)` discards entries exceeding max staleness, and `publish_policy(version)` snapshots updated weights in-flight.
+
+## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)
+- **`[2310.08560]` (2023-10-12) MemGPT** — *MemGPT: Towards LLMs as Operating Systems* (Charles Packer, Sarah Wooders, Kevin Lin): Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis. To enable using context beyond limi…
+- **`[2604.16529]` (2026-04-16) Scaling Test-Time Compute for Agentic Coding** — *Scaling Test-Time Compute for Agentic Coding* (Joongwon Kim, Wannan Yang, Kelvin Niu): Test-time scaling has become a powerful way to improve large language models. However, existing methods are best suited to short, bounded outputs that can be directly compared, ranked or refined. Long-horizon coding agen…
+- **`[2207.01206]` (2022-07-04) WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents** — *WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents* (Shunyu Yao, Howard Chen, John Yang): Existing benchmarks for grounding language in interactive environments either lack real-world linguistic elements, or prove difficult to scale up due to substantial human involvement in the collection of data or feedback…
+- **`[2310.06770]` (2023-10-10) SWE-bench: Can Language Models Resolve Real-World GitHub Issues?** — *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* (Carlos E. Jimenez, John Yang, Alexander Wettig): Language models have outpaced our ability to evaluate them effectively, but for their future development it is essential to study the frontier of their capabilities. We find real-world software engineering to be a rich,…
+- **`[2503.15478]` (2025-03-19) SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks** — *SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks* (Yifei Zhou, Song Jiang, Yuandong Tian): Large language model (LLM) agents need to perform multi-turn interactions in real-world tasks. However, existing multi-turn RL algorithms for optimizing LLM agents fail to perform effective credit assignment over multipl…
+- **`[2603.01203]` (2026-03-01) How Well Does Agent Development Reflect Real-World Work?** — *How Well Does Agent Development Reflect Real-World Work?* (Zora Zhiruo Wang, Sanidhya Vijayvargiya, Aspen Chen): AI agents are increasingly developed and evaluated on benchmarks relevant to human work, yet it remains unclear how representative these benchmarking efforts are of the labor market as a whole. In this work, we systemati…
+- **`[2510.01123]` (2025-10-01) Rethinking Thinking Tokens: LLMs as Improvement Operators (PDR)** — *Rethinking Thinking Tokens: LLMs as Improvement Operators* (Lovish Madaan, Aniket Didolkar, Suchin Gururangan): Reasoning training incentivizes LLMs to produce long chains of thought (long CoT), which among other things, allows them to explore solution strategies with self-checking. This results in higher accuracy, but inflates co…
 
 ---
 
@@ -46,5 +60,5 @@ One slow episode forces every other machine to wait idle at the finish line, so 
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Token-In, Token-Out (TITO)** (Transporting exact token pieces instead of plain text between sampler and trainer), **Sequence-Extension Stitching & Prefix Trees (AReaL-DTA)** (Merging shared turn prefixes into one pass or tree to avoid repeated attention work), **Async Producer-Consumer GRPO** (Overlapping rollout workers with weight updates under bounded staleness and importance weighting)
-- **Source:** `research/deep-surveys/tito-sequence-extension-and-async-rl.md` (SHA-256: `ca7f0720f7c579b3…`)
+- **Source:** `research/deep-surveys/tito-sequence-extension-and-async-rl.md` (SHA-256: `e7c6230cd656fd82…`)
 - **What proof does not establish:** If max staleness is too loose or importance weighting is disabled, off-policy lag destabilizes training; episodes longer than trainer memory still require chunking or context parallelism.

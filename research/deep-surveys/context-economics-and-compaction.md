@@ -15,3 +15,11 @@
 
 ## Evidence Boundaries
 - Exact dollar savings depend on provider KV-cache TTL and discount schedules; aggressive compaction too early can drop subtle debugging clues needed later in the trajectory.
+<!-- DEEP-ENRICHMENT -->
+## Code-Level Walkthrough (`raw-material/assignments/code/assignment-1/src/assignment/agent/base.py`)
+- **`rough_message_tokens(messages)` & `estimate_active_prompt_tokens(self)`:** Calibrates local prompt-size estimates against the provider's latest reported token `usage` without requiring a provider-specific tokenizer.
+- **`maybe_compact_context(self)` → `compact_context(self)`:** Triggered right before the next action request once estimated tokens exceed `compact_threshold_tokens` (6,000 tokens in A1 Part 2 on `django__django-15368`). Preserves the system prompt, task specification, and `compaction_keep_recent_steps` verbatim while summarizing the older prefix within `compaction_max_tokens`.
+
+## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)
+- **`[2310.08560]` (2023-10-12) MemGPT** — *MemGPT: Towards LLMs as Operating Systems* (Charles Packer, Sarah Wooders, Kevin Lin): Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis. To enable using context beyond limi…
+- **`[2503.09572]` (2025-03-12) Plan-and-Act** — *Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks* (Lutfi Eren Erdogan, Nicholas Lee, Sehoon Kim): Large language models (LLMs) have shown remarkable advancements in enabling language agents to tackle simple tasks. However, applying them for complex, multi-step, long-horizon tasks remains a challenge. Recent work have…

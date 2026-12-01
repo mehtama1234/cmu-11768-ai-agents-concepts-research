@@ -24,6 +24,18 @@
 
 ## Evidence Boundaries
 - Best-of-N saturation assumes imperfect verifiers; exact executable test suites avoid false-accept ceilings. Optimal clarification cadence depends on task stakes and reversibility.
+<!-- DEEP-ENRICHMENT -->
+## Code-Level Walkthrough & Systems Synthesis (`L14–L22` + `raw-material/readings/arxiv-papers-digest.json`)
+- Bridges OpenHands event-stream sandboxes (`L14`) and deterministic workflow graphs (`L15`) with test-time compute scaling (`L20` `Pass@k`, Parallel-Distill-Refine, Recursive Tournament Voting, fixed-weight harness optimization), reversible state-space tree search (`L21`), and generation-verification asymmetry (`L19` *Completion != Collaboration*, `L22` *How to Trust Your AI Agents*).
+
+## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)
+- **`[2210.02406]` (2022-10-05) Decomposed Prompting** — *Decomposed Prompting: A Modular Approach for Solving Complex Tasks* (Tushar Khot, Harsh Trivedi, Matthew Finlayson): Few-shot prompting is a surprisingly powerful way to use Large Language Models (LLMs) to solve various tasks. However, this approach struggles as the task complexity increases or when the individual reasoning steps of th…
+- **`[2205.10625]` (2022-05-21) Least-to-Most Prompting** — *Least-to-Most Prompting Enables Complex Reasoning in Large Language Models* (Denny Zhou, Nathanael Schärli, Le Hou): Chain-of-thought prompting has demonstrated remarkable performance on various natural language reasoning tasks. However, it tends to perform poorly on tasks which requires solving problems harder than the exemplars shown…
+- **`[2510.25744]` (2025-10-29) Completion ≠ Collaboration: Scaling Collaborative Effort with Agents** — *Completion $\neq$ Collaboration: Scaling Collaborative Effort with Agents* (Shannon Zejiang Shen, Valerie Chen, Ken Gu): Current evaluations of agents remain centered around one-shot task completion, failing to account for the inherently iterative and collaborative nature of many real-world problems, where human goals are often underspecif…
+- **`[2511.19399]` (2025-11-24) DR Tulu** — *DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research* (Rulin Shao, Akari Asai, Shannon Zejiang Shen): Deep research agents perform multi-step research to produce long-form, well-attributed answers. However, most open deep research agents are trained on easily verifiable short-form QA tasks via reinforcement learning with…
+- **`[2604.16529]` (2026-04-16) Scaling Test-Time Compute for Agentic Coding** — *Scaling Test-Time Compute for Agentic Coding* (Joongwon Kim, Wannan Yang, Kelvin Niu): Test-time scaling has become a powerful way to improve large language models. However, existing methods are best suited to short, bounded outputs that can be directly compared, ranked or refined. Long-horizon coding agen…
+- **`[2407.21787]` (2024-07-31) Large Language Monkeys: Scaling Inference Compute with Repeated Sampling** — *Large Language Monkeys: Scaling Inference Compute with Repeated Sampling* (Bradley Brown, Jordan Juravsky, Ryan Ehrlich): Scaling the amount of compute used to train language models has dramatically improved their capabilities. However, when it comes to inference, we often limit models to making only one attempt at a problem. Here, we explo…
+- **`[2207.01206]` (2022-07-04) WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents** — *WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents* (Shunyu Yao, Howard Chen, John Yang): Existing benchmarks for grounding language in interactive environments either lack real-world linguistic elements, or prove difficult to scale up due to substantial human involvement in the collection of data or feedback…
 
 ---
 
@@ -53,5 +65,5 @@ More tries almost guarantee one right answer, yet a noisy picker gets fooled by 
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Pass@k Verifier Ceiling & PDR/RTV** (Selection cap from noisy pickers, eased by distilling summaries across tries), **Reversible Tree Search** (Branching from saved midpoints only when actions can be undone or simulated), **Generation-Verification Asymmetry** (Cheap fast generation colliding with scarce human checking bandwidth)
-- **Source:** `research/deep-surveys/trajectory-search-frameworks-and-trust.md` (SHA-256: `d46859632d471d78…`)
+- **Source:** `research/deep-surveys/trajectory-search-frameworks-and-trust.md` (SHA-256: `816c96775ce0f452…`)
 - **What proof does not establish:** When an exact automated verifier covers 100% of correctness with zero human reading, silent autonomous scaling beats pausing for human clarification.

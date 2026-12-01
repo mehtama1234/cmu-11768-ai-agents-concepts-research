@@ -68,7 +68,7 @@
     "source": "research/deep-surveys/skills-memory-and-grounded-planning.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Poorly written trigger descriptions cause false-negative misses or near-miss misfires, and self-induced skills can hurt performance (13/87 tasks in SkillsBench) if not regression-tested.",
-    "source_sha256": "6b2ca27e17296d753e5d4bdbadf5951d84787b70d2f46296b81affbc55a4b4d4"
+    "source_sha256": "2cc0148fe6de8f894766c1d328d6d262d496156e234b1073341f74ad86c904e5"
   },
   "challenge": "If skills lift average pass rate by 16.6 points, why not auto-generate a skill after every task? Because unverified skills accumulate clutter and displace stronger default behaviors once more than 3–4 skills compete in context.",
   "transfer": {

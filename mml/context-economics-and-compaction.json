@@ -64,7 +64,7 @@
     "source": "research/deep-surveys/context-economics-and-compaction.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Over-aggressive compaction erases subtle intermediate error traces needed for debugging, and compaction itself incurs a one-time cache reset on the compacted turn.",
-    "source_sha256": "bef422f0ba0e1a27f160685031d97a2ab57bcad692ada84b822d66bd20cf760a"
+    "source_sha256": "ed34d22fcf672c074f7a9761263603be5decc6b07529dedc0c7b83b4ecf361b3"
   },
   "challenge": "Does a 1-million-token context window eliminate the need for compaction? No—even when tokens fit in memory, quadratic prefill cost, attention dilution over noisy logs, and KV-cache memory pressure still degrade latency and accuracy.",
   "transfer": {

@@ -68,7 +68,7 @@
     "source": "research/deep-surveys/harness-loops-and-tool-protocols.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Grammar masks guarantee form only—never factual truth, safe permissions, or optimal tool choice—so destructive tools still require sandboxing and authorization.",
-    "source_sha256": "ab5fd2e7e36f48d8d4f8f37800ddad2ee73a1cfb2b3e8307c7370aebb401d569"
+    "source_sha256": "5fa5577888e3ccc32655b3a4235a69586f4e191940770921d92d397b3446b9b5"
   },
   "challenge": "If frontier models already emit valid JSON 99% of the time, why keep grammar masks? Because over a 50-turn autonomous loop, a 1% per-turn parse failure compounds into ~40% episode failure unless masked or made recoverable.",
   "transfer": {

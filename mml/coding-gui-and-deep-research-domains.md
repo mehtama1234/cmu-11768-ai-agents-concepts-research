@@ -24,5 +24,5 @@ Code gives a clear test check after every small edit, while a live screen shifts
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Localize-Reproduce-Edit-Verify Loop** (Four-step coding workflow anchored by immutable executable tests), **Hybrid GUI Grounding (Visual + Accessibility/DOM)** (Pairing screen images with structured UI trees to survive layout shifts), **Multi-Hop Deep Research Loop** (Iterative query refinement following newly discovered clues to cited proof)
-- **Source:** `research/deep-surveys/coding-gui-and-deep-research-domains.md` (SHA-256: `9f24cf9c7c6c09a2…`)
+- **Source:** `research/deep-surveys/coding-gui-and-deep-research-domains.md` (SHA-256: `ef6499986ac55b44…`)
 - **What proof does not establish:** Domain grounding is bounded by test-suite coverage (coding), canvas-only apps without DOM metadata (GUIs), and poisoned or incomplete web indexes (research).

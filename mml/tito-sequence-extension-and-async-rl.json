@@ -68,7 +68,7 @@
     "source": "research/deep-surveys/tito-sequence-extension-and-async-rl.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "If max staleness is too loose or importance weighting is disabled, off-policy lag destabilizes training; episodes longer than trainer memory still require chunking or context parallelism.",
-    "source_sha256": "ca7f0720f7c579b329858e191053975be08a4b78507632500558e5bcebf6a193"
+    "source_sha256": "e7c6230cd656fd82eaf19b72ae75f202ce82978819ad76e54eda0f24ebef385c"
   },
   "challenge": "Doesn't stripping old `<think>` blocks save context length? Yes for inference, but during RL training it breaks the sequence-extension property and forces the trainer to process each turn as a separate overlapping sequence—multiplying total training tokens.",
   "transfer": {

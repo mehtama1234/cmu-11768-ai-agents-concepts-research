@@ -68,7 +68,7 @@
     "source": "research/deep-surveys/trajectory-search-frameworks-and-trust.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "When an exact automated verifier covers 100% of correctness with zero human reading, silent autonomous scaling beats pausing for human clarification.",
-    "source_sha256": "d46859632d471d7879c415f89fbaed28f95ce79f5a1af4dfdebf94449ac710a3"
+    "source_sha256": "816c96775ce0f4521df746c7a508427678ef4cfec13678836656da685e62c361"
   },
   "challenge": "If automation horizons double every ~7 months, won't human review disappear? Even as autonomous horizons grow, high-stakes ambiguous goals still require human specification and calibrated trust signals—making verification ergonomics more valuable, not less.",
   "transfer": {

@@ -64,7 +64,7 @@
     "source": "research/deep-surveys/trajectory-sft-and-group-rl.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "When a task is too hard (0/G solve) or too easy (G/G solve), group variance is zero and GRPO produces zero gradient; outcome rewards also assign uniform credit across all turns.",
-    "source_sha256": "058e803c76f8265d8e7b3644d374aa585d4f02c9b4439658e407f6987c736f3b"
+    "source_sha256": "305cfdef09d9c9d9b4a573325745036a51c4ca9c3071f038406aff6b3a873ef8"
   },
   "challenge": "Why not skip SFT and run GRPO from scratch? If the base model solves 0% of multi-turn tasks initially, every group has all-zero rewards and flat zero gradients—so masked SFT warm-start is required to enter the solvable band.",
   "transfer": {

@@ -17,6 +17,18 @@
 
 ## Evidence Boundaries
 - SkillsBench metrics reflect its 87-task evaluation suite; self-induced skills can codify brittle habits unless gated by outcome verification and human or automated regression checks.
+<!-- DEEP-ENRICHMENT -->
+## Code-Level Walkthrough (`raw-material/assignments/code/assignment-1/src/assignment/agent/base.py`)
+- **`Agent.load_skills(self, skills_path)`:** Scans skill directories for one `SKILL.md` per folder, parses YAML frontmatter (`name`, `description`), and exposes *only* the compact metadata catalog in the system prompt (progressive disclosure). Full procedural bodies stay unloaded until the agent explicitly calls `invoke_skill`, verified by unit tests checking that unloaded skill tokens (e.g., `patch.txt`) never appear in the base prompt.
+
+## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)
+- **`[2210.02406]` (2022-10-05) Decomposed Prompting** — *Decomposed Prompting: A Modular Approach for Solving Complex Tasks* (Tushar Khot, Harsh Trivedi, Matthew Finlayson): Few-shot prompting is a surprisingly powerful way to use Large Language Models (LLMs) to solve various tasks. However, this approach struggles as the task complexity increases or when the individual reasoning steps of th…
+- **`[2310.08560]` (2023-10-12) MemGPT** — *MemGPT: Towards LLMs as Operating Systems* (Charles Packer, Sarah Wooders, Kevin Lin): Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis. To enable using context beyond limi…
+- **`[2205.10625]` (2022-05-21) Least-to-Most Prompting** — *Least-to-Most Prompting Enables Complex Reasoning in Large Language Models* (Denny Zhou, Nathanael Schärli, Le Hou): Chain-of-thought prompting has demonstrated remarkable performance on various natural language reasoning tasks. However, it tends to perform poorly on tasks which requires solving problems harder than the exemplars shown…
+- **`[2409.07429]` (2024-09-11) Agent Workflow Memory (AWM)** — *Agent Workflow Memory* (Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried): Despite the potential of language model-based agents to solve real-world tasks such as web navigation, current methods still struggle with long-horizon tasks with complex action trajectories. In contrast, humans can flex…
+- **`[2504.06821]` (2025-04-09) Agent Skill Induction (ASI)** — *Inducing Programmatic Skills for Agentic Tasks* (Zora Zhiruo Wang, Apurva Gandhi, Graham Neubig): To succeed in common digital tasks such as web navigation, agents must carry out a variety of specialized tasks such as searching for products or planning a travel route. To tackle these tasks, agents can bootstrap thems…
+- **`[2602.16699]` (2026-02-18) Calibrate-Then-Act** — *Calibrate-Then-Act: Cost-Aware Exploration in LLM Agents* (Wenxuan Ding, Nicholas Tomlin, Greg Durrett): LLM agents are deployed in environments where they must interact to acquire information. In these scenarios, the agent must reason about inherent cost-uncertainty tradeoffs in how to act, such as when to stop exploring a…
+- **`[2204.01691]` (2022-04-04) SayCan** — *Do As I Can, Not As I Say: Grounding Language in Robotic Affordances* (Michael Ahn, Anthony Brohan, Noah Brown): Large language models can encode a wealth of semantic knowledge about the world. Such knowledge could be extremely useful to robots aiming to act upon high-level, temporally extended instructions expressed in natural lan…
 
 ---
 
@@ -46,5 +58,5 @@ Loading twenty full guides at once creates clutter that crowds out focus and ove
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Progressive Disclosure (`SKILL.md`)** (Short menu in base prompt, full guide loaded on demand), **Skill Induction (Voyager / Stitch / LILO)** (Extracting reusable parameterized routines from verified past trajectories), **Affordance-Grounded Planning** (Filtering proposed plan subgoals by what the environment can actually execute right now)
-- **Source:** `research/deep-surveys/skills-memory-and-grounded-planning.md` (SHA-256: `6b2ca27e17296d75…`)
+- **Source:** `research/deep-surveys/skills-memory-and-grounded-planning.md` (SHA-256: `2cc0148fe6de8f89…`)
 - **What proof does not establish:** Poorly written trigger descriptions cause false-negative misses or near-miss misfires, and self-induced skills can hurt performance (13/87 tasks in SkillsBench) if not regression-tested.

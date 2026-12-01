@@ -18,6 +18,17 @@
 
 ## Evidence Boundaries
 - Group-relative binary outcome RL eliminates critic memory overhead but assigns uniform credit across all turns in a long episode unless augmented with turn-level credit assignment.
+<!-- DEEP-ENRICHMENT -->
+## Code-Level Walkthrough (`raw-material/assignments/code/assignment-3/scottyrl/`)
+- **`scottyrl/advantages.py` (`compute_group_advantages(rewards, method)`):** Computes per-trajectory advantages over a group of `G` rollouts for one task, supporting raw `reinforce` (binary 0/1 reward) vs. group-centered `grpo` (`r_i - mean(r)`), isolating why uncentered 0/1 rewards stall on failed rollouts and why all-zero groups collapse gradient variance to 0.
+- **`scottyrl/train/sync.py` (`SyncTrainer`):** Implements `collect_batch(policy)` → `build_batch(groups)` → `update(seqs)` → `evaluate_now(policy)` over `Qwen/Qwen3.5-4B` (LoRA rank 32) on Number Search and TextCraft-Synth.
+
+## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)
+- **`[2308.08998]` (2023-08-17) ReST** — *Reinforced Self-Training (ReST) for Language Modeling* (Caglar Gulcehre, Tom Le Paine, Srivatsan Srinivasan): Reinforcement learning from human feedback (RLHF) can improve the quality of large language model's (LLM) outputs by aligning them with human preferences. We propose a simple algorithm for aligning LLMs with human prefer…
+- **`[2511.19399]` (2025-11-24) DR Tulu** — *DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research* (Rulin Shao, Akari Asai, Shannon Zejiang Shen): Deep research agents perform multi-step research to produce long-form, well-attributed answers. However, most open deep research agents are trained on easily verifiable short-form QA tasks via reinforcement learning with…
+- **`[2402.03300]` (2024-02-05) DeepSeekMath** — *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models* (Zhihong Shao, Peiyi Wang, Qihao Zhu): Mathematical reasoning poses a significant challenge for language models due to its complex and structured nature. In this paper, we introduce DeepSeekMath 7B, which continues pre-training DeepSeek-Coder-Base-v1.5 7B wit…
+- **`[2503.20783]` (2025-03-26) DrGRPO** — *Understanding R1-Zero-Like Training: A Critical Perspective* (Zichen Liu, Changyu Chen, Wenjun Li): DeepSeek-R1-Zero has shown that reinforcement learning (RL) at scale can directly enhance the reasoning capabilities of LLMs without supervised fine-tuning. In this work, we critically examine R1-Zero-like training by an…
+- **`[2312.06585]` (2023-12-11) ReST-EM** — *Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models* (Avi Singh, John D. Co-Reyes, Rishabh Agarwal): Fine-tuning language models~(LMs) on human-generated data remains a prevalent practice. However, the performance of such models is often limited by the quantity and diversity of high-quality human data. In this paper, we…
 
 ---
 
@@ -47,5 +58,5 @@ In saved logs, the helper controls only its own choice, never the computer reply
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Action-Only Loss Masking** (Grading only the helper's own choices while masking computer replies), **Group-Relative Policy Optimization (GRPO)** (Comparing a group of tries on the same puzzle against their group average without a critic)
-- **Source:** `research/deep-surveys/trajectory-sft-and-group-rl.md` (SHA-256: `058e803c76f8265d…`)
+- **Source:** `research/deep-surveys/trajectory-sft-and-group-rl.md` (SHA-256: `305cfdef09d9c9d9…`)
 - **What proof does not establish:** When a task is too hard (0/G solve) or too easy (G/G solve), group variance is zero and GRPO produces zero gradient; outcome rewards also assign uniform credit across all turns.

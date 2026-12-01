@@ -24,5 +24,5 @@ Every new step rereads all earlier notes, so total reading work grows fast. Keep
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **KV-Cache Prefix Stability** (Keeping leading notes unchanged so past attention work is reused), **Pinned-Rule Context Compaction** (Summarizing middle turns while keeping strict rules verbatim outside the summary)
-- **Source:** `research/deep-surveys/context-economics-and-compaction.md` (SHA-256: `bef422f0ba0e1a27…`)
+- **Source:** `research/deep-surveys/context-economics-and-compaction.md` (SHA-256: `ed34d22fcf672c07…`)
 - **What proof does not establish:** Over-aggressive compaction erases subtle intermediate error traces needed for debugging, and compaction itself incurs a one-time cache reset on the compacted turn.

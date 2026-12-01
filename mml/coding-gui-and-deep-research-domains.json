@@ -68,7 +68,7 @@
     "source": "research/deep-surveys/coding-gui-and-deep-research-domains.md",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Domain grounding is bounded by test-suite coverage (coding), canvas-only apps without DOM metadata (GUIs), and poisoned or incomplete web indexes (research).",
-    "source_sha256": "9f24cf9c7c6c09a20e153a0a2ee4b2447f76ecf65e01c62d428688bdf90d601d"
+    "source_sha256": "ef6499986ac55b442e51b2d96204c4dcd427c245fa8cb1d79d149e7dc813b4d9"
   },
   "challenge": "Won't a single giant vision-language model erase domain differences? Even a strong base model still cannot observe hidden DOM state from a cropped screenshot or guess a secret exhibit name it never searched for.",
   "transfer": {

@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-01T00:22:21+00:00",
+  "domain_id": "cmu-11768-ai-agents-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "cmu-11768-ai-agents-concepts-research",
+  "files_scanned": 50,
+  "new_files": 50,
+  "changed_files": 0,
+  "unchanged_files": 0,
+  "existing_mml_packets": 0,
+  "cluster_count": 2,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material",
+        "analysis"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 31,
+      "new_or_changed": 31,
+      "total_kb": 539.5,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/assignments/assignment-1/ASSIGNMENT.md",
+        "raw-material/assignments/assignment-1/README.md",
+        "raw-material/assignments/assignment-1/tree.txt",
+        "raw-material/assignments/assignment-2/ASSIGNMENT.md",
+        "raw-material/assignments/assignment-2/README.md"
+      ],
+      "all_files": [
+        "raw-material/assignments/assignment-1/ASSIGNMENT.md",
+        "raw-material/assignments/assignment-1/README.md",
+        "raw-material/assignments/assignment-1/tree.txt",
+        "raw-material/assignments/assignment-2/ASSIGNMENT.md",
+        "raw-material/assignments/assignment-2/README.md",
+        "raw-material/assignments/assignment-2/tree.txt",
+        "raw-material/assignments/assignment-3/ASSIGNMENT.md",
+        "raw-material/assignments/assignment-3/README.md",
+        "raw-material/assignments/assignment-3/tree.txt",
+        "raw-material/course-site/index.html",
+        "raw-material/slides/text/2026-10-27-zora-wang.txt",
+        "raw-material/slides/text/2026-11-10-valerie-chen.txt",
+        "raw-material/slides/text/2026-11-17-jy-koh.txt",
+        "raw-material/slides/text/2026-11-19-karthik-narasimhan.txt",
+        "raw-material/slides/text/lecture-01-agents.txt",
+        "raw-material/slides/text/lecture-02-tool-use.txt",
+        "raw-material/slides/text/lecture-03-long-context.txt",
+        "raw-material/slides/text/lecture-04-memory-and-skills.txt",
+        "raw-material/slides/text/lecture-05-planning.txt",
+        "raw-material/slides/text/lecture-06-coding-agents.txt",
+        "raw-material/slides/text/lecture-07-computer-use-agents.txt",
+        "raw-material/slides/text/lecture-08-sft.txt",
+        "raw-material/slides/text/lecture-09-rl-basics.txt",
+        "raw-material/slides/text/lecture-10-deep-research-agents.txt",
+        "raw-material/slides/text/lecture-11-rl-advanced.txt",
+        "raw-material/slides/text/lecture-12-rl-systems.txt",
+        "raw-material/slides/text/lecture-13-agent-safety.txt",
+        "raw-material/slides/text/lecture-14-openhands.txt",
+        "raw-material/slides/text/lecture-15-orchestration-and-monitoring.txt",
+        "raw-material/slides/text/lecture-18-multi-agent-systems.txt",
+        "raw-material/slides/text/lecture-20-search-basics.txt"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 19,
+      "new_or_changed": 19,
+      "total_kb": 87.3,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/affordance_grounded_planning.md",
+        "analysis/why-ladder/agent_frameworks_and_interface_shift.md",
+        "analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.md",
+        "analysis/why-ladder/coding_localize_edit_verify_loop.md"
+      ],
+      "all_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/affordance_grounded_planning.md",
+        "analysis/why-ladder/agent_frameworks_and_interface_shift.md",
+        "analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.md",
+        "analysis/why-ladder/coding_localize_edit_verify_loop.md",
+        "analysis/why-ladder/computer_use_gui_grounding.md",
+        "analysis/why-ladder/deep_research_retrieval_synthesis.md",
+        "analysis/why-ladder/harness_vs_weights_loop.md",
+        "analysis/why-ladder/human_multi_agent_trust_and_delegation.md",
+        "analysis/why-ladder/kv_cache_prefix_and_context_compaction.md",
+        "analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.md",
+        "analysis/why-ladder/progressive_disclosure_skills_and_induction.md",
+        "analysis/why-ladder/sandboxing_credentials_and_monitors.md",
+        "analysis/why-ladder/sparse_reward_baseline_and_grpo.md",
+        "analysis/why-ladder/terminal_exclusion_macro_mcc_eval.md",
+        "analysis/why-ladder/tito_and_sequence_extension.md",
+        "analysis/why-ladder/tool_protocols_and_constrained_decoding.md",
+        "analysis/why-ladder/trajectory_sft_action_masking.md",
+        "analysis/why-ladder/tree_search_and_simulation_in_environments.md"
+      ]
+    }
+  ]
+}

@@ -145,7 +145,9 @@ def page_shell(title: str, body: str, depth: int = 0) -> str:
   <nav class="desk-nav">
     <div>
       <a href="{prefix}index.html">Start</a>
-      <a href="{prefix}syllabus.html">30-Session Syllabus &amp; Readings</a>
+      <a href="{prefix}syllabus.html">Syllabus &amp; Readings</a>
+      <a href="{prefix}papers.html">Papers Matrix (61)</a>
+      <a href="{prefix}vision.html">Platform Vision</a>
       <a href="{prefix}labs.html">Zero-GPU Labs</a>
     </div>
     <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
@@ -358,6 +360,59 @@ def main() -> int:
     <div class="desk-grid">{"".join(lab_cards)}</div>
     """
     (SITE / "labs.html").write_text(page_shell("Zero-GPU Labs", labs_body, depth=0), encoding="utf-8")
+
+    # 4b. Papers Matrix page (61 arXiv papers)
+    papers_path = ROOT / "research" / "papers" / "papers-matrix.json"
+    if papers_path.is_file():
+        pm = json.loads(papers_path.read_text(encoding="utf-8"))
+        hl = pm["by_half_life"]
+        p_rows = []
+        for r in pm["papers"]:
+            p_rows.append(
+                f"<tr><td><a href='{esc(r['url'])}' target='_blank' rel='noopener'><code>{esc(r['arxiv_id'])}</code></a></td>"
+                f"<td>{esc(r['published'])}</td>"
+                f"<td><strong>{esc(r['label'])}</strong><br><small>{esc(r['core_finding'])}</small></td>"
+                f"<td><span class='pill'>{esc(r['fundamental_limit'])}</span><span class='pill pill-accent'>{esc(r['half_life'])}</span></td>"
+                f"<td>{esc(r['platform_plane'])}</td></tr>"
+            )
+        papers_body = f"""
+        <h1>Primary Papers &amp; Findings Matrix ({pm['total_papers']} arXiv Papers)</h1>
+        <p>Every arXiv paper linked in the CMU 11-768 syllabus, classified by fundamental limit, platform plane, and half-life (<code>durable_law</code>: {hl.get('durable_law',0)} · <code>active_systems_moat</code>: {hl.get('active_systems_moat',0)} · <code>temporary_harness_patch</code>: {hl.get('temporary_harness_patch',0)}).</p>
+        <table class="desk-table">
+          <thead><tr><th>arXiv</th><th>Date</th><th>Paper &amp; Grounded Finding</th><th>Limit &amp; Half-Life</th><th>Platform Plane</th></tr></thead>
+          <tbody>{"".join(p_rows)}</tbody>
+        </table>
+        """
+        (SITE / "papers.html").write_text(page_shell("Papers Matrix", papers_body, depth=0), encoding="utf-8")
+
+    # 4c. Platform Vision page (Multi-Product Company + Codex Handoff)
+    vision_docs = [
+        ("PLATFORM-NORTH-STAR.md", "Platform North Star (4-Plane Agent OS Substrate)"),
+        ("PRODUCT-PORTFOLIO.md", "4 North-Star Vertical Products (ForgeProof · VaultOps · CiteDesk · ScottyStudio)"),
+        ("SYSTEM-DESIGN-BACKEND.md", "Backend System Design (Postgres/TITO, Credential Proxy, Async GRPO)"),
+        ("SYSTEM-DESIGN-FRONTEND.md", "Frontend & UX System Design (Post-IDE Supervision Surface)"),
+        ("CODEX-HANDOFF-SPEC.md", "Codex Engineering Handoff Specification & Acceptance Tests"),
+    ]
+    v_cards = []
+    for fname, vtitle in vision_docs:
+        vp = ROOT / "research" / "vision" / fname
+        if vp.is_file():
+            content = vp.read_text(encoding="utf-8")
+            v_cards.append(
+                f'<details class="desk-card" style="margin-bottom:1rem" open>'
+                f'<summary style="cursor:pointer;font-size:1.08rem;font-weight:700">{esc(vtitle)} (<code>research/vision/{esc(fname)}</code>)</summary>'
+                f'<pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem">{esc(content)}</pre>'
+                f'</details>'
+            )
+    vision_body = f"""
+    <section class="desk-hero">
+      <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">Multi-Product Agent Company Blueprint</div>
+      <h1>4-Plane Agent OS Substrate &amp; 4 North-Star Products</h1>
+      <p>Implementation-ready backend, frontend, product portfolio, and Codex handoff specifications grounded in the 6 fundamental limits and 61 primary papers.</p>
+    </section>
+    {"".join(v_cards)}
+    """
+    (SITE / "vision.html").write_text(page_shell("Platform Vision", vision_body, depth=0), encoding="utf-8")
 
     # 5. Manifest with SHA-256 hashes
     manifest_files = {}

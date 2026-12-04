@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overview · CMU 11-768 Signal Desk</title>
+  <link rel="stylesheet" href="kit/tokens.css" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <nav class="desk-nav">
+    <div>
+      <a href="earlier-index.html">Start</a>
+      <a href="syllabus.html">Syllabus &amp; Readings</a>
+      <a href="papers.html">Papers Matrix (61)</a>
+      <a href="vision.html">Platform Vision</a>
+      <a href="labs.html">Zero-GPU Labs</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+  </nav>
+  <main class="desk-wrap">
+    
+    <section class="desk-hero">
+      <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">CMU 11-768 · Fall 2026 · Graham Neubig &amp; Daniel Fried</div>
+      <h1>AI Agents from First Principles: Harness, Evals, RL Systems &amp; Trust</h1>
+      <p>Evidence-pinned 5-Rung Why-Ladder and 3-Layer Plain-Language briefs covering all 30 sessions, 21 ingested slide decks, 75 syllabus readings, Assignments 1–3, and 6 deterministic zero-GPU verification labs.</p>
+      <div class="desk-stats">
+        <div class="desk-stat"><strong>18</strong><span>Validated MML Briefs</span></div>
+        <div class="desk-stat"><strong>21 / 21</strong><span>Slide Decks (1220 pages)</span></div>
+        <div class="desk-stat"><strong>75</strong><span>Pinned Syllabus Readings</span></div>
+        <div class="desk-stat"><strong>6</strong><span>Zero-GPU Verification Labs</span></div>
+      </div>
+    </section>
+    <h2 class="section-title">Theme 1 · Memory, Skills &amp; Grounded Planning</h2><div class="desk-grid">
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L5</span><span class="pill">feedback_or_delay</span></div>
+              <h3><a href="concepts/affordance_grounded_planning.html">Affordance-Grounded Planning vs. Unchecked Multi-Step Plans</a></h3>
+              <p>Why does a neat ten-step plan written before starting often fall apart by step three?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L6 · A1</span><span class="pill">feedback_or_delay</span></div>
+              <h3><a href="concepts/coding_localize_edit_verify_loop.html">Coding Agents: Localize, Reproduce, Edit, and Test-Verify</a></h3>
+              <p>Why do coding helpers break working features when they jump straight to rewriting a whole file?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L4 · A1</span><span class="pill">sample_support</span></div>
+              <h3><a href="concepts/progressive_disclosure_skills_and_induction.html">Progressive-Disclosure Skills, Episodic Memory, and Skill Induction</a></h3>
+              <p>Why does giving a helper twenty detailed how-to guides at once often make it perform worse than giving it a short menu?</p>
+            </article>
+            </div><h2 class="section-title">Theme 2 · Evaluation, Safety &amp; Frameworks</h2><div class="desk-grid">
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L14 · L15</span><span class="pill">information</span></div>
+              <h3><a href="concepts/agent_frameworks_and_interface_shift.html">Agent Frameworks, Workflows vs. Open Loops, and Post-IDE Interfaces</a></h3>
+              <p>When should you wire steps into a fixed flowchart versus letting an agent decide its own next move?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L13 · L16</span><span class="pill">boundary_constraint</span></div>
+              <h3><a href="concepts/sandboxing_credentials_and_monitors.html">Sandboxing, Credential Isolation, and Runtime Tool-Call Monitoring</a></h3>
+              <p>Why is telling a helper &#x27;never delete important files&#x27; in its instructions not enough to keep your data safe?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">A2</span><span class="pill">incentive_or_proxy_gap</span></div>
+              <h3><a href="concepts/terminal_exclusion_macro_mcc_eval.html">Evaluating Multi-Step Agents: Macro-MCC and Grounded Validators</a></h3>
+              <p>How can an automated judge get over eighty percent accuracy while catching zero real mistakes?</p>
+            </article>
+            </div><h2 class="section-title">Theme 3 · Agentic RL Algorithms &amp; Systems</h2><div class="desk-grid">
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L12 · A3</span><span class="pill">waiting_or_movement</span></div>
+              <h3><a href="concepts/async_grpo_stragglers_and_prefix_trees.html">Async Producer-Consumer RL, Straggler Rollouts, and Prefix Trees</a></h3>
+              <p>Why do expensive training computers sit mostly idle during agent practice, and what breaks when you stop making them wait?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L9 · L11 · A3</span><span class="pill">incentive_or_proxy_gap</span></div>
+              <h3><a href="concepts/sparse_reward_baseline_and_grpo.html">Sparse Multi-Turn Rewards, Baselines, and Group-Relative Advantages</a></h3>
+              <p>If a helper gets 1 point for winning and 0 for failing, why does naive score-weighted practice never teach it to avoid bad moves?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L12 · A3</span><span class="pill">boundary_constraint</span></div>
+              <h3><a href="concepts/tito_and_sequence_extension.html">Token-In Token-Out (TITO) and Sequence-Extension Trajectory Stitching</a></h3>
+              <p>Why can converting a helper&#x27;s output to plain text and back into pieces quietly wreck reinforcement training?</p>
+            </article>
+            </div><h2 class="section-title">Theme 4 · Vertical Agent Domains &amp; SFT</h2><div class="desk-grid">
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L7</span><span class="pill">information</span></div>
+              <h3><a href="concepts/computer_use_gui_grounding.html">Computer Use Agents: Visual Grounding vs. Structured UI State</a></h3>
+              <p>Why can an assistant that writes great code still miss a simple button on a web page?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L10</span><span class="pill">information</span></div>
+              <h3><a href="concepts/deep_research_retrieval_synthesis.html">Deep Research Agents: Iterative Search, Embeddings, and Grounded Synthesis</a></h3>
+              <p>Why does a single web search fail on hard research questions even when the answer is publicly online?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L8</span><span class="pill">sample_support</span></div>
+              <h3><a href="concepts/trajectory_sft_action_masking.html">Supervised Fine-Tuning on Agent Trajectories: Masking Observations</a></h3>
+              <p>When training a helper from saved transcripts, why must you hide the computer&#x27;s replies from the grading score?</p>
+            </article>
+            </div><h2 class="section-title">Theme 5 · Harness Engineering &amp; Core Primitives</h2><div class="desk-grid">
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L1 · A1</span><span class="pill">feedback_or_delay</span></div>
+              <h3><a href="concepts/harness_vs_weights_loop.html">Harness First, Weights Second: The Agent Loop Tradeoff</a></h3>
+              <p>When a software helper keeps making the same mistake, should you rewrite the helper&#x27;s habits or put guardrails around its workbench first?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L3 · A1</span><span class="pill">waiting_or_movement</span></div>
+              <h3><a href="concepts/kv_cache_prefix_and_context_compaction.html">Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction</a></h3>
+              <p>Why does a thirty-step helper suddenly get slow and expensive, and why can summarizing its notes make it forget a clear safety rule?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L2 · A1</span><span class="pill">boundary_constraint</span></div>
+              <h3><a href="concepts/tool_protocols_and_constrained_decoding.html">Tool Protocols, Grammar Masks, and Code as a Meta-Tool</a></h3>
+              <p>How do you let a text writer press real buttons on a computer without crashing the machine on a missing bracket?</p>
+            </article>
+            </div><h2 class="section-title">Theme 6 · Test-Time Search, Trust &amp; Interaction</h2><div class="desk-grid">
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L17 · L18 · L19 · L22</span><span class="pill">information</span></div>
+              <h3><a href="concepts/human_multi_agent_trust_and_delegation.html">Trust, Verification Asymmetry, and Human/Multi-Agent Delegation</a></h3>
+              <p>Why does making an assistant generate work faster sometimes slow down the human team reviewing it?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L20</span><span class="pill">incentive_or_proxy_gap</span></div>
+              <h3><a href="concepts/pass_at_k_verifier_ceiling_and_harness_opt.html">Repeated Sampling Pass@k, Verifier Ceilings, and Harness Optimization</a></h3>
+              <p>If trying a hard problem sixty-four times almost always produces one right answer, why does the final picked answer still get stuck?</p>
+            </article>
+            
+            <article class="desk-card">
+              <div><span class="pill pill-accent">L21</span><span class="pill">waiting_or_movement</span></div>
+              <h3><a href="concepts/tree_search_and_simulation_in_environments.html">Tree Search, Backtracking, and Simulation in Interactive Environments</a></h3>
+              <p>When is branching from a midpoint better than starting over, and when is backtracking impossible?</p>
+            </article>
+            </div>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("cmu11768-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("cmu11768-theme", next);
+    });
+  </script>
+</body>
+</html>

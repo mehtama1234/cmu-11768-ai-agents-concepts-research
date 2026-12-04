@@ -297,7 +297,7 @@ def main() -> int:
     </section>
     {"".join(theme_sections)}
     """
-    (SITE / "index.html").write_text(page_shell("Overview", index_body, depth=0), encoding="utf-8")
+    (SITE / "earlier-index.html").write_text(page_shell("Overview", index_body, depth=0), encoding="utf-8")
 
     # 3. Syllabus & Readings page
     rows_html = []

@@ -1,6 +1,6 @@
 # cmu-11768-ai-agents-concepts-research — Collection: analysis
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 19
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 19
 
 ## Source: `analysis/why-ladder/INDEX.md`
 

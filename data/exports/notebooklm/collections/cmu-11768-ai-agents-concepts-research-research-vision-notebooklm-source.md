@@ -1,6 +1,6 @@
 # cmu-11768-ai-agents-concepts-research — Collection: research-vision
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 5
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 5
 
 ## Source: `research/vision/CODEX-HANDOFF-SPEC.md`
 

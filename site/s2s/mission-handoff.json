@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-cmu-11768-ai-agents-concepts-research-s2s",
+    "source_repo": "cmu-11768-ai-agents-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "da2da855715dcb03777f5d9b2476d8205daf637d2fa6fd8466c0a32c666ca953",
+    "target_product": "citedesk",
+    "fundamental_limit": "boundary_constraint",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for cmu-11768-ai-agents-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "0b4ab9d5b00502acae3354ef90f56929963f8676efca196e05e7cf566a0f4a8e"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6ImJvdW5kYXJ5X2NvbnN0cmFpbnQiLCJtYXhfYnVkZ2V0X3VzZCI6MjUuMCwibWF4X2xhdGVuY3lfbXMiOjUwMDAsIm1pc3Npb25faWQiOiJtaXNzaW9uLWNtdS0xMTc2OC1haS1hZ2VudHMtY29uY2VwdHMtcmVzZWFyY2gtczJzIiwib2JqZWN0aXZlIjoiRm91ciBpbnRlcmxvY2tpbmcgcHJvZHVjdHMgYnVpbHQgb24gb25lIHNoYXJlZCBldmlkZW5jZS1waW5uZWQga2VybmVsIGZvciBjbXUtMTE3NjgtYWktYWdlbnRzLWNvbmNlcHRzLXJlc2VhcmNoLiIsInBheWxvYWRfc2hhMjU2IjoiMGI0YWI5ZDViMDA1MDJhY2FlMzM1NGVmOTBmNTY5Mjk5NjNmODY3NmVmY2ExOTZlMDVlN2NmNTY2YTBmNGE4ZSIsInNjaGVtYV92ZXJzaW9uIjoibWlzc2lvbi1zcGVjLWhhbmRvZmYudjEiLCJzb3VyY2VfcGF0aCI6InNpZ25hbC1kZXNrLmpzb24iLCJzb3VyY2VfcmVwbyI6ImNtdS0xMTc2OC1haS1hZ2VudHMtY29uY2VwdHMtcmVzZWFyY2giLCJzb3VyY2Vfc2hhMjU2IjoiZGEyZGE4NTU3MTVkY2IwMzc3N2Y1ZDliMjQ3NmQ4MjA1ZGFmNjM3ZDJmYTZmZDg0NjZjMGEzMmM2NjZjYTk1MyIsInRhcmdldF9wcm9kdWN0IjoiY2l0ZWRlc2sifQ==",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

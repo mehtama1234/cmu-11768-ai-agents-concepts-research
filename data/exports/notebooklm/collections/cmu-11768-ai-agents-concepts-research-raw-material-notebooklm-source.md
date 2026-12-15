@@ -1,6 +1,6 @@
 # cmu-11768-ai-agents-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 32
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 32
 
 ## Source: `raw-material/assignments/assignment-1/ASSIGNMENT.md`
 

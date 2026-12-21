@@ -1,6 +1,6 @@
 # cmu-11768-ai-agents-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 8
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 8
 
 ## Source: `research/deep-surveys/agent-evals-sandboxing-and-monitoring.md`
 

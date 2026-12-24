@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the boards' large explanatory drawings into kit/scenes/board/ as inline-SVG partials, unchanged.
 
-Usage: python3 extract_scenes.py s2s=<project dir> a2a=<dir> lt=<dir> bg=<dir> mm=<dir>
+Usage: python3 extract_scenes.py guide=<project dir> a2a=<dir> lt=<dir> bg=<dir> mm=<dir>
 
 Taken as they are: shapes, colours, stroke widths, text. The only edits: fixed width/height dropped,
 class="kit-scene" and data-scene added, ids prefixed with the scene name (so two scenes can share a page),
@@ -14,45 +14,45 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "scenes"
 # canvas board svg-index name group
 TABLE = """
-s2s Sc4Chip 2 chip-layout device
-s2s Sc1Device 1 finger-parts device
-s2s PrSlide03 0 finger-parts-slide device
-s2s Ch1CameraChallenge 0 camera-on-cable device
-s2s Ch5HearingChallenge 0 hearing-aid device
-s2s Ch4ConverterChallenge 0 memory-grid-converters device
-s2s Ch3DatacentreA 7 gpu-weights-travel device
-s2s RvTplConcept 2 crossbar-tile device
-s2s PrSlide07 1 four-grids device
-s2s Sc4Chip 3 row-voltage chart
-s2s PrSlide12 2 row-follows-input chart
-s2s An2Power 1 power-waterfall chart
-s2s An3Timing 1 timing-ledger chart
-s2s An3Timing 2 two-tracks chart
-s2s VcCompare 0 products-scatter chart
-s2s VcCompare 1 products-sorted chart
-s2s PrSlide02 0 seven-steps steps
-s2s PrSlide05 0 two-tracks-slide steps
-s2s PcBigPicture 1 seven-steps-paths-back steps
-s2s WsHowItWorks 17 seven-steps-row steps
-s2s VcBridge 0 six-stages steps
-s2s VcLadder 0 evidence-ladder steps
-s2s VcTrace 0 trace-six-levels steps
-s2s PcRipple 4 ripple-chain steps
-s2s Cp0Map 0 case-map map
-s2s Cp1Bars 0 case-bars chart
-s2s VdFrameChip 0 frame-chip-zoom storyboard
-s2s VdStoryboard 1 frame-v02-product-first storyboard
-s2s VdStoryboard 2 frame-v03-parts storyboard
-s2s VdStoryboard 3 frame-v04-power-bar storyboard
-s2s VdStoryboard 4 frame-v05-two-tracks storyboard
-s2s VdStoryboard 5 frame-v06-model-drops-in storyboard
-s2s VdStoryboard 6 frame-v07-zoom-chip storyboard
-s2s VdStoryboard 7 frame-v08-layout-draws storyboard
-s2s VdStoryboard 8 frame-v09-blanks-targets storyboard
-s2s VdStoryboard 9 frame-v10-twin-money storyboard
-s2s VdStoryboard 10 frame-v11-does-not-fit storyboard
-s2s VdStoryboard 11 frame-v12-converter-curve storyboard
-s2s VdStoryboard 12 frame-v13-status storyboard
+guide Sc4Chip 2 chip-layout device
+guide Sc1Device 1 finger-parts device
+guide PrSlide03 0 finger-parts-slide device
+guide Ch1CameraChallenge 0 camera-on-cable device
+guide Ch5HearingChallenge 0 hearing-aid device
+guide Ch4ConverterChallenge 0 memory-grid-converters device
+guide Ch3DatacentreA 7 gpu-weights-travel device
+guide RvTplConcept 2 crossbar-tile device
+guide PrSlide07 1 four-grids device
+guide Sc4Chip 3 row-voltage chart
+guide PrSlide12 2 row-follows-input chart
+guide An2Power 1 power-waterfall chart
+guide An3Timing 1 timing-ledger chart
+guide An3Timing 2 two-tracks chart
+guide VcCompare 0 products-scatter chart
+guide VcCompare 1 products-sorted chart
+guide PrSlide02 0 seven-steps steps
+guide PrSlide05 0 two-tracks-slide steps
+guide PcBigPicture 1 seven-steps-paths-back steps
+guide WsHowItWorks 17 seven-steps-row steps
+guide VcBridge 0 six-stages steps
+guide VcLadder 0 evidence-ladder steps
+guide VcTrace 0 trace-six-levels steps
+guide PcRipple 4 ripple-chain steps
+guide Cp0Map 0 case-map map
+guide Cp1Bars 0 case-bars chart
+guide VdFrameChip 0 frame-chip-zoom storyboard
+guide VdStoryboard 1 frame-v02-product-first storyboard
+guide VdStoryboard 2 frame-v03-parts storyboard
+guide VdStoryboard 3 frame-v04-power-bar storyboard
+guide VdStoryboard 4 frame-v05-two-tracks storyboard
+guide VdStoryboard 5 frame-v06-model-drops-in storyboard
+guide VdStoryboard 6 frame-v07-zoom-chip storyboard
+guide VdStoryboard 7 frame-v08-layout-draws storyboard
+guide VdStoryboard 8 frame-v09-blanks-targets storyboard
+guide VdStoryboard 9 frame-v10-twin-money storyboard
+guide VdStoryboard 10 frame-v11-does-not-fit storyboard
+guide VdStoryboard 11 frame-v12-converter-curve storyboard
+guide VdStoryboard 12 frame-v13-status storyboard
 a2a As0Map 1 record-trail steps
 a2a As0Map 2 what-exists steps
 a2a As20Domains 1 breadth-wheel map
@@ -119,7 +119,7 @@ mm Main 32 findings-stacked chart
 mm MmDecide 14 decision-timeline steps
 mm MmUnderstand 14 slope-chart chart
 """
-NAMES = {"s2s": "Sense to Silicon", "a2a": "Atom to Answer", "lt": "L&T AI Centre Home Designs", "bg": "Robot Buyer's Guide", "mm": "Murmur to Market"}
+NAMES = {"guide": "Drawing Set", "a2a": "Atom to Answer", "lt": "L&T AI Centre Home Designs", "bg": "Robot Buyer's Guide", "mm": "Murmur to Market"}
 
 def main(args):
     dirs = dict(a.split("=", 1) for a in args)

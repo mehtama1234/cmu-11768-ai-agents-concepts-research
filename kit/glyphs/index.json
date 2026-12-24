@@ -333,7 +333,7 @@
   "file": "filled/battery.svg",
   "viewBox": "0 0 380 190",
   "label": "A battery with most of its charge for other parts and one rust share for AI",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "converter",
@@ -341,7 +341,7 @@
   "file": "filled/converter.svg",
   "viewBox": "0 0 380 190",
   "label": "A converter: numbers in as steps, a signal out, arrows both ways",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "scale",
@@ -349,7 +349,7 @@
   "file": "filled/scale.svg",
   "viewBox": "0 0 380 190",
   "label": "A balance: the analog chip against the all-digital device",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "documents",
@@ -357,7 +357,7 @@
   "file": "filled/documents.svg",
   "viewBox": "0 0 380 190",
   "label": "A stack of research papers, some read in full and some by abstract only",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "tag",
@@ -365,7 +365,7 @@
   "file": "filled/tag.svg",
   "viewBox": "0 0 380 190",
   "label": "A tag with a question: what must this number beat?",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "shield",
@@ -373,7 +373,7 @@
   "file": "filled/shield.svg",
   "viewBox": "0 0 380 190",
   "label": "A shield with a tick: the safety check that sends work back to digital",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "finger",
@@ -381,7 +381,7 @@
   "file": "filled/finger.svg",
   "viewBox": "0 0 380 190",
   "label": "A robot finger in parts, joints marked, touching",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "network",
@@ -389,7 +389,7 @@
   "file": "filled/network.svg",
   "viewBox": "0 0 380 190",
   "label": "A trained model: layers of nodes joined by lines, the first layer in rust",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "split",
@@ -397,7 +397,7 @@
   "file": "filled/split.svg",
   "viewBox": "0 0 380 190",
   "label": "Work splitting into two paths: analog on top, digital below, a converter at each crossing",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "chip",
@@ -405,7 +405,7 @@
   "file": "filled/chip.svg",
   "viewBox": "0 0 380 190",
   "label": "A chip seen from above; a rust corner of its grid holds the weights",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "rerun-check",
@@ -597,7 +597,7 @@
   "file": "filled/grid-corner.svg",
   "viewBox": "0 0 380 190",
   "label": "",
-  "source": "Sense to Silicon \u00b7 AhConcept"
+  "source": "Drawing Set \u00b7 AhConcept"
  },
  {
   "name": "gauge",
@@ -605,7 +605,7 @@
   "file": "filled/gauge.svg",
   "viewBox": "0 0 380 190",
   "label": "",
-  "source": "Sense to Silicon \u00b7 AhConcept"
+  "source": "Drawing Set \u00b7 AhConcept"
  },
  {
   "name": "flask",
@@ -613,7 +613,7 @@
   "file": "filled/flask.svg",
   "viewBox": "0 0 380 190",
   "label": "",
-  "source": "Sense to Silicon \u00b7 AhLanding"
+  "source": "Drawing Set \u00b7 AhLanding"
  },
  {
   "name": "blocks",
@@ -621,7 +621,7 @@
   "file": "filled/blocks.svg",
   "viewBox": "0 0 380 190",
   "label": "",
-  "source": "Sense to Silicon \u00b7 AhLanding"
+  "source": "Drawing Set \u00b7 AhLanding"
  },
  {
   "name": "tag-dashed",
@@ -629,7 +629,7 @@
   "file": "filled/tag-dashed.svg",
   "viewBox": "0 0 380 190",
   "label": "",
-  "source": "Sense to Silicon \u00b7 AhLanding"
+  "source": "Drawing Set \u00b7 AhLanding"
  },
  {
   "name": "crossbar",
@@ -637,7 +637,7 @@
   "file": "filled/crossbar.svg",
   "viewBox": "0 0 380 190",
   "label": "",
-  "source": "Sense to Silicon \u00b7 AhLanding"
+  "source": "Drawing Set \u00b7 AhLanding"
  },
  {
   "name": "pixels",
@@ -645,7 +645,7 @@
   "file": "mini/pixels.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "image",
@@ -653,7 +653,7 @@
   "file": "mini/image.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "graph",
@@ -661,7 +661,7 @@
   "file": "mini/graph.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "play",
@@ -669,7 +669,7 @@
   "file": "mini/play.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "plug",
@@ -677,7 +677,7 @@
   "file": "mini/plug.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "cluster",
@@ -685,7 +685,7 @@
   "file": "mini/cluster.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "heat",
@@ -693,7 +693,7 @@
   "file": "mini/heat.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "sensor",
@@ -701,7 +701,7 @@
   "file": "mini/sensor.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "wave",
@@ -709,7 +709,7 @@
   "file": "mini/wave.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "staircase",
@@ -717,7 +717,7 @@
   "file": "mini/staircase.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "flag",
@@ -725,7 +725,7 @@
   "file": "mini/flag.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "pixels-to-chip",
@@ -733,7 +733,7 @@
   "file": "filled/pixels-to-chip.svg",
   "viewBox": "0 0 240 116",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "chip-link",
@@ -741,7 +741,7 @@
   "file": "filled/chip-link.svg",
   "viewBox": "0 0 240 116",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "report",
@@ -749,7 +749,7 @@
   "file": "filled/report.svg",
   "viewBox": "0 0 240 116",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "sliders",
@@ -757,7 +757,7 @@
   "file": "mini/sliders.svg",
   "viewBox": "0 0 52 52",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "cost",
@@ -765,7 +765,7 @@
   "file": "mini/cost.svg",
   "viewBox": "0 0 52 52",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "meter",
@@ -773,7 +773,7 @@
   "file": "mini/meter.svg",
   "viewBox": "0 0 52 52",
   "label": "",
-  "source": "Sense to Silicon \u00b7 Ch1CameraChallenge"
+  "source": "Drawing Set \u00b7 Ch1CameraChallenge"
  },
  {
   "name": "badge",
@@ -781,7 +781,7 @@
   "file": "icons/badge.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "shield-check",
@@ -789,7 +789,7 @@
   "file": "icons/shield-check.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "shield",
@@ -797,7 +797,7 @@
   "file": "icons/shield.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "nodes",
@@ -805,7 +805,7 @@
   "file": "icons/nodes.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "pulse",
@@ -813,7 +813,7 @@
   "file": "icons/pulse.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  },
  {
   "name": "chip",
@@ -821,6 +821,6 @@
   "file": "icons/chip.svg",
   "viewBox": "0 0 40 40",
   "label": "",
-  "source": "Sense to Silicon \u00b7 WsHome"
+  "source": "Drawing Set \u00b7 WsHome"
  }
 ]

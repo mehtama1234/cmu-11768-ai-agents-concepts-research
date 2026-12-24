@@ -5,7 +5,7 @@
   "file": "board/chip-layout.svg",
   "viewBox": "0 0 620 454",
   "label": "The converter circuit as drawn in the lab, 898 shapes on 21 layers, redrawn from its layout file",
-  "source": "Sense to Silicon · Sc4Chip",
+  "source": "Drawing Set · Sc4Chip",
   "labels": [],
   "min_text": null
  },
@@ -15,7 +15,7 @@
   "file": "board/finger-parts.svg",
   "viewBox": "0 0 1300 430",
   "label": "The P02 finger drawn as its parts, from the gel tip to the base, with the AI slot in the middle",
-  "source": "Sense to Silicon · Sc1Device",
+  "source": "Drawing Set · Sc1Device",
   "labels": [
    "GEL TIP",
    "BASE, TO THE HAND",
@@ -62,7 +62,7 @@
   "file": "board/finger-parts-slide.svg",
   "viewBox": "0 0 1696 520",
   "label": "The P02 finger drawn as its parts, from the gel tip to the base, with an empty AI slot in the middle",
-  "source": "Sense to Silicon · PrSlide03",
+  "source": "Drawing Set · PrSlide03",
   "labels": [
    "GEL TIP",
    "BASE, TO THE HAND",
@@ -99,7 +99,7 @@
   "file": "board/camera-on-cable.svg",
   "viewBox": "0 0 560 350",
   "label": "A dome camera on one cable from a PoE switch. The cable gives 12.95 W at the camera. The plan fills it: the camera up to 8.9 W, a companion chip's support parts, supply losses and 1.5 W for AI. A second model needing about 1 W does not fit.",
-  "source": "Sense to Silicon · Ch1CameraChallenge",
+  "source": "Drawing Set · Ch1CameraChallenge",
   "labels": [
    "PoE switch",
    "One cable: data and 12.95 W",
@@ -119,7 +119,7 @@
   "file": "board/hearing-aid.svg",
   "viewBox": "0 0 520 330",
   "label": "A behind-the-ear hearing aid with its coin battery. Sound comes in, cleaned sound goes out. Below, a power bar where AI is 22% and a delay bar of 10 ms.",
-  "source": "Sense to Silicon · Ch5HearingChallenge",
+  "source": "Drawing Set · Ch5HearingChallenge",
   "labels": [],
   "min_text": null
  },
@@ -129,7 +129,7 @@
   "file": "board/memory-grid-converters.svg",
   "viewBox": "0 0 340 270",
   "label": "A memory grid with a converter at the foot of each column, turning each analog sum into a number",
-  "source": "Sense to Silicon · Ch4ConverterChallenge",
+  "source": "Drawing Set · Ch4ConverterChallenge",
   "labels": [],
   "min_text": null
  },
@@ -139,7 +139,7 @@
   "file": "board/gpu-weights-travel.svg",
   "viewBox": "0 0 340 150",
   "label": "On the GPU the weights travel from memory to the multipliers for every token; in an analog grid the sum happens where the weights sit, then a converter turns it back into a number",
-  "source": "Sense to Silicon · Ch3DatacentreA",
+  "source": "Drawing Set · Ch3DatacentreA",
   "labels": [],
   "min_text": null
  },
@@ -149,7 +149,7 @@
   "file": "board/crossbar-tile.svg",
   "viewBox": "0 0 336 326",
   "label": "Positive conductance plane of tile [20, 4], values in microsiemens",
-  "source": "Sense to Silicon · RvTplConcept",
+  "source": "Drawing Set · RvTplConcept",
   "labels": [
    "V1",
    "V2",
@@ -184,7 +184,7 @@
   "file": "board/four-grids.svg",
   "viewBox": "0 0 560 600",
   "label": "Four 128 by 128 grids drawn to scale. The layer's weights fill a small rust corner of each: 2.64 percent of the cells.",
-  "source": "Sense to Silicon · PrSlide07",
+  "source": "Drawing Set · PrSlide07",
   "labels": [
    "432 of 16,384 cells used",
    "in each grid: 2.64%"
@@ -197,7 +197,7 @@
   "file": "board/row-voltage.svg",
   "viewBox": "0 0 560 240",
   "label": "Simulated voltage on one array row for inputs of 0.05, 0.1 and 0.2 volts: the row follows the input while the switch is on, then falls away",
-  "source": "Sense to Silicon · Sc4Chip",
+  "source": "Drawing Set · Sc4Chip",
   "labels": [
    "Switch on",
    "0",
@@ -222,7 +222,7 @@
   "file": "board/row-follows-input.svg",
   "viewBox": "0 0 470 180",
   "label": "One array row following its input at three levels while the switch is on",
-  "source": "Sense to Silicon · PrSlide12",
+  "source": "Drawing Set · PrSlide12",
   "labels": [
    "0 V",
    "0.1 V",
@@ -240,7 +240,7 @@
   "file": "board/power-waterfall.svg",
   "viewBox": "0 0 368 840",
   "label": "Power waterfall for P02: 12 W limit, 6.86 W other parts, 5.14 W left, 1 W AI allowance",
-  "source": "Sense to Silicon · An2Power",
+  "source": "Drawing Set · An2Power",
   "labels": [
    "Device limit",
    "Case inputs D48 → F8",
@@ -296,7 +296,7 @@
   "file": "board/timing-ledger.svg",
   "viewBox": "0 0 368 504",
   "label": "Timing ledger for P02 over 20 ms",
-  "source": "Sense to Silicon · An3Timing",
+  "source": "Drawing Set · An3Timing",
   "labels": [
    "Deadline",
    "Case inputs D53",
@@ -334,7 +334,7 @@
   "file": "board/two-tracks.svg",
   "viewBox": "0 0 1240 282",
   "label": "Two tracks. One decision against a 20 ms deadline with a 5.33 ms AI latency allowance. Frames every 4.17 ms: a 6 ms serial lane falls behind; a two-stage 3 ms pipeline keeps up but each decision still takes 6 ms",
-  "source": "Sense to Silicon · An3Timing",
+  "source": "Drawing Set · An3Timing",
   "labels": [
    "TRACK 1 · LATENCY",
    "Get the data ready · 5.267 ms",
@@ -364,7 +364,7 @@
   "file": "board/products-scatter.svg",
   "viewBox": "0 0 1296 630",
   "label": "29 products by multiply-adds and ADC samples per multiply-add for their example layers",
-  "source": "Sense to Silicon · VcCompare",
+  "source": "Drawing Set · VcCompare",
   "labels": [
    "More work, fewer conversions per multiply-add:",
    "where analog could matter, if costs allow",
@@ -420,7 +420,7 @@
   "file": "board/products-sorted.svg",
   "viewBox": "0 0 1296 754",
   "label": "ADC samples a second for each product's example layer, sorted, log scale",
-  "source": "Sense to Silicon · VcCompare",
+  "source": "Drawing Set · VcCompare",
   "labels": [
    "P07",
    "Agricultural sprayer",
@@ -518,7 +518,7 @@
   "file": "board/seven-steps.svg",
   "viewBox": "0 0 1696 252",
   "label": "The seven steps from product to decision. Steps 1 and 2, the product and its budget, come first. The chip is only designed at step 5.",
-  "source": "Sense to Silicon · PrSlide02",
+  "source": "Drawing Set · PrSlide02",
   "labels": [
    "1",
    "What the",
@@ -552,7 +552,7 @@
   "file": "board/two-tracks-slide.svg",
   "viewBox": "0 0 1696 422",
   "label": "Two tracks. One decision has a 5.33 millisecond AI latency allowance within a 20 millisecond deadline. Frames arrive every 4.17 milliseconds: one lane must finish each frame in that time; a two-stage pipeline of 6 milliseconds keeps up with frames but takes longer than the 5.33 millisecond allowance.",
-  "source": "Sense to Silicon · PrSlide05",
+  "source": "Drawing Set · PrSlide05",
   "labels": [
    "TRACK 1 · DECISION",
    "latency",
@@ -592,7 +592,7 @@
   "file": "board/seven-steps-paths-back.svg",
   "viewBox": "0 0 1284 270",
   "label": "Seven steps from product to decision, with four paths back, A to D, when a step fails",
-  "source": "Sense to Silicon · PcBigPicture",
+  "source": "Drawing Set · PcBigPicture",
   "labels": [
    "1",
    "2",
@@ -614,7 +614,7 @@
   "file": "board/seven-steps-row.svg",
   "viewBox": "0 0 1240 296",
   "label": "The seven steps in a row, with four back paths: A from step 2 to step 1, B from step 5 to step 4, C from step 6 to step 3 or stop, D from step 7 back to itself after a repair",
-  "source": "Sense to Silicon · WsHowItWorks",
+  "source": "Drawing Set · WsHowItWorks",
   "labels": [
    "1",
    "What the device",
@@ -647,7 +647,7 @@
   "file": "board/six-stages.svg",
   "viewBox": "0 0 1296 280",
   "label": "Six stages: Product and constraints; Model and digital baseline; Analog / digital partition; Layers to tiles and converters; Controller, chip and board commands; Simulation, board, comparison, evidence",
-  "source": "Sense to Silicon · VcBridge",
+  "source": "Drawing Set · VcBridge",
   "labels": [
    "1",
    "Product and",
@@ -693,7 +693,7 @@
   "file": "board/evidence-ladder.svg",
   "viewBox": "0 0 1296 474",
   "label": "Evidence ladder: six rungs by six stages; P02 sits at exists today or illustrative; lab reference results reach simulated; board and silicon are empty slots",
-  "source": "Sense to Silicon · VcLadder",
+  "source": "Drawing Set · VcLadder",
   "labels": [
    "Exists today",
    "rung 1",
@@ -745,7 +745,7 @@
   "file": "board/trace-six-levels.svg",
   "viewBox": "0 0 1296 1064",
   "label": "Trace a layer down six levels for P02 and for the lab reference chain, with broken upward links",
-  "source": "Sense to Silicon · VcTrace",
+  "source": "Drawing Set · VcTrace",
   "labels": [
    "P02 · THIS PRODUCT",
    "LAB REFERENCE · THE OPTDIGITS CHAIN, NOT P02 EVIDENCE",
@@ -815,7 +815,7 @@
   "file": "board/ripple-chain.svg",
   "viewBox": "0 0 1240 112",
   "label": "Deadline change chain",
-  "source": "Sense to Silicon · PcRipple",
+  "source": "Drawing Set · PcRipple",
   "labels": [],
   "min_text": null
  },
@@ -825,7 +825,7 @@
   "file": "board/case-map.svg",
   "viewBox": "0 0 1092 568",
   "label": "case map",
-  "source": "Sense to Silicon · Cp0Map",
+  "source": "Drawing Set · Cp0Map",
   "labels": [
    "Money would move, and we",
    "can't yet tell if analog",
@@ -888,7 +888,7 @@
   "file": "board/case-bars.svg",
   "viewBox": "0 0 1092 1248",
   "label": "case bars",
-  "source": "Sense to Silicon · Cp1Bars",
+  "source": "Drawing Set · Cp1Bars",
   "labels": [
    "0%",
    "25%",
@@ -990,7 +990,7 @@
   "file": "board/frame-chip-zoom.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Zooming into the AI chip: four 128 by 128 grids, each with a rust corner showing the 2.64 percent of cells used, converters flashing on the edges, and the count of 2,097,152 readings and settings every frame",
-  "source": "Sense to Silicon · VdFrameChip",
+  "source": "Drawing Set · VdFrameChip",
   "labels": [
    "P02",
    "Inside the AI chip",
@@ -1021,7 +1021,7 @@
   "file": "board/frame-v02-product-first.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V02: Product first",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "Start with the product. The chip comes later.",
    "1",
@@ -1051,7 +1051,7 @@
   "file": "board/frame-v03-parts.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V03: P02, as its parts",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "P02 feels touch. AI gets one slot.",
    "Camera",
@@ -1075,7 +1075,7 @@
   "file": "board/frame-v04-power-bar.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V04: The power bar fills",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "12 W, shared out first. AI gets 1 W.",
    "Motor",
@@ -1094,7 +1094,7 @@
   "file": "board/frame-v05-two-tracks.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V05: Two tracks",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "Two limits, not one. Keep up, and decide in time.",
    "One decision",
@@ -1113,7 +1113,7 @@
   "file": "board/frame-v06-model-drops-in.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V06: The model drops in",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "The model spreads out. One layer goes analog.",
    "HOST",
@@ -1135,7 +1135,7 @@
   "file": "board/frame-v07-zoom-chip.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V07: Zoom into the chip",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "2.64%",
    "of each grid used",
@@ -1153,7 +1153,7 @@
   "file": "board/frame-v08-layout-draws.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V08: The layout draws itself",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "Drawn from the lab's file. Layer by layer.",
    "898 shapes",
@@ -1173,7 +1173,7 @@
   "file": "board/frame-v09-blanks-targets.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V09: Blanks become targets",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "Blanks become targets. A ceiling, not a spec.",
    "503,316,480",
@@ -1199,7 +1199,7 @@
   "file": "board/frame-v10-twin-money.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V10: The twin, with money",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "The same device, all digital. With money.",
    "Camera",
@@ -1220,7 +1220,7 @@
   "file": "board/frame-v11-does-not-fit.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V11: When it does not fit",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "Two cases do not fit. Exploring can go on.",
    "P08 drone · power",
@@ -1240,7 +1240,7 @@
   "file": "board/frame-v12-converter-curve.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V12: The converter curve draws",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "The lab behind it. Real, and honest.",
    "0.7 V",
@@ -1261,7 +1261,7 @@
   "file": "board/frame-v13-status.svg",
   "viewBox": "0 0 1920 1080",
   "label": "Frame V13: Status, plainly",
-  "source": "Sense to Silicon · VdStoryboard",
+  "source": "Drawing Set · VdStoryboard",
   "labels": [
    "Where it stands: exploration only.",
    "Exploration",

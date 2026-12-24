@@ -1,6 +1,6 @@
 # Course kit
 
-One look for every course page, taken from the owner's design boards (Sense to Silicon, Atom to Answer, the L&T AI Centre canvas, Murmur to Market and the Robot Buyer's Guide). A course generator writes content; the kit lays it out.
+One look for every course page, taken from the owner's design boards (Drawing Set, Atom to Answer, the L&T AI Centre canvas, Murmur to Market and the Robot Buyer's Guide). A course generator writes content; the kit lays it out.
 
 Open `gallery.html` to see every piece working. Open `demo/index.html` for a small site built with it from four real lectures.
 
@@ -142,9 +142,9 @@ Charts are drawn at the real pixel width of their box and redrawn when it change
 ```
 python3 kit/tools/build_tokens.py          # tokens.json -> tokens.css
 python3 kit/tools/port_board_css.py        # boards/as.css -> boards.css
-python3 kit/tools/extract_glyphs.py <sense-to-silicon/project> <atom-to-answer/project>   # boards -> glyphs/
-python3 kit/tools/extract_scenes.py s2s=<dir> a2a=<dir> lt=<dir> bg=<dir> mm=<dir>     # boards -> scenes/board/
-python3 kit/tools/extract_glyphs2.py s2s=<dir> ...   # boards -> glyphs/more/ (names in tools/glyph_names2.json)
+python3 kit/tools/extract_glyphs.py <drawing-set/project> <atom-to-answer/project>   # boards -> glyphs/
+python3 kit/tools/extract_scenes.py guide=<dir> a2a=<dir> lt=<dir> bg=<dir> mm=<dir>     # boards -> scenes/board/
+python3 kit/tools/extract_glyphs2.py guide=<dir> ...   # boards -> glyphs/more/ (names in tools/glyph_names2.json)
 python3 kit/tools/port_slide_css.py        # boards/slides.css -> slides.css
 python3 kit/tools/build_gallery.py         # gallery.html
 python3 kit/tools/check_contrast.py        # every text pair at least 4.5:1, both themes

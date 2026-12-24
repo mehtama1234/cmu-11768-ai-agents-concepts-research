@@ -37,7 +37,10 @@ def verify_site() -> None:
         for href in re.findall(r'href="([^"]+)"', text):
             if href.startswith(("http://", "https://", "#", "mailto:")):
                 continue
-            target = (p.parent / href).resolve()
+            path_part = href.split("#", 1)[0].split("?", 1)[0]
+            if not path_part:
+                continue
+            target = (p.parent / path_part).resolve()
             if not target.exists():
                 errors.append(f"broken local link in {rel}: {href}")
     if errors:

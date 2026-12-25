@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outer Loops, Prefix Caching, and Hard Boundaries — CMU 11-768 Conference Deck</title>
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --stone: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --stone-soft: rgba(143, 125, 105, 0.12);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    height: 100%;
+  }
+
+  .deck-chrome {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 52px;
+    background: var(--surface-alt);
+    border-bottom: 1.5px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 40;
+    gap: 12px;
+  }
+  .chrome-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .chrome-brand {
+    font: 700 0.95rem/1.1 var(--font-display);
+    color: var(--espresso);
+    white-space: nowrap;
+  }
+  .chrome-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body);
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--espresso);
+    font: 600 12px/1 var(--font-body);
+    padding: 7px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter {
+    font: 600 12px/1 var(--font-mono);
+    color: var(--espresso);
+    padding: 0 6px;
+    min-width: 64px;
+    text-align: center;
+  }
+  .progress-track {
+    position: fixed;
+    top: 52px; left: 0; right: 0;
+    height: 3px;
+    background: var(--line);
+    z-index: 40;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 10%;
+    transition: width 180ms ease;
+  }
+
+  .stage {
+    padding: 68px 24px 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 620px;
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 34px 24px;
+    box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .slide.active { display: flex; }
+
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--copper);
+    margin: 0 0 5px;
+  }
+  .slide h1, .slide h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    color: var(--espresso);
+    line-height: 1.18;
+  }
+  .slide h1 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
+  .slide h2 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+  .dek {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    max-width: 78ch;
+  }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono);
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--stone);
+    background: var(--stone-soft);
+    color: var(--espresso);
+    white-space: nowrap;
+  }
+  .limit-pill--copper {
+    border-color: var(--copper);
+    background: var(--accent-soft);
+    color: var(--copper);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+    flex: 1;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+    flex: 1;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    flex: 1;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px 16px;
+  }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--stone { border-left: 4px solid var(--stone); }
+  .card--umber { border-left: 4px solid var(--umber); }
+  .card h3 {
+    margin: 0 0 6px;
+    font: 700 0.96rem/1.25 var(--font-display);
+    color: var(--espresso);
+  }
+  .card p, .card li {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 5px; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    color: var(--espresso);
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi span {
+    display: block;
+    font: 600 10.5px/1.2 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kpi strong {
+    display: block;
+    margin-top: 4px;
+    font: 700 1.15rem/1.15 var(--font-mono);
+    color: var(--espresso);
+  }
+  .kpi strong.copper { color: var(--copper); }
+
+  .visual-box {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .visual-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fbf8f2;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    font: 500 11.5px/1.2 var(--font-mono);
+    color: var(--muted);
+  }
+
+  .overview-overlay {
+    display: none;
+    position: fixed;
+    inset: 55px 0 0 0;
+    background: rgba(244, 237, 225, 0.97);
+    z-index: 35;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .ov-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ov-card:hover, .ov-card.current {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14);
+  }
+  .ov-card small {
+    font: 700 10.5px/1 var(--font-mono);
+    color: var(--copper);
+    text-transform: uppercase;
+  }
+  .ov-card h4 {
+    margin: 5px 0 4px;
+    font: 700 0.95rem/1.25 var(--font-display);
+    color: var(--espresso);
+  }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+  .notes-drawer {
+    display: none;
+    position: fixed;
+    left: 20px; right: 20px; bottom: 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--espresso);
+    color: var(--bg);
+    border-radius: 10px;
+    padding: 14px 18px;
+    z-index: 45;
+    box-shadow: 0 10px 30px rgba(33, 26, 22, 0.28);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 700 11px/1 var(--font-mono);
+    text-transform: uppercase;
+    color: #f4ede1;
+    margin-bottom: 6px;
+  }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important;
+      box-shadow: none;
+      border: 1.5px solid #8f7d69;
+      min-height: 6.7in;
+      max-width: none;
+      margin: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">CMU 11-768 Deck &middot; AI Agents</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Workbench</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 10</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="Deck Map (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Speaker Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Export 1 frame per page">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+
+  <!-- FRAME 1 -->
+  <section class="slide active" data-title="Outer Loops, Prefix Caching, and Hard Boundaries" data-notes="A language model only predicts the next word-piece; turning it into a dependable agent requires outer loops, stable caching, grounded observations, exact-ID RL systems, OS containment, and calibrated verifiers.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis &middot; CMU 11-768: AI Agents</p>
+        <h1>Outer Loops, Prefix Caching, and Hard Boundaries Turn Text Models Into <em>Dependable Agents</em></h1>
+        <p class="dek">Why raw next-word predictors fail on multi-step work without outer harnesses, grounded feedback, and verification.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">8 / 8 Labs Verified</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Why Raw Language Models Break Over Long Episodes</h3>
+          <ul>
+            <li><strong>Compound Failures &amp; Quadratic Cost:</strong> A <code>3%</code> unmasked formatting error causes <code>58.5%</code> crashes over <code>30</code> turns (<code>lab01</code>), while broken prompt prefixes bill <code>245,250</code> vs. <code>37,755</code> word-pieces (<code>lab02</code>).</li>
+            <li><strong>Grounding &amp; Training Parity:</strong> Hybrid DOM + visual grounding lifts GUI clicks <code>62.3% &rarr; 95.0%</code> (<code>lab04</code>), while exact-ID stitching (<code>7.15x</code> less work) and async group-scored policy updates (<code>92.4%</code> GPU use) remove RL bottlenecks (<code>lab06</code>).</li>
+            <li><strong>Containment &amp; Review Velocity:</strong> Layering sandboxes + monitors cuts unsafe escapes <code>38.0% &rarr; 1.5%</code> (<code>lab07</code>), while scoped test-verified PRs clear with <code>0</code> backlog (<code>lab08</code>).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>30-Turn Completion</span><strong class="copper">41.5% &rarr; 87.0%</strong></div>
+          <div class="kpi"><span>Prefix Cache Saved</span><strong>84.6% tokens</strong></div>
+          <div class="kpi"><span>Async RL GPU Use</span><strong class="copper">25.4% &rarr; 92.4%</strong></div>
+          <div class="kpi"><span>Unsafe Escape</span><strong>38.0% &rarr; 1.5%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 260" role="img" aria-label="2.5D isometric stack showing raw model wrapped by outer loop, prefix cache, grounded observations, and OS sandbox.">
+          <polygon points="40,185 230,248 420,185 230,122" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+          <polygon points="40,185 230,248 230,256 40,193" fill="#ebe3d6" stroke="#211a16" stroke-width="1.5"/>
+          <polygon points="420,185 230,248 230,256 420,193" fill="#ddd3c4" stroke="#211a16" stroke-width="1.5"/>
+          <!-- Outer OS containment ring -->
+          <polygon points="95,165 230,210 365,165 230,120" fill="#ece4d5" stroke="#9b4019" stroke-width="1.6"/>
+          <!-- Middle Harness + Cache -->
+          <polygon points="135,142 230,174 325,142 230,110" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+          <!-- Inner Model Core -->
+          <polygon points="180,108 230,125 280,108 230,91" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+          <polygon points="180,108 230,125 230,148 180,131" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4"/>
+          <polygon points="280,108 230,125 230,148 280,131" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4"/>
+          <text x="230" y="54" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Dependable Agent Stack</text>
+          <text x="230" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#211a16">Text Model</text>
+          <text x="230" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#211a16">PDA Mask + KV Cache + Grounding</text>
+          <text x="230" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#9b4019">OS Sandbox + Verifier Gate</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 2 -->
+  <section class="slide" data-title="Five Agent Realities and Six Fundamental Limits" data-notes="Every design decision in CMU 11-768 resolves one of six fundamental limits: boundary_constraint, waiting_or_movement, sample_support, information, incentive_or_proxy_gap, and feedback_or_delay.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Agent Realities &amp; Limits</p>
+        <h2>Five Agent Realities and Six Fundamental Limits Govern Every System Choice</h2>
+        <p class="dek">Every mechanism in CMU 11-768 maps directly to one physical, statistical, or verification bottleneck.</p>
+      </div>
+      <span class="limit-pill">6 Fundamental Limits</span>
+    </div>
+    <div class="grid-3">
+      <div class="card card--accent">
+        <h3><code>boundary_constraint</code> (Labs 01, 07)</h3>
+        <p>Grammar masks enforce syntax (<code>41.5% &rarr; 87.0%</code>), while OS sandboxes + credential proxies + runtime monitors contain unsafe actions (<code>38.0% &rarr; 1.5%</code>).</p>
+      </div>
+      <div class="card card--stone">
+        <h3><code>waiting_or_movement</code> (Labs 02, 06)</h3>
+        <p>Stable KV-cache prefixes save <code>84.6%</code> prompt work; sequence stitching (<code>7.15x</code>) and async group-scored policy updates (<code>25.4% &rarr; 92.4%</code>) remove replay and straggler waits.</p>
+      </div>
+      <div class="card card--stone">
+        <h3><code>sample_support</code> (Lab 03)</h3>
+        <p>Progressive disclosure cuts <code>20</code>-skill prompts <code>89.6%</code>, and affordance-checked replanning lifts <code>8</code>-step completion <code>26.0% &rarr; 84.0%</code>.</p>
+      </div>
+      <div class="card card--accent">
+        <h3><code>information</code> (Lab 04)</h3>
+        <p>Hybrid DOM + pixel views (<code>95.0%</code>) and multi-hop search (<code>91.0%</code>) supply missing state truth when single channels break.</p>
+      </div>
+      <div class="card card--accent">
+        <h3><code>incentive_or_proxy_gap</code> (Lab 05)</h3>
+        <p>Action masking (<code>85.0% &rarr; 0.0%</code> wasted loss) and group-scored policy updates (<code>0 &rarr; 6</code> negative updates) fix wasted gradients.</p>
+      </div>
+      <div class="card card--stone">
+        <h3><code>feedback_or_delay</code> (Lab 08)</h3>
+        <p>Imperfect verifiers cap <code>Pass@64</code> at <code>0.600</code>, and unverified diffs create <code>31</code>-PR daily backlogs.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Primary Sources: Lectures 01&ndash;22 &amp; Assignments 1&ndash;3</span>
+      <span>2 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 3 -->
+  <section class="slide" data-title="Outer Harness Loops and Typed Tool Contracts" data-notes="Raw models crash on multi-step tool tasks unless wrapped in a recoverable outer loop with PDA grammar masks and sandboxed Python CodeAct.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 01 &middot; Harness Loops</p>
+        <h2>Outer Harness Loops and Typed Tool Contracts (<code>lab01</code>)</h2>
+        <p class="dek">Why raw models crash 58.5% of the time over 30 turns unless wrapped in grammar masks and recoverable observations.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism</h3>
+          <ul>
+            <li><strong>PDA Grammar Masks (<code>[2411.15100]</code> XGrammar):</strong> Enforce valid JSON/tool syntax across subword piece boundaries without checking truth or permissions.</li>
+            <li><strong>Recoverable Tool Errors &amp; <code>CodeAct</code> (<code>[2402.01030]</code>):</strong> Convert parse failures into structured <code>tool</code> observations for self-correction, and run multi-tool loops inside sandboxed Python.</li>
+          </ul>
+        </div>
+        <div class="card card--stone">
+          <h3>Verified Result (<code>lab01_harness_loops_and_tool_protocols.py</code>)</h3>
+          <ul>
+            <li><strong><code>30</code>-turn episodes (<code>200</code> runs):</strong> Unmasked <code>3%</code> parse errors crash <code>58.5%</code> of runs (<code>41.5%</code> completion).</li>
+            <li><strong>PDA masking + recovery:</strong> Lifts completion to <strong><code>87.0%</code></strong>, and <code>CodeAct</code> cuts round-trips <strong><code>6.0x</code></strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 420 240" role="img" aria-label="Bar chart comparing 41.5% unmasked completion against 87.0% PDA masked + recoverable completion and 6.0x fewer round-trips.">
+          <text x="210" y="28" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">30-Turn Episode Completion Rate</text>
+          <line x1="50" y1="50" x2="50" y2="185" stroke="#8f7d69" stroke-width="1.2"/>
+          <line x1="50" y1="185" x2="380" y2="185" stroke="#211a16" stroke-width="1.5"/>
+          <rect x="95" y="129" width="85" height="56" fill="#ddd3c4" stroke="#211a16" rx="3"/>
+          <text x="137" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#54493f">41.5%</text>
+          <text x="137" y="205" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#211a16">Unmasked</text>
+          <rect x="240" y="68" width="85" height="117" fill="#9b4019" stroke="#211a16" rx="3"/>
+          <text x="282" y="59" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#9b4019">87.0%</text>
+          <text x="282" y="205" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#211a16">PDA + Recovery</text>
+          <text x="210" y="228" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019" font-weight="600">CodeAct cuts tool round-trips by 6.0x</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>XGrammar [2411.15100] &middot; CodeAct [2402.01030]</span>
+      <span>3 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 4 -->
+  <section class="slide" data-title="Stable Prompt Prefixes and Rule Pinning" data-notes="Appending history costs O(T^2) unless leading prefixes stay identical for KV-cache reuse, and standing rules must be pinned outside compaction summaries.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 02 &middot; Prefix Caching &amp; Compaction</p>
+        <h2>Stable Prompt Prefixes and Rule Pinning (<code>lab02</code>)</h2>
+        <p class="dek">Why multi-turn agents grow quadratically expensive and forget standing safety rules under compaction.</p>
+      </div>
+      <span class="limit-pill">waiting_or_movement</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--stone">
+          <h3>Mechanism</h3>
+          <ul>
+            <li><strong>KV-Cache Prefix Stability:</strong> Appending history costs <code>O(T^2)</code> unless leading prefixes stay identical; mutating one top item invalidates the cache.</li>
+            <li><strong>Pinned Compaction:</strong> Summarizing old middle turns past <code>6,000</code> word-pieces bounds length, but standing rules must be pinned outside the summary (preventing OpenClaw-style deletions).</li>
+          </ul>
+        </div>
+        <div class="card card--accent">
+          <h3>Verified Result (<code>lab02_context_economics_and_compaction.py</code>)</h3>
+          <ul>
+            <li><strong><code>30</code> turns:</strong> Broken prefix bills <code>245,250</code> vs. <strong><code>37,755</code></strong> cached (<strong><code>84.6%</code></strong> savings) and <code>30,465</code> with <code>6k</code> compaction.</li>
+            <li><strong><code>3</code> compactions:</strong> Unpinned rule survival drops to <strong><code>0.422</code></strong> vs. <strong><code>1.0</code></strong> when pinned.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 420 240" role="img" aria-label="2.5D isometric stacks of prompt turns with a rust pinned-rule bookmark at the base.">
+          <polygon points="35,175 210,232 385,175 210,118" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+          <polygon points="35,175 210,232 210,240 35,183" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4"/>
+          <polygon points="385,175 210,232 210,240 385,183" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4"/>
+          <!-- Pinned base -->
+          <polygon points="95,155 210,192 325,155 210,118" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+          <polygon points="95,155 210,192 210,206 95,169" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="325,155 210,192 210,206 325,169" fill="#7a3112" stroke="#211a16" stroke-width="1.2"/>
+          <!-- Compacted middle -->
+          <polygon points="125,128 210,156 295,128 210,100" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+          <polygon points="125,128 210,156 210,174 125,146" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+          <polygon points="295,128 210,156 210,174 295,146" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+          <text x="210" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Pinned Prefix + Compacted Tail</text>
+          <text x="210" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019" font-weight="600">245,250 &rarr; 30,465 tokens &middot; Rule survival 1.0</text>
+          <text x="210" y="132" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#211a16">Compacted Middle (&lt; 6k)</text>
+          <text x="210" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9b4019" font-weight="700">Rust Base: Immutable Prefix + Pinned Rules</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>84.6% Token Savings &middot; 1.0 Rule Survival</span>
+      <span>4 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 5 -->
+  <section class="slide" data-title="On-Demand Skill Loading and Affordance Replanning" data-notes="Progressive disclosure keeps base prompts compact, while SayCan-style affordance checking prevents open-loop drift.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 03 &middot; Skills &amp; Grounded Planning</p>
+        <h2>On-Demand Skill Loading and Affordance Replanning (<code>lab03</code>)</h2>
+        <p class="dek">Why eagerly loaded manuals bloat context and rigid open-loop plans fail under state drift.</p>
+      </div>
+      <span class="limit-pill">sample_support</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--stone">
+        <h3>Progressive Disclosure (<code>SKILL.md</code>)</h3>
+        <p>Keep only YAML <code>name</code> and <code>description</code> in the base prompt; load full instructions on <code>invoke_skill</code>. SkillsBench lifts pass rate <code>33.9% &rarr; 50.5%</code>, though hurting on <code>13/87</code> tasks when displacing a better default strategy.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab03</code>):</strong> Cuts a <code>20</code>-skill catalog from <code>13,000</code> to <strong><code>1,350</code></strong> word-pieces (<strong><code>89.6%</code></strong> reduction).</p>
+      </div>
+      <div class="card card--accent">
+        <h3>Affordance-Checked Replanning (<code>[2204.01691]</code> SayCan)</h3>
+        <p>Treat plans as revisable proposals checked against what the environment can currently execute after each observation, rather than executing a static multi-step script open-loop.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab03</code>):</strong> On <code>8</code>-step tasks under state drift, open-loop succeeds <strong><code>26.0%</code></strong> vs. <strong><code>84.0%</code></strong> with affordance replanning.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>SayCan [2204.01691] &middot; SkillsBench</span>
+      <span>5 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 6 -->
+  <section class="slide" data-title="Observation Grounding Across Coding, GUI, and Deep Research" data-notes="Domain reliability depends on whether observations carry ground truth: compilers/tests for coding, DOM+pixels for GUI, and multi-hop queries for deep research.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 04 &middot; Observation Grounding</p>
+        <h2>Observation Grounding Across Coding, GUI, and Deep Research (<code>lab04</code>)</h2>
+        <p class="dek">Why coding, GUI, and research agents fail whenever their observation channel lacks ground truth.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">information</span>
+    </div>
+    <div class="grid-3">
+      <div class="card card--accent">
+        <h3>Coding (<code>L6</code>)</h3>
+        <p>Deterministic compilers and <code>FAIL_TO_PASS</code> test suites power a <strong>localize &rarr; reproduce &rarr; targeted diff &rarr; test-verify</strong> loop (<code>[2310.06770]</code> SWE-bench).</p>
+      </div>
+      <div class="card card--stone">
+        <h3>GUI / Computer Use (<code>L7</code>)</h3>
+        <p>Combining screenshots with structured DOM/accessibility trees (<code>[2508.09123]</code> OpenCUA) lifts <code>300</code>-trial click success from <strong><code>62.3%</code></strong> (pixel-only) to <strong><code>95.0%</code></strong>.</p>
+      </div>
+      <div class="card card--accent">
+        <h3>Deep Research (<code>L10</code>)</h3>
+        <p>Iterative multi-hop queries (<code>[2511.19399]</code> DR Tulu, <code>[2603.04384]</code> AgentIR) lift cross-referenced recall from <strong><code>32.0%</code></strong> (single-hop) to <strong><code>91.0%</code></strong>.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>SWE-bench &middot; OpenCUA &middot; DR Tulu &middot; AgentIR</span>
+      <span>6 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 7 -->
+  <section class="slide" data-title="Action Loss Masking and Group-Centered Rewards" data-notes="Masking environment stdout stops wasted imitation loss, while group-centered advantages turn failed rollouts on solvable tasks into negative updates.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 05 &middot; Action Masking &amp; Group RL</p>
+        <h2>Action Loss Masking and Group-Centered Rewards (<code>lab05</code>)</h2>
+        <p class="dek">Why unmasked imitation training and raw 0/1 rewards stall on multi-turn agents.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">incentive_or_proxy_gap</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Observation Loss Masking (<code>L8</code>)</h3>
+        <p>Mask environment outputs so training updates apply only to assistant choices, preventing the model from learning to hallucinate fake tool stdout.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab05</code>):</strong> Unmasked example-following training wastes <strong><code>85.0%</code></strong> of loss on stdout vs. <strong><code>0.0%</code></strong> when action-masked.</p>
+      </div>
+      <div class="card card--stone">
+        <h3>Group-Centered Advantages (<code>[2402.03300]</code>)</h3>
+        <p><code>A_i = r_i - mean(r)</code> turns failed rollouts into negative updates without a value critic (collapsing only when all <code>G</code> rollouts tie).</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab05</code>):</strong> On <code>6</code> failures, REINFORCE gives <strong><code>0</code></strong> negative updates vs. group-scored policy updates <strong><code>6</code></strong> (<code>-0.25</code> fail / <code>+0.75</code> win; <code>0.0</code> on all-zero groups).</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>DeepSeekMath [2402.03300] &middot; Lab 05</span>
+      <span>7 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 8 -->
+  <section class="slide" data-title="Exact ID Passing, Sequence Stitching, and Async Overlap" data-notes="Passing exact token IDs (TITO) prevents re-encoding drift, sequence extension stitches 12 turns into 6,800 tokens, and async RL lifts GPU utilization to 92.4%.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 06 &middot; Exact IDs &amp; Async RL</p>
+        <h2>Exact ID Passing, Sequence Stitching, and Async Overlap (<code>lab06</code>)</h2>
+        <p class="dek">Why multi-turn RL runs waste compute on re-encoding, replay, and straggler barriers.</p>
+      </div>
+      <span class="limit-pill">waiting_or_movement</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--stone">
+        <h3>ID-In, ID-Out (<code>TITO</code>) &amp; Sequence Stitching</h3>
+        <p>Pass exact piece IDs + log-probabilities (<code>scottyrl/datagen.py</code>) and preserve <code>&lt;think&gt;</code> history so episodes stitch into one sequence; prefix trees compress up to <code>9.43x</code>.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab06</code>):</strong> Across <code>12</code> turns, stitched uses <strong><code>6,800</code></strong> vs. unstitched <code>48,600</code> word-pieces (<strong><code>7.15x</code></strong> less work).</p>
+      </div>
+      <div class="card card--accent">
+        <h3>Async Producer-Consumer Group RL</h3>
+        <p>Overlap rollouts with weight updates under bounded staleness and importance weighting so fast GPUs never wait on slow straggler episodes.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab06</code>):</strong> Synchronous straggler barriers <strong><code>25.4%</code></strong> &rarr; Async group-scored policy updates <strong><code>92.4%</code></strong> GPU utilization.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>AReaL-DTA / ZoRRo &middot; Lab 06</span>
+      <span>8 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 9 -->
+  <section class="slide" data-title="Grounded Multi-Family Judges and OS Containment" data-notes="Terminal-exclusion macro-MCC prevents rubber-stamp judges from hiding, while ephemeral OS sandboxes, credential proxies, and runtime monitors cut unsafe escapes to 1.5%.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 07 &middot; Evals &amp; Containment</p>
+        <h2>Grounded Multi-Family Judges and OS Containment (<code>lab07</code>)</h2>
+        <p class="dek">Why blind accuracy scores and written prompt rules fail to catch errors and escapes.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Terminal-Exclusion Macro-MCC (<code>A2</code>)</h3>
+        <p>Exclude <code>execution_failure</code> from downstream chart families and score with macro-MCC so rubber-stamp judges cannot hide behind class imbalance.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab07</code>):</strong> Blind judge scores <code>0.782</code> accuracy yet <strong><code>0.0</code></strong> macro-MCC vs. grounded <strong><code>0.778</code></strong> macro-MCC (<code>0.926</code> accuracy).</p>
+      </div>
+      <div class="card card--stone">
+        <h3>Defense-in-Depth Containment (<code>L13</code>)</h3>
+        <p>Ephemeral OS sandboxes (<code>Modal</code>, <code>Docker</code>, <code>Apptainer</code>), external credential proxies, and runtime tool monitors enforce boundaries outside the prompt.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab07</code>):</strong> Prompt-only unsafe action escape <strong><code>38.0%</code></strong> &rarr; defense-in-depth <strong><code>1.5%</code></strong>.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Macro-MCC &middot; Ephemeral OS Sandboxes &middot; Lab 07</span>
+      <span>9 / 10</span>
+    </div>
+  </section>
+
+  <!-- FRAME 10 -->
+  <section class="slide" data-title="Verifier Ceilings, Tree Search, and Scoped Clarified Diffs" data-notes="More attempts plateau under imperfect verifiers, and cheap generation creates human review backlogs unless diffs are clarified upfront and test-verified.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 08 &middot; Search &amp; Trust</p>
+        <h2>Verifier Ceilings, Tree Search, and Scoped Clarified Diffs (<code>lab08</code>)</h2>
+        <p class="dek">Why more attempts plateau under weak verifiers and why cheap generation creates human review backlogs.</p>
+      </div>
+      <span class="limit-pill">feedback_or_delay</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--stone">
+        <h3>Verifier Ceiling (<code>L20</code>) &amp; Tree Search (<code>L21</code>)</h3>
+        <p>Imperfect false-positive rate <code>r</code> caps selection at <code>p*q / (p*q + (1-p)*r)</code>; PDR, RTV, and reversible tree search improve selection.</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab08</code>):</strong> At <code>k = 64</code>, oracle <code>Pass@64</code> reaches <strong><code>1.0</code></strong>, while a <code>15%</code>-FPR verifier caps selection at <strong><code>0.600</code></strong>.</p>
+      </div>
+      <div class="card card--accent">
+        <h3>Generation-Verification Asymmetry (<code>L22</code>)</h3>
+        <p>Upfront clarification and minimal test-verified diffs prevent review overload (<em>&ldquo;Generation is cheap&rdquo;</em>).</p>
+        <p style="margin-top:10px;"><strong>Verified (<code>lab08</code>):</strong> <code>40</code> bloated PRs/day clear <code>9</code> (<strong><code>31</code></strong> backlog) vs. <code>12</code> clarified, verified PRs clearing with <strong><code>0</code></strong> backlog.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>End of Deck &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>10 / 10</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="Deck map grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Frame ${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} &middot; ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '&hellip;' : ''}</p>`;
+      card.addEventListener('click', () => {
+        goTo(idx);
+        toggleGrid(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(total - 1);
+    } else if (e.key === 'g' || e.key === 'G') {
+      toggleGrid();
+    } else if (e.key === 'n' || e.key === 'N') {
+      toggleNotes();
+    } else if (e.key === 'Escape') {
+      toggleGrid(false);
+      toggleNotes(false);
+    }
+  });
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else {
+    goTo(0);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outer Loops, Prefix Caching, and Hard Boundaries Turn Text Models Into Dependable Agents — CMU 11-768 Whitepaper</title>
+  <style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+    :root {
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-stone: var(--line-strong);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
+    }
+    h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 237, 225, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-print {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f4ede1;
+      background-color: var(--ink-heading);
+      border: 1px solid var(--ink-heading);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background-color: var(--accent-copper); border-color: var(--accent-copper); }
+
+    .btn-link {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-heading);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.75rem 5rem;
+    }
+
+    .hero {
+      border-bottom: 2px solid var(--ink-heading);
+      padding-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-copper);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12;
+      font-weight: 700;
+      color: var(--ink-heading);
+      margin: 0 0 1rem 0;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem 0;
+      max-width: 780px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+    .meta-strip strong { color: var(--ink-heading); }
+
+    .abstract-box {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-copper);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 2.25rem;
+    }
+    .abstract-box h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink-heading);
+      margin: 0 0 0.6rem 0;
+      border: none;
+      padding: 0;
+    }
+    .abstract-box p { margin: 0; font-size: 0.98rem; color: var(--ink-primary); }
+
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem 0;
+      font-weight: 600;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .toc-grid a {
+      color: var(--ink-heading);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc-grid a:hover { color: var(--accent-copper); border-bottom-color: var(--accent-copper); }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.78rem;
+      line-height: 1.22;
+      color: var(--ink-heading);
+      margin: 3rem 0 1rem 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.28;
+      color: var(--ink-heading);
+      margin: 2rem 0 0.65rem 0;
+    }
+
+    p { margin: 0 0 1rem 0; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-surface);
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      color: var(--ink-heading);
+      border: 1px solid var(--border-warm);
+    }
+
+    .limit-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: #f4ede1;
+      color: var(--accent-copper);
+      border: 1px solid #8f7d69;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+    }
+    .limit-badge.stone {
+      background: #ece4d5;
+      color: var(--ink-muted);
+      border-color: #8f7d69;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--accent-copper);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .metric-card.stone { border-top-color: var(--accent-stone); }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink-heading);
+      line-height: 1.2;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    figure.visual-block {
+      margin: 1.75rem 0 2.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(33, 26, 22, 0.04);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .visual-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .visual-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-copper);
+    }
+
+    .visual-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+      margin: 0;
+    }
+
+    .visual-media {
+      padding: 1rem 1.25rem 0.75rem;
+      background: #fbf8f2;
+      text-align: center;
+    }
+
+    .visual-media svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption.callout-panel {
+      padding: 1rem 1.25rem 1.25rem;
+      background: var(--bg-paper);
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .callout-lead {
+      font-size: 0.92rem;
+      color: var(--ink-heading);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .callout-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem 1.15rem;
+    }
+
+    .callout-list li {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .num-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--accent-copper);
+      color: #f4ede1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+    .num-pill.stone { background: var(--accent-stone); }
+
+    .causal-note {
+      background: #f4ede1;
+      border-left: 3px solid var(--accent-stone);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.93rem;
+      break-inside: avoid;
+    }
+    .causal-note strong { color: var(--espresso); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0 2.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-card);
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th {
+      background: var(--bg-surface);
+      color: var(--ink-heading);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border-warm);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.6in 0.65in;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      html { font-size: 10.5pt; background: #fbf8f2; }
+      body { background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .metric-row, .causal-note, .abstract-box, .toc, .table-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .visual-block { box-shadow: none; border-color: #8f7d69; }
+      a { color: var(--ink-heading); text-decoration: none; }
+    }
+
+    .sd-ico { flex-shrink: 0; vertical-align: middle; }
+    h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">CMU 11-768 Monograph &middot; AI Agents from First Principles</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Course Portal</a>
+      <a class="btn-link" href="deck.html">10-Slide Deck</a>
+      <a class="btn-link" href="learn.html">Study Workbench</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Systems Whitepaper &middot; CMU 11-768: AI Agents</div>
+      <h1>Outer Loops, Prefix Caching, and Hard Boundaries Turn Text Models Into <em>Dependable Agents</em></h1>
+      <p class="subtitle">
+        Why a raw next-word predictor crashes 58.5% of the time over 30 turns, wastes 84.6% of prompt spend on uncached history, and collapses in reinforcement learning—and how eight verified mechanisms resolve each limit.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Primary Sources:</strong> <code>lecture-01-agents.txt</code> &ndash; <code>2026-11-19-karthik-narasimhan.txt</code>, Assignments 1&ndash;3</span>
+        <span><strong>Verification:</strong> 8 / 8 Zero-GPU Labs Passed (<code>labs/run_all_labs.py</code>)</span>
+        <span><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review (claims_allowed: false)</code></span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2 class="with-ico"><svg class="sd-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#3a2e26"/></svg><span>Why Do Raw Language Models Fail on Multi-Step Work Without Outer Harnesses, Grounded Feedback, and Verification?</span></h2>
+      <p>
+        A <strong>language model</strong> only predicts the next word-piece given a prompt; it cannot run code, keep track of changing files, or stop itself from breaking a live system. Turning that text predictor into an <strong>AI agent</strong> means wrapping it in an observe-think-act loop (<code>ReAct</code>) with typed tool calls, stable prompt caching, on-demand skills, grounded environment checks, action-masked RL training, OS sandboxes, and reliable verifiers. Without those outer controls, <code>3%</code> formatting errors compound into <code>58.5%</code> crashes over <code>30</code> turns, linear history re-reading wastes <code>84.6%</code> of prompt spend, unmasked training wastes <code>85.0%</code> of loss on uncontrollable stdout, and weak verifiers cap <code>Pass@64</code> selection at <code>0.600</code>. Every design choice in CMU 11-768 answers one of six fundamental limits: <strong>hard syntax or containment boundaries</strong> (<code>boundary_constraint</code>), <strong>quadratic replay and GPU idle waits</strong> (<code>waiting_or_movement</code>), <strong>unloaded instructions vs. open-loop drift</strong> (<code>sample_support</code>), <strong>missing ground truth in GUI or search observations</strong> (<code>information</code>), <strong>uncentered 0/1 rewards or unmasked observation loss</strong> (<code>incentive_or_proxy_gap</code>), and <strong>imperfect verifiers and human review backlogs</strong> (<code>feedback_or_delay</code>).
+      </p>
+    </section>
+
+    <section class="abstract-box" style="border-left-color: var(--accent-stone);">
+      <h2 class="with-ico"><svg class="sd-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8f7d69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Five Agent Realities That Govern Every Architecture Choice</span></h2>
+      <p>Every mechanism in this paper traces back to five operational constraints:</p>
+      <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0;">
+        <li><strong>Small Error Rates Compound Over Long Episodes:</strong> A <code>3%</code> per-turn formatting error produces <code>58.5%</code> episode failure over <code>30</code> turns unless grammar masks and recoverable error messages let the model self-correct.</li>
+        <li><strong>Appending History Costs Quadratic Work:</strong> Re-reading <code>T</code> turns costs <code>O(T^2)</code> input work unless leading prompt prefixes stay unchanged for key-value-cache reuse and standing rules are pinned outside compaction.</li>
+        <li><strong>Observation Grounding Sets the Ceiling:</strong> Coding tests, hybrid DOM + pixel views, and multi-hop search determine whether the agent can verify its own progress.</li>
+        <li><strong>Training Must Match Inference Bit-for-Bit:</strong> Action loss masking, group-centered advantages, exact piece-ID passing (<code>TITO</code>), sequence stitching, and async staleness bounds prevent silent RL collapse.</li>
+        <li><strong>Prompt Rules Are Not Security Boundaries:</strong> Compaction and prompt injection erase written rules; only ephemeral OS sandboxes, external credential proxies, runtime monitors, and grounded verifiers contain real risk.</li>
+      </ul>
+    </section>
+
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="metric-val">41.5% &rarr; 87.0%</div>
+        <div class="metric-label">30-turn completion with PDA mask + recovery (<code>lab01</code>)</div>
+      </div>
+      <div class="metric-card stone">
+        <div class="metric-val">84.6% Saved</div>
+        <div class="metric-label">245,250 &rarr; 37,755 tokens via prefix caching (<code>lab02</code>)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">25.4% &rarr; 92.4%</div>
+        <div class="metric-label">GPU utilization via async group-scored RL (<code>lab06</code>)</div>
+      </div>
+      <div class="metric-card stone">
+        <div class="metric-val">38.0% &rarr; 1.5%</div>
+        <div class="metric-label">Unsafe action escape with layered containment (<code>lab07</code>)</div>
+      </div>
+    </div>
+
+    <nav class="toc">
+      <div class="toc-title">Causal Roadmap: Eight Agent Limits and Verified Controls</div>
+      <ol class="toc-grid">
+        <li><a href="#sec-1">1. Outer Harness Loops and Typed Tool Contracts (41.5% &rarr; 87.0%)</a></li>
+        <li><a href="#sec-2">2. Stable Prompt Prefixes and Rule Pinning (84.6% Saved)</a></li>
+        <li><a href="#sec-3">3. On-Demand Skill Loading and Affordance Replanning (89.6% Cut)</a></li>
+        <li><a href="#sec-4">4. Observation Grounding Across Coding, GUI, and Deep Research</a></li>
+        <li><a href="#sec-5">5. Action Loss Masking and Group-Centered Rewards (0% Wasted Loss)</a></li>
+        <li><a href="#sec-6">6. Exact ID Passing, Sequence Stitching, and Async Overlap (7.15x)</a></li>
+        <li><a href="#sec-7">7. Grounded Multi-Family Judges and OS Containment (0.778 MCC)</a></li>
+        <li><a href="#sec-8">8. Verifier Ceilings, Tree Search, and Scoped Diffs (0 Backlog)</a></li>
+        <li><a href="#sec-matrix">9. Cross-Course Verification Ledger (Labs 01&ndash;08)</a></li>
+      </ol>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1">
+      <h2>1. Outer Harness Loops and Typed Tool Contracts <span class="limit-badge">boundary_constraint</span></h2>
+      <p>
+        Raw models cross from free-form text into typed APIs whenever they invoke a tool. Pushdown-automaton (PDA) grammar masks enforce valid syntax across subword piece boundaries (<code>[2411.15100]</code> XGrammar), while turning malformed JSON or unknown tool names into structured <code>tool</code> observations lets the model self-correct on the next turn. Writing executable Python code (<code>[2402.01030]</code> CodeAct) combines loops and filtering into one sandboxed turn.
+      </p>
+      <p>
+        In <code>labs/lab01_harness_loops_and_tool_protocols.py</code> (<code>200</code> episodes, <code>30</code> turns each), unmasked crashes limit completion to <code>41.5%</code>. PDA masking plus recoverable error observations lift completion to <code>87.0%</code>, and <code>CodeAct</code> cuts round-trips by <code>6.0x</code>.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Figure 1 &middot; Lab 01 &middot; boundary_constraint</span>
+          <span class="visual-title">Grammar-Masked Tool Gate vs. Unmasked Compounding Crashes</span>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 860 270" role="img" aria-label="2.5D isometric diagram showing an unmasked model crashing 58.5% over 30 turns on the left, and a grammar-masked outer harness with recoverable errors and CodeAct lifting completion to 87.0% on the right.">
+            <defs>
+              <marker id="arr1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 z" fill="#211a16"/>
+              </marker>
+              <marker id="arr1r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 z" fill="#9b4019"/>
+              </marker>
+            </defs>
+            <!-- Left 2.5D plate: Unmasked -->
+            <polygon points="35,165 185,240 335,165 185,90" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+            <polygon points="35,165 185,240 185,252 35,177" fill="#ebe3d6" stroke="#211a16" stroke-width="1.5"/>
+            <polygon points="335,165 185,240 185,252 335,177" fill="#ddd3c4" stroke="#211a16" stroke-width="1.5"/>
+            <!-- Model block -->
+            <polygon points="105,135 165,165 215,140 155,110" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="105,135 165,165 165,192 105,162" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="215,140 165,165 165,192 215,167" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4"/>
+            <text x="160" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#211a16" font-weight="600">Raw Model</text>
+            <!-- Crash block -->
+            <polygon points="185,172 230,194 268,175 223,153" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+            <polygon points="185,172 230,194 230,214 185,192" fill="#9b4019" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="268,175 230,194 230,214 268,195" fill="#7a3112" stroke="#211a16" stroke-width="1.3"/>
+            <text x="185" y="42" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="700" fill="#211a16">Unmasked 30-Turn Loop</text>
+            <text x="185" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#9b4019" font-weight="600">3% error/turn &rarr; 58.5% crashes (41.5% done)</text>
+
+            <!-- Center arrow -->
+            <line x1="350" y1="155" x2="420" y2="155" stroke="#9b4019" stroke-width="2" marker-end="url(#arr1r)"/>
+            <text x="385" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9b4019" font-weight="600">+ PDA + CodeAct</text>
+
+            <!-- Right 2.5D plate: Masked & Recoverable -->
+            <polygon points="440,165 635,255 830,165 635,75" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+            <polygon points="440,165 635,255 635,267 440,177" fill="#ebe3d6" stroke="#211a16" stroke-width="1.5"/>
+            <polygon points="830,165 635,255 635,267 830,177" fill="#ddd3c4" stroke="#211a16" stroke-width="1.5"/>
+            <!-- PDA Gate -->
+            <polygon points="555,130 605,155 630,142 580,117" fill="#e3b98f" stroke="#9b4019" stroke-width="1.5"/>
+            <polygon points="555,130 605,155 605,195 555,170" fill="#9b4019" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="630,142 605,155 605,195 630,182" fill="#7a3112" stroke="#211a16" stroke-width="1.3"/>
+            <text x="588" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019" font-weight="700">PDA Mask</text>
+            <!-- Tool Sandbox -->
+            <polygon points="650,145 715,178 765,153 700,120" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="650,145 715,178 715,212 650,179" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="765,153 715,178 715,212 765,187" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4"/>
+            <text x="708" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16" font-weight="600">CodeAct</text>
+            <!-- Recovery loop arc -->
+            <path d="M 700 205 C 675 232, 575 232, 540 185" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr1r)"/>
+            <text x="635" y="240" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">Recoverable tool observation</text>
+            <text x="635" y="42" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="700" fill="#211a16">Guarded Outer Loop</text>
+            <text x="635" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#211a16" font-weight="600">87.0% completion &middot; 6.0x fewer round-trips</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Syntax masks block malformed calls before emission, while recoverable error messages keep long runs alive:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>PDA Grammar Mask:</strong> Constrains next-token logits to valid JSON/tool schemas across subword boundaries.</span></li>
+            <li><span class="num-pill stone">2</span><span><strong>CodeAct Consolidation:</strong> Executes multi-step loops and filtering in one Python turn, cutting round-trips <code>6.0x</code>.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2">
+      <h2>2. Stable Prompt Prefixes and Rule Pinning <span class="limit-badge stone">waiting_or_movement</span></h2>
+      <p>
+        Appending tool outputs across <code>T</code> turns forces <code>O(T^2)</code> total billed input unless the leading prefix stays identical for provider key-value-cache reuse. Changing even a live timestamp near the top of the prompt breaks the entire downstream cache. Meanwhile, summarizing old middle turns once context crosses <code>6,000</code> word-pieces bounds prompt size, but lossy summaries can erase standing user rules (as in the OpenClaw inbox-deletion incident).
+      </p>
+      <p>
+        In <code>labs/lab02_context_economics_and_compaction.py</code> (<code>30</code> turns), a broken prefix bills <code>245,250</code> word-pieces versus <code>37,755</code> with a stable cached prefix (<code>84.6%</code> savings) and <code>30,465</code> with <code>6k</code> compaction. Across <code>3</code> compaction events, unpinned rules drop to <code>0.422</code> survival probability, while pinning rules outside compaction preserves <code>1.0</code> survival.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Figure 2 &middot; Lab 02 &middot; waiting_or_movement</span>
+          <span class="visual-title">30-Turn Token Spend &amp; Standing Rule Survival Under Compaction</span>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 860 250" role="img" aria-label="Bar chart comparing 245,250 broken-prefix tokens against 37,755 cached-prefix tokens and 30,465 compacted tokens, alongside rule survival 0.422 unpinned vs 1.0 pinned.">
+            <!-- Left chart: Token Spend -->
+            <text x="220" y="28" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">30-Turn Billable Input Tokens</text>
+            <line x1="60" y1="50" x2="60" y2="200" stroke="#8f7d69" stroke-width="1.2"/>
+            <line x1="60" y1="200" x2="410" y2="200" stroke="#211a16" stroke-width="1.5"/>
+            <!-- Bar 1: 245,250 -->
+            <rect x="90" y="60" width="75" height="140" fill="#9b4019" stroke="#211a16" stroke-width="1.2" rx="3"/>
+            <text x="127" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#9b4019">245,250</text>
+            <text x="127" y="218" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#211a16">Broken Prefix</text>
+            <!-- Bar 2: 37,755 -->
+            <rect x="200" y="178" width="75" height="22" fill="#e3b98f" stroke="#211a16" stroke-width="1.2" rx="3"/>
+            <text x="237" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#211a16">37,755</text>
+            <text x="237" y="218" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#211a16">Cached Prefix</text>
+            <text x="237" y="233" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9b4019">-84.6% spend</text>
+            <!-- Bar 3: 30,465 -->
+            <rect x="310" y="182" width="75" height="18" fill="#8f7d69" stroke="#211a16" stroke-width="1.2" rx="3"/>
+            <text x="347" y="174" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#211a16">30,465</text>
+            <text x="347" y="218" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#211a16">Cached + 6k Compact</text>
+
+            <!-- Divider -->
+            <line x1="445" y1="30" x2="445" y2="225" stroke="#dccfba" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- Right chart: Rule Survival -->
+            <text x="650" y="28" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Rule Survival After 3 Compactions</text>
+            <line x1="510" y1="50" x2="510" y2="200" stroke="#8f7d69" stroke-width="1.2"/>
+            <line x1="510" y1="200" x2="800" y2="200" stroke="#211a16" stroke-width="1.5"/>
+            <!-- Unpinned: 0.422 -->
+            <rect x="555" y="137" width="80" height="63" fill="#9b4019" stroke="#211a16" stroke-width="1.2" rx="3"/>
+            <text x="595" y="129" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#9b4019">0.422</text>
+            <text x="595" y="218" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#211a16">Unpinned Rules</text>
+            <!-- Pinned: 1.0 -->
+            <rect x="680" y="50" width="80" height="150" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" rx="3"/>
+            <text x="720" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#211a16">1.000</text>
+            <text x="720" y="218" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#211a16">Pinned Outside Summary</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Cache stability removes quadratic token growth, while rule pinning prevents compaction amnesia:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Immutable Prefix:</strong> Keep system instructions and tool schemas byte-identical at the top; append dynamic state at the tail.</span></li>
+            <li><span class="num-pill stone">2</span><span><strong>Pinned Safety Block:</strong> Store standing user constraints outside the summarized middle window so survival stays <code>1.0</code>.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3">
+      <h2>3. On-Demand Skill Loading and Affordance-Checked Replanning <span class="limit-badge stone">sample_support</span></h2>
+      <p>
+        Loading full instructions for every skill into the base system prompt bloats context and crowds out core instructions. Progressive disclosure (<code>SKILL.md</code>) exposes only compact YAML <code>name</code> and <code>description</code> metadata up front and loads full procedures only when <code>invoke_skill</code> is called. Even then, SkillsBench shows focused skills lift pass rate from <code>33.9%</code> to <code>50.5%</code>, yet still hurt on <code>13</code> of <code>87</code> tasks when they displace a better default strategy. Once acting, plans must be treated as revisable proposals checked against live environment affordances (<code>[2204.01691]</code> SayCan).
+      </p>
+      <p>
+        In <code>labs/lab03_skills_memory_and_grounded_planning.py</code>, progressive disclosure cuts a <code>20</code>-skill catalog from <code>13,000</code> to <code>1,350</code> word-pieces (<code>89.6%</code> reduction), and affordance-checked replanning lifts <code>8</code>-step task completion under state drift from <code>26.0%</code> to <code>84.0%</code>.
+      </p>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4">
+      <h2>4. Observation Grounding Across Coding, GUI, and Deep Research <span class="limit-badge stone">information</span></h2>
+      <p>
+        Agent reliability across domains depends on whether observations carry enough ground truth to verify progress:
+      </p>
+      <ul>
+        <li><strong>Coding (<code>L6</code>):</strong> Deterministic compilers and <code>FAIL_TO_PASS</code> test suites support a <strong>localize &rarr; reproduce &rarr; targeted diff edit &rarr; test-verify</strong> loop (<code>[2310.06770]</code> SWE-bench).</li>
+        <li><strong>GUI / Computer Use (<code>L7</code>):</strong> Pixel-only clicking breaks under layout shifts and banners; combining screenshots with structured DOM/accessibility trees resolves both unlabeled icons and semantic targets (<code>[2508.09123]</code> OpenCUA).</li>
+        <li><strong>Deep Research (<code>L10</code>):</strong> Single-shot search misses facts whose keywords appear only after reading an earlier document; multi-hop query expansion gathers cross-referenced evidence (<code>[2511.19399]</code> DR Tulu, <code>[2603.04384]</code> AgentIR).</li>
+      </ul>
+      <p>
+        In <code>labs/lab04_coding_gui_and_deep_research_domains.py</code> (<code>300</code> trials), hybrid DOM + visual grounding lifts GUI click success from <code>62.3%</code> to <code>95.0%</code>, and multi-hop search lifts cross-referenced recall from <code>32.0%</code> to <code>91.0%</code>.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Figure 3 &middot; Labs 03 &amp; 04 &middot; sample_support &amp; information</span>
+          <span class="visual-title">Grounding Channels Lift Task Completion Across Skills, GUI, and Research</span>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 860 230" role="img" aria-label="Grouped horizontal comparison chart for Labs 03 and 04: Replanning 26.0% to 84.0%, GUI DOM+Visual 62.3% to 95.0%, Multi-hop Research 32.0% to 91.0%.">
+            <text x="430" y="26" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Baseline vs. Grounded Execution Across Three Domains</text>
+            <!-- Row 1: Replanning -->
+            <text x="200" y="68" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600" fill="#211a16">8-Step Drift (Lab 03)</text>
+            <rect x="215" y="52" width="130" height="14" fill="#ddd3c4" stroke="#211a16" stroke-width="1" rx="2"/>
+            <text x="353" y="63" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">26.0% open-loop</text>
+            <rect x="215" y="70" width="420" height="14" fill="#9b4019" stroke="#211a16" stroke-width="1" rx="2"/>
+            <text x="643" y="81" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#9b4019">84.0% affordance-replanned</text>
+
+            <!-- Row 2: GUI -->
+            <text x="200" y="128" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600" fill="#211a16">GUI Clicks (Lab 04)</text>
+            <rect x="215" y="112" width="311" height="14" fill="#ddd3c4" stroke="#211a16" stroke-width="1" rx="2"/>
+            <text x="534" y="123" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">62.3% pixel-only</text>
+            <rect x="215" y="130" width="475" height="14" fill="#9b4019" stroke="#211a16" stroke-width="1" rx="2"/>
+            <text x="698" y="141" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#9b4019">95.0% DOM + visual</text>
+
+            <!-- Row 3: Deep Research -->
+            <text x="200" y="188" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600" fill="#211a16">Multi-Hop Recall (Lab 04)</text>
+            <rect x="215" y="172" width="160" height="14" fill="#ddd3c4" stroke="#211a16" stroke-width="1" rx="2"/>
+            <text x="383" y="183" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">32.0% single-hop</text>
+            <rect x="215" y="190" width="455" height="14" fill="#9b4019" stroke="#211a16" stroke-width="1" rx="2"/>
+            <text x="678" y="201" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#9b4019">91.0% multi-hop</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Every domain gains 33&ndash;59 percentage points once observations reflect live environment state rather than stale assumptions.</div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5">
+      <h2>5. Action Loss Masking and Group-Centered Rewards <span class="limit-badge">incentive_or_proxy_gap</span></h2>
+      <p>
+        Multi-turn trajectory logs interleave assistant actions with environment outputs. Computing imitation loss on environment outputs wastes capacity and teaches the model to hallucinate fake tool responses. In RL, raw <code>0/1</code> REINFORCE multiplies failed episodes by <code>0</code>, giving zero signal to suppress bad moves. Sampling <code>G</code> rollouts per task and centering rewards against the group mean (<code>A_i = r_i - mean(r)</code>, <code>[2402.03300]</code> DeepSeekMath group-scored policy updates) turns failures on solvable tasks into negative updates without a separate value critic—though all-zero or all-one groups still collapse gradient signal to <code>0.0</code>.
+      </p>
+      <p>
+        In <code>labs/lab05_trajectory_sft_and_group_rl.py</code>, unmasked example-following training wastes <code>85.0%</code> of loss on uncontrollable stdout versus <code>0.0%</code> with action masking; on <code>6</code> failures, REINFORCE gives <code>0</code> negative updates whereas group-scored policy updates gives <code>6</code> (<code>-0.25</code> fail advantage, <code>+0.75</code> win advantage), collapsing to <code>0.0</code> only on all-zero groups.
+      </p>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-6">
+      <h2>6. Exact ID Passing, Sequence Stitching, and Async Overlap <span class="limit-badge stone">waiting_or_movement</span></h2>
+      <p>
+        ID-to-text decoding is many-to-one, so passing rollout strings from inference to trainer introduces re-encoding drift. Passing exact piece IDs and sampling log-probabilities (<strong>ID-In, ID-Out / TITO</strong>) preserves parity. Keeping prior <code>&lt;think&gt;</code> blocks (<code>preserve_thinking_history: true</code>) lets an entire multi-turn episode stitch into <strong>one</strong> training sequence, while prefix trees (<code>AReaL-DTA</code> / <code>ZoRRo</code>) compress shared prefixes up to <code>9.43x</code>. Overlapping rollouts and weight updates via async producer-consumer group-scored policy updates removes GPU idle waits caused by slow straggler episodes, provided staleness is bounded and importance-weighted.
+      </p>
+      <p>
+        In <code>labs/lab06_tito_sequence_extension_and_async_rl.py</code> (<code>12</code> turns), sequence extension stitches episodes into <code>6,800</code> word-pieces versus <code>48,600</code> unstitched (<code>7.15x</code> less work), and async group-scored policy updates lifts GPU utilization from <code>25.4%</code> to <code>92.4%</code>.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Figure 4 &middot; Labs 05 &amp; 06 &middot; incentive_or_proxy_gap &amp; waiting_or_movement</span>
+          <span class="visual-title">Action-Masked Stitching (7.15x Less Work) &amp; Async RL GPU Utilization (92.4%)</span>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 860 245" role="img" aria-label="2.5D isometric diagram comparing unstitched 48,600-token replay and synchronous 25.4% GPU utilization against TITO sequence stitching (6,800 tokens) and async producer-consumer RL (92.4% GPU utilization).">
+            <!-- Left: Sync / Unstitched -->
+            <polygon points="40,170 210,235 390,170 220,105" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="40,170 210,235 210,245 40,180" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="390,170 210,235 210,245 390,180" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4"/>
+            <!-- 3 fragmented blocks -->
+            <rect x="95" y="135" width="55" height="24" fill="#ddd3c4" stroke="#211a16" rx="2"/>
+            <rect x="160" y="135" width="75" height="24" fill="#ddd3c4" stroke="#211a16" rx="2"/>
+            <rect x="245" y="135" width="90" height="24" fill="#9b4019" stroke="#211a16" rx="2"/>
+            <text x="290" y="151" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#fbf8f2" font-weight="700">Straggler</text>
+            <text x="215" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="700" fill="#211a16">Unstitched Sync Rollouts</text>
+            <text x="215" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#9b4019" font-weight="600">48,600 tokens &middot; 25.4% GPU use</text>
+            <text x="215" y="198" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#54493f">Fast GPUs sit idle waiting on longest episode</text>
+
+            <!-- Right: TITO + Async -->
+            <polygon points="465,170 645,235 825,170 645,105" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="465,170 645,235 645,245 465,180" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="825,170 645,235 645,245 825,180" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4"/>
+            <!-- Stitched ribbon -->
+            <rect x="520" y="125" width="250" height="20" fill="#e3b98f" stroke="#9b4019" stroke-width="1.4" rx="3"/>
+            <text x="645" y="139" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#211a16" font-weight="700">TITO Stitched Sequence: 6,800 tokens (7.15x)</text>
+            <!-- Async bar -->
+            <rect x="520" y="154" width="231" height="16" fill="#9b4019" stroke="#211a16" rx="2"/>
+            <rect x="751" y="154" width="19" height="16" fill="#ebe3d6" stroke="#211a16" rx="2"/>
+            <text x="645" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="700" fill="#211a16">TITO Stitching + Async Overlap</text>
+            <text x="645" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#211a16" font-weight="600">6,800 tokens &middot; 92.4% GPU use</text>
+            <text x="645" y="198" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="#211a16">Bounded-staleness overlap keeps math units busy</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Exact piece-ID passing eliminates re-encoding drift, while async producer-consumer queues eliminate straggler barriers.</div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec-7">
+      <h2>7. Grounded Multi-Family Judges and OS Containment <span class="limit-badge">boundary_constraint</span></h2>
+      <p>
+        Under class imbalance, a blind judge that marks zero errors scores high raw accuracy while catching nothing. Splitting evaluation into four typed error families (<code>execution_failure</code>, <code>wrong_data</code>, <code>wrong_chart</code>, <code>hard_to_read</code>) with terminal exclusion and scoring via macro-MCC avoids counting one crash four times. For safety, written prompt rules fail under compaction or injection; real containment requires ephemeral OS/network sandboxes (<code>Modal</code>, <code>Docker</code>, <code>Apptainer</code>), external credential proxies, and runtime tool-call/result monitors.
+      </p>
+      <p>
+        In <code>labs/lab07_agent_evals_sandboxing_and_monitoring.py</code>, a blind rubber-stamp judge scores <code>0.782</code> accuracy yet <code>0.0</code> macro-MCC versus <code>0.778</code> macro-MCC (<code>0.926</code> accuracy) for a grounded validator; layering sandbox + credential proxy + runtime monitor cuts unsafe action escape from <code>38.0%</code> to <code>1.5%</code>.
+      </p>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="sec-8">
+      <h2>8. Verifier Ceilings, Tree Search, and Human-Agent Trust <span class="limit-badge stone">feedback_or_delay</span></h2>
+      <p>
+        Sampling <code>k</code> attempts lifts oracle <code>Pass@k = 1 - (1-p)^k</code>, but an imperfect verifier with false-positive rate <code>r</code> caps selection at <code>p*q / (p*q + (1-p)*r)</code>. Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) condition later attempts on earlier summaries, and tree search branches from intermediate snapshots when states are reversible. In team workflows, <em>&ldquo;Generation is cheap&rdquo;</em> (<code>2026-11-19-karthik-narasimhan.txt</code>): dumping unverified diffs creates review backlogs, whereas upfront clarification and scoped, test-verified diffs clear cleanly.
+      </p>
+      <p>
+        In <code>labs/lab08_trajectory_search_frameworks_and_trust.py</code>, oracle <code>Pass@64</code> reaches <code>1.0</code>, while a <code>15%</code> false-positive verifier caps selection at <code>0.6</code>. Dumping <code>40</code> bloated PRs/day clears <code>9</code> with a <code>31</code>-PR daily backlog, whereas <code>12</code> clarified, test-verified PRs clear with <code>0</code> backlog.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Figure 5 &middot; Labs 07 &amp; 08 &middot; boundary_constraint &amp; feedback_or_delay</span>
+          <span class="visual-title">Containment Escape (38.0% &rarr; 1.5%) &amp; Verifier Ceiling (1.0 vs. 0.600)</span>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 860 230" role="img" aria-label="Comparison chart showing unsafe escape dropping from 38.0% to 1.5%, and Pass@64 oracle 1.0 capped at 0.600 by a 15% FPR verifier.">
+            <!-- Left: Containment -->
+            <text x="215" y="28" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Unsafe Action Escape Rate (Lab 07)</text>
+            <rect x="65" y="65" width="300" height="22" fill="#9b4019" stroke="#211a16" rx="3"/>
+            <text x="75" y="80" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#fbf8f2">Prompt-Only Rules: 38.0% escape</text>
+            <rect x="65" y="105" width="18" height="22" fill="#211a16" stroke="#211a16" rx="3"/>
+            <text x="92" y="120" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#211a16">Sandbox + Proxy + Monitor: 1.5% escape</text>
+            <text x="215" y="165" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#54493f">Blind judge: 0.782 acc / 0.000 MCC vs. Grounded: 0.778 MCC</text>
+
+            <line x1="430" y1="25" x2="430" y2="205" stroke="#dccfba" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- Right: Verifier Ceiling -->
+            <text x="645" y="28" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Pass@64 Selection Ceiling (Lab 08)</text>
+            <rect x="485" y="65" width="320" height="22" fill="#ebe3d6" stroke="#211a16" rx="3"/>
+            <text x="495" y="80" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#211a16">Oracle Pass@64: 1.000</text>
+            <rect x="485" y="105" width="192" height="22" fill="#9b4019" stroke="#211a16" rx="3"/>
+            <text x="495" y="120" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#fbf8f2">15%-FPR Verifier Cap: 0.600</text>
+            <text x="645" y="165" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#54493f">40 bloated PRs (31 backlog) vs. 12 clarified PRs (0 backlog)</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Generation scales cheaply, but verifier false positives and human review capacity set the real system ceiling.</div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section id="sec-matrix">
+      <h2>9. Cross-Course Verification Ledger (Labs 01&ndash;08)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mechanism (Lab)</th>
+              <th>Fundamental Limit</th>
+              <th>Verified Simulation Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>01</code></td>
+              <td><strong>Harness Loops &amp; Tool Contracts</strong> (<code>lab01</code>)</td>
+              <td><code>boundary_constraint</code></td>
+              <td><code>41.5%</code> unmasked &rarr; <code>87.0%</code> PDA + recovery (<code>30</code> turns); <code>CodeAct</code> <code>6.0x</code> fewer trips</td>
+            </tr>
+            <tr>
+              <td><code>02</code></td>
+              <td><strong>Prefix Caching &amp; Compaction</strong> (<code>lab02</code>)</td>
+              <td><code>waiting_or_movement</code></td>
+              <td><code>245,250</code> &rarr; <code>37,755</code> (<code>84.6%</code> saved); pinned rules <code>1.0</code> vs. unpinned <code>0.422</code></td>
+            </tr>
+            <tr>
+              <td><code>03</code></td>
+              <td><strong>On-Demand Skills &amp; Replanning</strong> (<code>lab03</code>)</td>
+              <td><code>sample_support</code></td>
+              <td><code>13,000</code> &rarr; <code>1,350</code> (<code>89.6%</code> cut); <code>26.0%</code> open-loop &rarr; <code>84.0%</code> replanned</td>
+            </tr>
+            <tr>
+              <td><code>04</code></td>
+              <td><strong>Observation Grounding</strong> (<code>lab04</code>)</td>
+              <td><code>information</code></td>
+              <td>GUI <code>62.3%</code> &rarr; <code>95.0%</code> (DOM+visual); research <code>32.0%</code> &rarr; <code>91.0%</code> (multi-hop)</td>
+            </tr>
+            <tr>
+              <td><code>05</code></td>
+              <td><strong>Action Masking &amp; Group RL</strong> (<code>lab05</code>)</td>
+              <td><code>incentive_or_proxy_gap</code></td>
+              <td><code>85.0%</code> &rarr; <code>0.0%</code> obs loss; <code>0</code> &rarr; <code>6</code> neg updates (<code>-0.25</code> vs. <code>0.0</code> all-zero)</td>
+            </tr>
+            <tr>
+              <td><code>06</code></td>
+              <td><strong>Exact IDs, Stitching &amp; Async RL</strong> (<code>lab06</code>)</td>
+              <td><code>waiting_or_movement</code></td>
+              <td><code>48,600</code> &rarr; <code>6,800</code> (<code>7.15x</code> less work); GPU util <code>25.4%</code> &rarr; <code>92.4%</code></td>
+            </tr>
+            <tr>
+              <td><code>07</code></td>
+              <td><strong>Macro-MCC Judges &amp; Containment</strong> (<code>lab07</code>)</td>
+              <td><code>boundary_constraint</code></td>
+              <td>Blind <code>0.782</code> acc / <code>0.0</code> MCC vs. <code>0.778</code> MCC; escape <code>38.0%</code> &rarr; <code>1.5%</code></td>
+            </tr>
+            <tr>
+              <td><code>08</code></td>
+              <td><strong>Verifier Ceilings &amp; Scoped Diffs</strong> (<code>lab08</code>)</td>
+              <td><code>feedback_or_delay</code></td>
+              <td>Oracle <code>1.0</code> vs. <code>0.600</code> ceiling (<code>15%</code> FPR); <code>40</code> bloated (<code>31</code> backlog) vs. <code>12</code> verified (<code>0</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>CMU 11-768: AI Agents &middot; Coffee &amp; Cream Edition &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>Sense-to-Silicon House Kit &middot; Print-Ready Monograph</span>
+    </footer>
+  </main>
+</body>
+</html>

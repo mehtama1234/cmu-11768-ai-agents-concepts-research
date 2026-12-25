@@ -6,23 +6,11 @@
   <title>Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction · CMU 11-768 Signal Desk</title>
   <link rel="stylesheet" href="../kit/tokens.css" />
   <link rel="stylesheet" href="../reader.css" />
-<style id="s2s-house-kit">
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
-:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
-body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif}
-code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
-</style>
 </head>
 <body>
   <nav class="desk-nav">
     <div>
-      <a href="../earlier-index.html">Start</a>
+      <a href="../index.html">Start</a>
       <a href="../syllabus.html">Syllabus &amp; Readings</a>
       <a href="../papers.html">Research Papers</a>
       <a href="../vision.html">System Design</a>
@@ -32,14 +20,14 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
   </nav>
   <main class="desk-wrap">
     
-        <p><a href="../earlier-index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
+        <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
         <div><span class="pill pill-accent">L3</span><span class="pill pill-accent">A1</span><span class="pill">waiting_or_movement</span><span class="pill">draft_awaiting_meaning_review</span></div>
         <h1>Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction</h1>
         <div class="meta-box">
           <strong>Everyday Puzzle:</strong> Why does a thirty-step helper suddenly get slow and expensive, and why can summarizing its notes make it forget a clear safety rule?
         </div>
         <h2 class="section-title">Layer 1 · Everyday Answer</h2>
-        <div><span class="pill">notes</span><span class="pill">reuse</span><span class="pill">plain-language guide</span><span class="pill">rules</span><span class="pill">cost</span></div>
+        <div><span class="pill">notes</span><span class="pill">reuse</span><span class="pill">summary</span><span class="pill">rules</span><span class="pill">cost</span></div>
         <p>Every new step rereads all older notes, so total reading work grows fast. Keeping early notes unchanged lets the system reuse prior work and cut cost sharply. When you shrink old notes into a summary, pin strict rules outside the summary so they never vanish.</p>
         <p><strong>What changes the answer:</strong> If you edit a single line at the top of the notes every turn, reuse breaks and you pay full reading cost all over again.</p>
 
@@ -72,7 +60,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
         <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
         <ul><li><strong>KV-Cache Prefix Stability</strong>: Keeping the leading tokens of a multi-turn prompt identical so cached key-value attention tensors are reused instead of recomputed.</li><li><strong>Context Compaction</strong>: Replacing older middle turns with a compact working summary while keeping the system prompt, task, and latest tool step verbatim.</li></ul>
         <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-03-long-context.txt</code> (SHA-256: <code>203ecacaf29dee90…</code> · scope: <code>selected_sections_read</code>)</p>
-        <ul><li>L3 slides (lecture-03-long-context.txt): &#x27;Quadratic input from linear history growth&#x27;, KV-cache pricing comparisons, and production compaction designs.</li><li>Context management: OpenClaw inbox-deletion failure after compaction dropped a user constraint; 6,000-token compaction trigger on django__django-15368.</li></ul>
+        <ul><li>L3 slides (lecture-03-long-context.txt): &#x27;Quadratic input from linear history growth&#x27;, KV-cache pricing comparisons, and production compaction designs.</li><li>L1 &amp; A1 Part 2.1: OpenClaw inbox-deletion failure after compaction dropped a user constraint; 6,000-token compaction trigger on django__django-15368.</li></ul>
         <p><strong>Evidence boundaries:</strong> The local lab models fixed per-turn token increments and a 90% cache-read discount; real provider discounts and compaction compression ratios vary by task and model.</p>
         
   </main>

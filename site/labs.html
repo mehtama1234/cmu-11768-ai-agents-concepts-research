@@ -6,23 +6,11 @@
   <title>Interactive Labs · CMU 11-768 Signal Desk</title>
   <link rel="stylesheet" href="kit/tokens.css" />
   <link rel="stylesheet" href="reader.css" />
-<style id="s2s-house-kit">
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
-:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
-body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif}
-code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
-</style>
 </head>
 <body>
   <nav class="desk-nav">
     <div>
-      <a href="earlier-index.html">Start</a>
+      <a href="index.html">Start</a>
       <a href="syllabus.html">Syllabus &amp; Readings</a>
       <a href="papers.html">Research Papers</a>
       <a href="vision.html">System Design</a>
@@ -37,7 +25,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     <div class="desk-grid">
         <article class="desk-card">
           <span class="pill pill-accent">Measured Local Run</span>
-          <h3>Keeping Cached Memory Stable When Long Contexts Compact</h3>
+          <h3>KV-Cache Prefix Stability &amp; 6k-Token Compaction (L3 / A1 Part 2)</h3>
           <div class="bar-row"><div class="bar-label"><span>Prefix Broken (No Cache)</span><strong>245.2 k billable tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Stable Prefix (Cached)</span><strong>37.8 k billable tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:15.4%"></div></div></div><div class="bar-row"><div class="bar-label"><span>6k Compaction + Cache</span><strong>30.5 k billable tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:12.4%"></div></div></div>
           <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
   &quot;turns&quot;: 30,
@@ -54,7 +42,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
         
         <article class="desk-card">
           <span class="pill pill-accent">Measured Local Run</span>
-          <h3>Loading Skills Only When Needed vs. Stuffing Everything Upfront</h3>
+          <h3>Progressive Disclosure SKILL.md vs. Eager Injection (L4 / A1 Part 1.4)</h3>
           <div class="bar-row"><div class="bar-label"><span>2 skills (Eager)</span><strong>1300 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:10.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>5 skills (Eager)</span><strong>3250 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:25.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>10 skills (Eager)</span><strong>6500 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:50.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>20 skills (Eager)</span><strong>13000 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div><div class="bar-row"><div class="bar-label"><span>2 skills (Progressive)</span><strong>720 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:5.5%"></div></div></div><div class="bar-row"><div class="bar-label"><span>5 skills (Progressive)</span><strong>825 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:6.3%"></div></div></div><div class="bar-row"><div class="bar-label"><span>10 skills (Progressive)</span><strong>1000 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:7.7%"></div></div></div><div class="bar-row"><div class="bar-label"><span>20 skills (Progressive)</span><strong>1350 prompt tokens</strong></div><div class="bar-track"><div class="bar-fill" style="width:10.4%"></div></div></div>
           <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
   &quot;catalog_20_eager_tokens&quot;: 13000,
@@ -130,7 +118,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
         
         <article class="desk-card">
           <span class="pill pill-accent">Measured Local Run</span>
-          <h3>Why Asynchronous Rollouts Keep GPUs Busy During Agent Training</h3>
+          <h3>Sequence-Extension Stitching &amp; Sync vs. Async GRPO Utilization (L12 / A3)</h3>
           <div class="bar-row"><div class="bar-label"><span>Sync GRPO Util (%)</span><strong>25.4 % GPU utilization</strong></div><div class="bar-track"><div class="bar-fill" style="width:27.5%"></div></div></div><div class="bar-row"><div class="bar-label"><span>Async GRPO Util (%)</span><strong>92.4 % GPU utilization</strong></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div>
           <details style="margin-top:0.75rem"><summary>Raw JSON Metrics</summary><pre style="overflow:auto;font-size:0.78rem">{
   &quot;turns&quot;: 12,

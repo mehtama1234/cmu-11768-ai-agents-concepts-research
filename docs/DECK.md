@@ -12,7 +12,7 @@ Core Thesis · Slide 01
 
 ## Why Do Raw Language Models Fail on Multi-Step Work Without Outer Controls?
 
-A language model only predicts the next word-piece; turning it into a dependable agent requires outer loops, stable caching, grounded observations, exact-ID RL systems, OS containment, and calibrated verifiers across 8 core mechanisms in CMU 11-768.
+A language model only predicts the next word-piece; turning it into a dependable agent requires outer loops, stable caching, grounded observations, exact-ID RL systems, OS containment, and calibrated verifiers.
 
 - **Compound Failures & Quadratic Cost:** A `3%` unmasked formatting error causes `58.5%` crashes over `30` turns (`lab01`), while broken prompt prefixes bill `245,250` vs. `37,755` word-pieces (`lab02`).
 - **Grounding & Training Parity:** Hybrid DOM + visual grounding lifts GUI clicks `62.3% → 95.0%` (`lab04`), while exact-ID stitching (`7.15x` less work) and async GRPO (`92.4%` GPU use) remove RL bottlenecks (`lab06`).

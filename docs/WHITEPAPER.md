@@ -3,7 +3,7 @@
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
 - **Primary Sources:** `raw-material/slides/text/lecture-01-agents.txt` through `2026-11-19-karthik-narasimhan.txt`, `raw-material/assignments/assignment-1/ASSIGNMENT.md` through `assignment-3/ASSIGNMENT.md`, `raw-material/readings/arxiv-papers-digest.json`
-- **Evidence Base:** `research/deep-surveys/*.md` (8 surveys) and `data/exports/lab-verification-results.json` (`8/8` verified labs)
+- **Evidence Base:** Survey syntheses and verified local simulations in `experiments/`
 
 ## Why Do Raw Language Models Fail on Multi-Step Work Without Outer Harnesses, Grounded Feedback, and Verification?
 

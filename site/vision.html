@@ -6,23 +6,11 @@
   <title>System Design · CMU 11-768 Signal Desk</title>
   <link rel="stylesheet" href="kit/tokens.css" />
   <link rel="stylesheet" href="reader.css" />
-<style id="s2s-house-kit">
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
-:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
-body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif}
-code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
-</style>
 </head>
 <body>
   <nav class="desk-nav">
     <div>
-      <a href="earlier-index.html">Start</a>
+      <a href="index.html">Start</a>
       <a href="syllabus.html">Syllabus &amp; Readings</a>
       <a href="papers.html">Research Papers</a>
       <a href="vision.html">System Design</a>
@@ -34,8 +22,8 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     
     <section class="desk-hero">
       <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">Multi-Product Agent Company Blueprint</div>
-      <h1>4-Plane Agent OS Substrate &amp; 4 North-Star Products</h1>
-      <p>Implementation-ready backend, frontend, product portfolio, and Codex handoff specifications grounded in the 6 fundamental limits and 61 primary papers.</p>
+      <h1>4-Plane Agent OS Substrate &amp; North-Star Products</h1>
+      <p>Backend, frontend, product portfolio, and engineering handoff specifications grounded in the six fundamental agent bottlenecks.</p>
     </section>
     <details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">Platform North Star (4-Plane Agent OS Substrate) (<code>research/vision/PLATFORM-NORTH-STAR.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Platform North Star: Multi-Product Agent OS Company Vision
 
@@ -113,7 +101,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **PR Proof Bundle** — every PR arrives with (1) the exact reproduction test that failed before the patch, (2) the minimal diff, (3) green execution trace, and (4) a 3-bullet human verification checklist.
 - **Compounding Moat:** Repo-specific `SKILL.md` induction (auto-pruned via regression checks) + private TITO coding trajectories graduated into fast, cheap repo-specialized LoRA weights via Async GRPO.
 - **90-Day MVP Wedge:** Automated bug-fix &amp; dependency-upgrade PR factory on GitHub with locked reproduction tests and &lt;150-line diff enforcement.
-- **When This Breaks:** Kill if merged-PR reviewer time is not reduced by &gt;=40% vs. baseline Copilot/Claude Code PRs, or if test-tampering/escaped-defect rate exceeds 2%.
+- **Kill Criteria:** Kill if merged-PR reviewer time is not reduced by &gt;=40% vs. baseline Copilot/Claude Code PRs, or if test-tampering/escaped-defect rate exceeds 2%.
 
 ---
 
@@ -125,7 +113,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **One-Click Risk-Tiered Approval Queue** — low-risk read/draft actions auto-execute; medium/high-risk mutations pause with exact before/after state diff and policy-check badge.
 - **Compounding Moat:** Enterprise-grade audit trails, pre-built deterministic policy proxies for top SaaS tools (Stripe, Salesforce, Jira, Zendesk, NetSuite), and zero-secret container compliance.
 - **90-Day MVP Wedge:** Support refund &amp; billing-reconciliation agent with hard proxy dollar caps, hybrid browser fallback for legacy ERP portals, and full audit logs.
-- **When This Breaks:** Kill if unsafe policy-escape rate in red-team prompt-injection suites exceeds 0.5%, or if false-alarm approval interrupts exceed 15% of routine tickets.
+- **Kill Criteria:** Kill if unsafe policy-escape rate in red-team prompt-injection suites exceeds 0.5%, or if false-alarm approval interrupts exceed 15% of routine tickets.
 
 ---
 
@@ -137,7 +125,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **Split-Pane Evidence Dossier** — click any sentence in the report to jump straight to the highlighted primary filing/paper span with explicit *&quot;What Proof Does Not Establish&quot;* boundaries.
 - **Compounding Moat:** Private organizational knowledge graphs + verified multi-hop research trajectories + domain-specific calibrated rubrics.
 - **90-Day MVP Wedge:** SEC 10-K/10-Q + earnings-transcript + arXiv competitive intelligence desk with zero-ungrounded-claim gating.
-- **When This Breaks:** Kill if ungrounded/hallucinated citation rate exceeds 1% on audited analyst memos, or if end-to-end memo verification takes analysts longer than writing the memo manually.
+- **Kill Criteria:** Kill if ungrounded/hallucinated citation rate exceeds 1% on audited analyst memos, or if end-to-end memo verification takes analysts longer than writing the memo manually.
 
 ---
 
@@ -149,7 +137,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Slow-Loop RL Engine:** One-click **Action-Masked SFT → Bounded-Staleness Async GRPO** (`SkyRL`/`Tinker`-compatible backend with `preserve_thinking_history`, sequence-extension stitching, prefix-tree packing, and staleness&lt;=4 importance weighting).
 - **Compounding Moat:** Owns the system of record for agent trajectories, rubrics, and post-training checkpoints across customer fleets.
 - **90-Day MVP Wedge:** TITO trace proxy + Macro-MCC Eval &amp; Harness Ablation Dashboard (zero-GPU value on Day 1), upselling managed Async GRPO LoRA specialization on Day 30.
-- **When This Breaks:** Kill if customers cannot graduate at least 1 recurring harness failure mode into a faster/cheaper LoRA checkpoint with &gt;=10pp gain on held-out evals within 14 days.
+- **Kill Criteria:** Kill if customers cannot graduate at least 1 recurring harness failure mode into a faster/cheaper LoRA checkpoint with &gt;=10pp gain on held-out evals within 14 days.
 </pre></details><details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">Backend System Design (Postgres/TITO, Credential Proxy, Async GRPO) (<code>research/vision/SYSTEM-DESIGN-BACKEND.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Backend System Design: 4-Plane Agent OS Platform
 
 This document specifies the build-ready backend architecture powering all four products (`ForgeProof`, `VaultOps`, `CiteDesk`, `ScottyStudio`) from a single modular Python 3.12 + FastAPI + Postgres/ClickHouse/Object-Store + MicroVM codebase.

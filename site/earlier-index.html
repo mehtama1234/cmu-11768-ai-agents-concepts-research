@@ -3,26 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Overview · CMU 11-768 Signal Desk</title>
+  <title>How Agents Work · CMU 11-768 Signal Desk</title>
   <link rel="stylesheet" href="kit/tokens.css" />
   <link rel="stylesheet" href="reader.css" />
-<style id="s2s-house-kit">
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
-:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
-body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif}
-code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
-</style>
 </head>
 <body>
   <nav class="desk-nav">
     <div>
-      <a href="earlier-index.html">Start</a>
+      <a href="index.html">Start</a>
       <a href="syllabus.html">Syllabus &amp; Readings</a>
       <a href="papers.html">Research Papers</a>
       <a href="vision.html">System Design</a>
@@ -35,12 +23,12 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     <section class="desk-hero">
       <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">CMU 11-768 · Fall 2026 · Graham Neubig &amp; Daniel Fried</div>
       <h1>AI Agents from First Principles: Harness, Evals, RL Systems &amp; Trust</h1>
-      <p>Evidence-pinned 5-Rung Why-Ladder and 3-Layer Plain-Language briefs covering all 30 sessions, 21 ingested slide decks, 75 syllabus readings, Assignments 1–3, and 6 deterministic zero-GPU verification labs.</p>
+      <p>Why outer loops, prefix caching, observation grounding, exact-ID RL, and OS containment turn next-token predictors into dependable agents.</p>
       <div class="desk-stats">
-        <div class="desk-stat"><strong>18</strong><span>Agent Mechanisms Unpacked</span></div>
-        <div class="desk-stat"><strong>21 / 21</strong><span>Slide Decks (1220 pages)</span></div>
-        <div class="desk-stat"><strong>75</strong><span>Pinned Syllabus Readings</span></div>
-        <div class="desk-stat"><strong>6</strong><span>Hands-On Agent Experiments</span></div>
+        <div class="desk-stat"><strong>84.6%</strong><span>Prompt Tokens Saved via Prefix Caching</span></div>
+        <div class="desk-stat"><strong>41.5% &rarr; 87.0%</strong><span>30-Turn Completion with PDA Masking</span></div>
+        <div class="desk-stat"><strong>7.15&times;</strong><span>Less RL Work via Sequence Stitching</span></div>
+        <div class="desk-stat"><strong>38.0% &rarr; 1.5%</strong><span>Unsafe Escape Cut via Sandboxes</span></div>
       </div>
     </section>
     <h2 class="section-title">Theme 1 · Memory, Skills &amp; Grounded Planning</h2><div class="desk-grid">

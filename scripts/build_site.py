@@ -287,12 +287,12 @@ def main() -> int:
     <section class="desk-hero">
       <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">CMU 11-768 · Fall 2026 · Graham Neubig &amp; Daniel Fried</div>
       <h1>AI Agents from First Principles: Harness, Evals, RL Systems &amp; Trust</h1>
-      <p>Evidence-pinned 5-Rung Why-Ladder and 3-Layer Plain-Language briefs covering all 30 sessions, 21 ingested slide decks, 75 syllabus readings, Assignments 1–3, and 6 deterministic zero-GPU verification labs.</p>
+      <p>Why outer loops, prefix caching, observation grounding, exact-ID RL, and OS containment turn next-token predictors into dependable agents.</p>
       <div class="desk-stats">
-        <div class="desk-stat"><strong>{len(packets)}</strong><span>Agent Mechanisms Unpacked</span></div>
-        <div class="desk-stat"><strong>{slides_idx['slides_ingested']} / 21</strong><span>Slide Decks ({slides_idx['total_pages']} pages)</span></div>
-        <div class="desk-stat"><strong>{syllabus['readings_count']}</strong><span>Pinned Syllabus Readings</span></div>
-        <div class="desk-stat"><strong>{labs_data['lab_count']}</strong><span>Hands-On Agent Experiments</span></div>
+        <div class="desk-stat"><strong>84.6%</strong><span>Prompt Tokens Saved via Prefix Caching</span></div>
+        <div class="desk-stat"><strong>41.5% &rarr; 87.0%</strong><span>30-Turn Completion with PDA Masking</span></div>
+        <div class="desk-stat"><strong>7.15&times;</strong><span>Less RL Work via Sequence Stitching</span></div>
+        <div class="desk-stat"><strong>38.0% &rarr; 1.5%</strong><span>Unsafe Escape Cut via Sandboxes</span></div>
       </div>
     </section>
     {"".join(theme_sections)}
@@ -314,7 +314,7 @@ def main() -> int:
         rhtml = ""
         if rlist:
             items = "".join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["label"])}</a></li>' for r in rlist)
-            rhtml = f"<details><summary>{len(rlist)} readings</summary><ul>{items}</ul></details>"
+            rhtml = f"<details><summary>Readings</summary><ul>{items}</ul></details>"
         rows_html.append(f"""
         <tr>
           <td>{i}</td>
@@ -331,11 +331,11 @@ def main() -> int:
         for a in syllabus["assignments"]
     )
     syl_body = f"""
-    <h1>CMU 11-768 Complete 30-Session Syllabus, Assignments &amp; Readings</h1>
-    <p>Extracted directly from <code>cmu-agents.com</code> (SHA-256 pinned in <code>raw-material/course-site/</code>).</p>
+    <h1>CMU 11-768: AI Agents — Syllabus, Assignments &amp; Readings</h1>
+    <p>Course schedule, assignments, and primary readings from <code>cmu-agents.com</code>.</p>
     <h2 class="section-title">Assignments &amp; Project</h2>
     <div class="desk-grid">{assign_cards}</div>
-    <h2 class="section-title">Full Schedule &amp; 75 Primary Readings</h2>
+    <h2 class="section-title">Schedule &amp; Primary Readings</h2>
     <table class="desk-table">
       <thead><tr><th>#</th><th>Date</th><th>Module</th><th>Session &amp; Readings</th><th>Materials</th></tr></thead>
       <tbody>{"".join(rows_html)}</tbody>
@@ -343,7 +343,7 @@ def main() -> int:
     """
     (SITE / "syllabus.html").write_text(page_shell("Syllabus & Readings", syl_body, depth=0), encoding="utf-8")
 
-    # 4. Zero-GPU Labs page
+    # 4. Interactive Labs page
     lab_cards = []
     for lid, lab in labs_data["labs"].items():
         lab_cards.append(f"""
@@ -361,7 +361,7 @@ def main() -> int:
     """
     (SITE / "labs.html").write_text(page_shell("Interactive Labs", labs_body, depth=0), encoding="utf-8")
 
-    # 4b. Papers Matrix page (61 arXiv papers)
+    # 4b. Papers Matrix page
     papers_path = ROOT / "research" / "papers" / "papers-matrix.json"
     if papers_path.is_file():
         pm = json.loads(papers_path.read_text(encoding="utf-8"))
@@ -376,8 +376,8 @@ def main() -> int:
                 f"<td>{esc(r['platform_plane'])}</td></tr>"
             )
         papers_body = f"""
-        <h1>Primary Papers &amp; Findings Matrix ({pm['total_papers']} arXiv Papers)</h1>
-        <p>Every arXiv paper linked in the CMU 11-768 syllabus, classified by fundamental limit, platform plane, and half-life (<code>durable_law</code>: {hl.get('durable_law',0)} · <code>active_systems_moat</code>: {hl.get('active_systems_moat',0)} · <code>temporary_harness_patch</code>: {hl.get('temporary_harness_patch',0)}).</p>
+        <h1>Primary Papers &amp; Findings Matrix</h1>
+        <p>Primary arXiv literature from CMU 11-768, classified by fundamental bottleneck, platform plane, and durability (durable laws vs. active systems moats vs. temporary harness patches).</p>
         <table class="desk-table">
           <thead><tr><th>arXiv</th><th>Date</th><th>Paper &amp; Grounded Finding</th><th>Limit &amp; Half-Life</th><th>Platform Plane</th></tr></thead>
           <tbody>{"".join(p_rows)}</tbody>
@@ -407,8 +407,8 @@ def main() -> int:
     vision_body = f"""
     <section class="desk-hero">
       <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">Multi-Product Agent Company Blueprint</div>
-      <h1>4-Plane Agent OS Substrate &amp; 4 North-Star Products</h1>
-      <p>Implementation-ready backend, frontend, product portfolio, and Codex handoff specifications grounded in the 6 fundamental limits and 61 primary papers.</p>
+      <h1>4-Plane Agent OS Substrate &amp; North-Star Products</h1>
+      <p>Backend, frontend, product portfolio, and engineering handoff specifications grounded in the six fundamental agent bottlenecks.</p>
     </section>
     {"".join(v_cards)}
     """

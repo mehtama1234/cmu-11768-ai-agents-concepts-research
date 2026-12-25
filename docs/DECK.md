@@ -15,7 +15,7 @@ Core Thesis · Slide 01
 A language model only predicts the next word-piece; turning it into a dependable agent requires outer loops, stable caching, grounded observations, exact-ID RL systems, OS containment, and calibrated verifiers.
 
 - **Compound Failures & Quadratic Cost:** A `3%` unmasked formatting error causes `58.5%` crashes over `30` turns (`lab01`), while broken prompt prefixes bill `245,250` vs. `37,755` word-pieces (`lab02`).
-- **Grounding & Training Parity:** Hybrid DOM + visual grounding lifts GUI clicks `62.3% → 95.0%` (`lab04`), while exact-ID stitching (`7.15x` less work) and async GRPO (`92.4%` GPU use) remove RL bottlenecks (`lab06`).
+- **Grounding & Training Parity:** Hybrid DOM + visual grounding lifts GUI clicks `62.3% → 95.0%` (`lab04`), while exact-ID stitching (`7.15x` less work) and async group-scored policy updates (`92.4%` GPU use) remove RL bottlenecks (`lab06`).
 - **Containment & Review Velocity:** Layering sandboxes + monitors cuts unsafe escapes `38.0% → 1.5%` (`lab07`), while scoped test-verified PRs clear with `0` backlog (`lab08`).
 
 ---
@@ -29,10 +29,10 @@ Agent Realities & Limits · Slide 02
 Every design decision in CMU 11-768: AI Agents resolves one of six fundamental limits.
 
 - **`boundary_constraint` (`lab01`, `lab07`):** Grammar masks enforce syntax (`41.5% → 87.0%`), while OS sandboxes + credential proxies + runtime monitors contain unsafe actions (`38.0% → 1.5%`).
-- **`waiting_or_movement` (`lab02`, `lab06`):** Stable KV-cache prefixes save `84.6%` prompt work; sequence stitching (`7.15x`) and async GRPO (`25.4% → 92.4%`) remove replay and straggler waits.
+- **`waiting_or_movement` (`lab02`, `lab06`):** Stable key-value-cache prefixes save `84.6%` prompt work; sequence stitching (`7.15x`) and async group-scored policy updates (`25.4% → 92.4%`) remove replay and straggler waits.
 - **`sample_support` (`lab03`):** Progressive disclosure cuts `20`-skill prompts `89.6%`, and affordance-checked replanning lifts `8`-step completion `26.0% → 84.0%`.
 - **`information` (`lab04`):** Hybrid DOM + pixel views (`95.0%`) and multi-hop search (`91.0%`) supply missing state truth.
-- **`incentive_or_proxy_gap` (`lab05`):** Action masking (`85.0% → 0.0%` wasted loss) and GRPO (`0 → 6` negative updates) fix wasted gradients.
+- **`incentive_or_proxy_gap` (`lab05`):** Action masking (`85.0% → 0.0%` wasted loss) and group-scored policy updates (`0 → 6` negative updates) fix wasted gradients.
 - **`feedback_or_delay` (`lab08`):** Imperfect verifiers cap `Pass@64` at `0.600`, and unverified diffs create `31`-PR daily backlogs.
 
 ---
@@ -64,7 +64,7 @@ Mechanism 02 · Prefix Caching & Compaction · Slide 04
 Why do multi-turn agents grow quadratically expensive and forget standing safety rules?
 
 ### Mechanism (`waiting_or_movement`)
-- **KV-Cache Prefix Stability:** Appending history costs `O(T^2)` unless leading prefixes stay identical; mutating one top item invalidates the cache.
+- **key-value-Cache Prefix Stability:** Appending history costs `O(T^2)` unless leading prefixes stay identical; mutating one top item invalidates the cache.
 - **Pinned Compaction:** Summarizing old middle turns past `6,000` word-pieces bounds length, but standing rules must be pinned outside the summary (preventing OpenClaw-style deletions).
 
 ### Verified Result (`lab02_context_economics_and_compaction.py`)
@@ -119,11 +119,11 @@ Why do standard imitation training and raw `0/1` rewards stall on multi-turn age
 
 ### Mechanism (`incentive_or_proxy_gap`)
 - **Observation Loss Masking (`L8`):** Mask environment outputs so training updates apply only to assistant choices.
-- **GRPO Group Centering (`[2402.03300]`):** `A_i = r_i - mean(r)` turns failed rollouts into negative updates without a value critic (collapsing only when all `G` rollouts tie).
+- **group-scored policy updates Group Centering (`[2402.03300]`):** `A_i = r_i - mean(r)` turns failed rollouts into negative updates without a value critic (collapsing only when all `G` rollouts tie).
 
 ### Verified Result (`lab05_trajectory_sft_and_group_rl.py`)
-- **Trajectory SFT:** Unmasked wastes **`85.0%`** of loss on stdout vs. **`0.0%`** masked.
-- **`6` failures in group:** REINFORCE gives **`0`** negative updates vs. GRPO **`6`** (`-0.25` fail / `+0.75` win; `0.0` on all-zero groups).
+- **Trajectory example-following training:** Unmasked wastes **`85.0%`** of loss on stdout vs. **`0.0%`** masked.
+- **`6` failures in group:** REINFORCE gives **`0`** negative updates vs. group-scored policy updates **`6`** (`-0.25` fail / `+0.75` win; `0.0` on all-zero groups).
 
 ---
 
@@ -137,11 +137,11 @@ Why do multi-turn RL runs waste compute on re-encoding, replay, and straggler wa
 
 ### Mechanism (`waiting_or_movement`)
 - **ID-In, ID-Out (`TITO`) & Sequence Stitching:** Pass exact piece IDs + log-probabilities (`scottyrl/datagen.py`) and preserve `<think>` history so episodes stitch into one sequence; prefix trees compress up to `9.43x`.
-- **Async Producer-Consumer GRPO:** Overlap rollouts with updates under bounded staleness and importance weighting.
+- **Async Producer-Consumer group-scored policy updates:** Overlap rollouts with updates under bounded staleness and importance weighting.
 
 ### Verified Result (`lab06_tito_sequence_extension_and_async_rl.py`)
 - **`12` turns:** Stitched **`6,800`** vs. unstitched `48,600` word-pieces (**`7.15x`** less work).
-- **GPU utilization:** Synchronous straggler barriers **`25.4%`** → Async GRPO **`92.4%`**.
+- **GPU utilization:** Synchronous straggler barriers **`25.4%`** → Async group-scored policy updates **`92.4%`**.
 
 ---
 

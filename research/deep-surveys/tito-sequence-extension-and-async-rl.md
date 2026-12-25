@@ -17,11 +17,11 @@ Converting rollout IDs back to text and re-encoding them drifts from what the sa
 1. **ID-In, ID-Out (TITO, L12 & A3):** Text-to-ID encoding is one-to-one, but ID-to-text decoding is many-to-one. Passing rollouts as strings from inference to trainer causes re-encoding drift that corrupts off-policy probability ratios; passing exact piece IDs plus sampling log-probabilities preserves training-inference parity.
 2. **Sequence-Extension Stitching (L12 & A3):** When each turn's prompt strictly extends the previous prompt plus completion (`preserve_thinking_history: true`), an entire multi-turn episode stitches into **one** training sequence. Stripping prior `<think>` blocks breaks extension, forcing one separate sequence per turn (`7.15x` more processed work over `12` turns in `lab06`).
 3. **Prefix-Tree Packing :** Merging shared multi-turn prefixes across a group of rollouts into a DFS prefix tree (`AReaL-DTA` / `ZoRRo`) compresses `tau^2-bench` rollouts by up to `9.43x` (up to `8.31x` vs. dense training).
-4. **Async Producer-Consumer GRPO (L12 & A3):** Heavy-tailed straggler episodes leave synchronous GPUs idle (`25.4%` utilization in `lab06` vs. `92.4%` with async overlap). Overlapping rollouts with weight updates removes GPU idle waste, provided staleness is bounded and corrected via importance weighting.
+4. **Async Producer-Consumer group-scored policy updates (L12 & A3):** Heavy-tailed straggler episodes leave synchronous GPUs idle (`25.4%` utilization in `lab06` vs. `92.4%` with async overlap). Overlapping rollouts with weight updates removes GPU idle waste, provided staleness is bounded and corrected via importance weighting.
 
 ## Deterministic Verification Evidence (`labs/lab06_tito_sequence_extension_and_async_rl.py`)
 - Over `12` turns (`labs/lab06_tito_sequence_extension_and_async_rl.py`), sequence extension stitches the episode into `6,800` word-pieces versus `48,600` unstitched (`7.15x` less work).
-- Async producer-consumer GRPO lifts GPU utilization from `25.4%` under straggler barriers to `92.4%`.
+- Async producer-consumer group-scored policy updates lifts GPU utilization from `25.4%` under straggler barriers to `92.4%`.
 
 ## Evidence Boundaries
 - Unbounded staleness or omitting importance weighting causes off-policy lag collapse; exact stitching is still bounded by trainer maximum sequence length.
@@ -34,7 +34,7 @@ Converting rollout IDs back to text and re-encoding them drifts from what the sa
 ## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)
 - **`[2310.08560]` (2023-10-12) MemGPT** — *MemGPT: Towards LLMs as Operating Systems* (Charles Packer, Sarah Wooders, Kevin Lin): Manages bounded context windows alongside external storage for long-horizon interactions.
 - **`[2604.16529]` (2026-04-16) Scaling Test-Time Compute for Agentic Coding** — *Scaling Test-Time Compute for Agentic Coding* (Joongwon Kim, Wannan Yang, Kelvin Niu): Studies inference-time scaling on long-horizon software tasks.
-- **`[2207.01206]` (2022-07-04) WebShop** — *WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents* (Shunyu Yao, Howard Chen, John Yang): Benchmarks multi-turn web actions in a realistic product environment.
+- **`[2207.01206]` (2022-07-04) WebShop** — *WebShop: Towards Large-scale Real-World Web Interaction with Grounded Language Agents* (Shunyu Yao, Howard Chen, John Yang): Benchmarks multi-turn web actions in a realistic product environment.
 - **`[2310.06770]` (2023-10-10) SWE-bench** — *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* (Carlos E. Jimenez, John Yang, Alexander Wettig): Evaluates multi-turn code editing against repository test suites.
 - **`[2503.15478]` (2025-03-19) SWEET-RL** — *SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks* (Yifei Zhou, Song Jiang, Yuandong Tian): Addresses multi-turn credit assignment in collaborative agent RL.
 - **`[2603.01203]` (2026-03-01) How Well Does Agent Development Reflect Real-World Work?** — *How Well Does Agent Development Reflect Real-World Work?* (Zora Zhiruo Wang, Sanidhya Vijayvargiya, Aspen Chen): Audits how well agent benchmarks represent real labor-market tasks.

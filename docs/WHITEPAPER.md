@@ -13,7 +13,7 @@ A **language model** only predicts the next word-piece given a prompt; it cannot
 
 Every mechanism in this paper traces back to five operational constraints:
 - **Small Error Rates Compound Over Long Episodes:** A `3%` per-turn formatting error produces `58.5%` episode failure over `30` turns unless grammar masks and recoverable error messages let the model self-correct.
-- **Appending History Costs Quadratic Work:** Re-reading `T` turns costs `O(T^2)` input work unless leading prompt prefixes stay unchanged for KV-cache reuse and standing rules are pinned outside compaction.
+- **Appending History Costs Quadratic Work:** Re-reading `T` turns costs `O(T^2)` input work unless leading prompt prefixes stay unchanged for key-value-cache reuse and standing rules are pinned outside compaction.
 - **Observation Grounding Sets the Ceiling:** Coding tests, hybrid DOM + pixel views, and multi-hop search determine whether the agent can verify its own progress.
 - **Training Must Match Inference Bit-for-Bit:** Action loss masking, group-centered advantages, exact piece-ID passing (`TITO`), sequence stitching, and async staleness bounds prevent silent RL collapse.
 - **Prompt Rules Are Not Security Boundaries:** Compaction and prompt injection erase written rules; only ephemeral OS sandboxes, external credential proxies, runtime monitors, and grounded verifiers contain real risk.
@@ -26,7 +26,7 @@ In `labs/lab01_harness_loops_and_tool_protocols.py` (`200` episodes, `30` turns 
 
 ## 2. Stable Prompt Prefixes and Rule Pinning (`lab02`) `waiting_or_movement`
 
-Appending tool outputs across `T` turns forces `O(T^2)` total billed input unless the leading prefix stays identical for provider KV-cache reuse. Changing even a live timestamp near the top of the prompt breaks the entire downstream cache. Meanwhile, summarizing old middle turns once context crosses `6,000` word-pieces bounds prompt size, but lossy summaries can erase standing user rules (as in the OpenClaw inbox-deletion incident).
+Appending tool outputs across `T` turns forces `O(T^2)` total billed input unless the leading prefix stays identical for provider key-value-cache reuse. Changing even a live timestamp near the top of the prompt breaks the entire downstream cache. Meanwhile, summarizing old middle turns once context crosses `6,000` word-pieces bounds prompt size, but lossy summaries can erase standing user rules (as in the OpenClaw inbox-deletion incident).
 
 In `labs/lab02_context_economics_and_compaction.py` (`30` turns), a broken prefix bills `245,250` word-pieces versus `37,755` with a stable cached prefix (`84.6%` savings) and `30,465` with `6k` compaction. Across `3` compaction events, unpinned rules drop to `0.422` survival probability, while pinning rules outside compaction preserves `1.0` survival.
 
@@ -47,15 +47,15 @@ In `labs/lab04_coding_gui_and_deep_research_domains.py` (`300` trials), hybrid D
 
 ## 5. Action Loss Masking and Group-Centered Rewards (`lab05`) `incentive_or_proxy_gap`
 
-Multi-turn trajectory logs interleave assistant actions with environment outputs. Computing imitation loss on environment outputs wastes capacity and teaches the model to hallucinate fake tool responses. In RL, raw `0/1` REINFORCE multiplies failed episodes by `0`, giving zero signal to suppress bad moves. Sampling `G` rollouts per task and centering rewards against the group mean (`A_i = r_i - mean(r)`, `[2402.03300]` DeepSeekMath GRPO) turns failures on solvable tasks into negative updates without a separate value critic—though all-zero or all-one groups still collapse gradient signal to `0.0`.
+Multi-turn trajectory logs interleave assistant actions with environment outputs. Computing imitation loss on environment outputs wastes capacity and teaches the model to hallucinate fake tool responses. In RL, raw `0/1` REINFORCE multiplies failed episodes by `0`, giving zero signal to suppress bad moves. Sampling `G` rollouts per task and centering rewards against the group mean (`A_i = r_i - mean(r)`, `[2402.03300]` DeepSeekMath group-scored policy updates) turns failures on solvable tasks into negative updates without a separate value critic—though all-zero or all-one groups still collapse gradient signal to `0.0`.
 
-In `labs/lab05_trajectory_sft_and_group_rl.py`, unmasked SFT wastes `85.0%` of loss on uncontrollable stdout versus `0.0%` with action masking; on `6` failures, REINFORCE gives `0` negative updates whereas GRPO gives `6` (`-0.25` fail advantage, `+0.75` win advantage), collapsing to `0.0` only on all-zero groups.
+In `labs/lab05_trajectory_sft_and_group_rl.py`, unmasked example-following training wastes `85.0%` of loss on uncontrollable stdout versus `0.0%` with action masking; on `6` failures, REINFORCE gives `0` negative updates whereas group-scored policy updates gives `6` (`-0.25` fail advantage, `+0.75` win advantage), collapsing to `0.0` only on all-zero groups.
 
 ## 6. Exact ID Passing, Sequence Stitching, and Async Overlap (`lab06`) `waiting_or_movement`
 
-ID-to-text decoding is many-to-one, so passing rollout strings from inference to trainer introduces re-encoding drift. Passing exact piece IDs and sampling log-probabilities (**ID-In, ID-Out / TITO**) preserves parity. Keeping prior `<think>` blocks (`preserve_thinking_history: true`) lets an entire multi-turn episode stitch into **one** training sequence, while prefix trees (`AReaL-DTA` / `ZoRRo`) compress shared prefixes up to `9.43x`. Overlapping rollouts and weight updates via async producer-consumer GRPO removes GPU idle waits caused by slow straggler episodes, provided staleness is bounded and importance-weighted.
+ID-to-text decoding is many-to-one, so passing rollout strings from inference to trainer introduces re-encoding drift. Passing exact piece IDs and sampling log-probabilities (**ID-In, ID-Out / TITO**) preserves parity. Keeping prior `<think>` blocks (`preserve_thinking_history: true`) lets an entire multi-turn episode stitch into **one** training sequence, while prefix trees (`AReaL-DTA` / `ZoRRo`) compress shared prefixes up to `9.43x`. Overlapping rollouts and weight updates via async producer-consumer group-scored policy updates removes GPU idle waits caused by slow straggler episodes, provided staleness is bounded and importance-weighted.
 
-In `labs/lab06_tito_sequence_extension_and_async_rl.py` (`12` turns), sequence extension stitches episodes into `6,800` word-pieces versus `48,600` unstitched (`7.15x` less work), and async GRPO lifts GPU utilization from `25.4%` to `92.4%`.
+In `labs/lab06_tito_sequence_extension_and_async_rl.py` (`12` turns), sequence extension stitches episodes into `6,800` word-pieces versus `48,600` unstitched (`7.15x` less work), and async group-scored policy updates lifts GPU utilization from `25.4%` to `92.4%`.
 
 ## 7. Grounded Multi-Family Judges and OS Containment (`lab07`) `boundary_constraint`
 

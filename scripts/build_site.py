@@ -287,9 +287,9 @@ def main() -> int:
     <section class="desk-hero">
       <div class="pill" style="border-color:rgba(255,255,255,0.3);color:#f4a27e;">CMU 11-768 · Fall 2026 · Graham Neubig &amp; Daniel Fried</div>
       <h1>AI Agents from First Principles: Harness, Evals, RL Systems &amp; Trust</h1>
-      <p>Why outer loops, prefix caching, observation grounding, exact-ID RL, and OS containment turn next-token predictors into dependable agents.</p>
+      <p>Why outer loops, prefix caching, observation grounding, exact-ID RL, and OS containment turn next-word piece predictors into dependable agents.</p>
       <div class="desk-stats">
-        <div class="desk-stat"><strong>84.6%</strong><span>Prompt Tokens Saved via Prefix Caching</span></div>
+        <div class="desk-stat"><strong>84.6%</strong><span>Prompt Word pieces Saved via Prefix Caching</span></div>
         <div class="desk-stat"><strong>41.5% &rarr; 87.0%</strong><span>30-Turn Completion with PDA Masking</span></div>
         <div class="desk-stat"><strong>7.15&times;</strong><span>Less RL Work via Sequence Stitching</span></div>
         <div class="desk-stat"><strong>38.0% &rarr; 1.5%</strong><span>Unsafe Escape Cut via Sandboxes</span></div>
@@ -389,7 +389,7 @@ def main() -> int:
     vision_docs = [
         ("PLATFORM-NORTH-STAR.md", "Platform North Star (4-Plane Agent OS Substrate)"),
         ("PRODUCT-PORTFOLIO.md", "4 North-Star Vertical Products (ForgeProof · VaultOps · CiteDesk · ScottyStudio)"),
-        ("SYSTEM-DESIGN-BACKEND.md", "Backend System Design (Postgres/TITO, Credential Proxy, Async GRPO)"),
+        ("SYSTEM-DESIGN-BACKEND.md", "Backend System Design (Postgres/TITO, Credential Proxy, Async group-scored policy updates)"),
         ("SYSTEM-DESIGN-FRONTEND.md", "Frontend & UX System Design (Post-IDE Supervision Surface)"),
         ("CODEX-HANDOFF-SPEC.md", "Codex Engineering Handoff Specification & Acceptance Tests"),
     ]

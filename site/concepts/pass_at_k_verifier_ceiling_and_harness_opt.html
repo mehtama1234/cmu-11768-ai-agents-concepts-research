@@ -34,7 +34,7 @@
         <h2 class="section-title">5-Rung Why-Ladder</h2>
         <ol>
           <li><strong>What changed:</strong> At inference time, systems sample `k` independent trajectories, select or distill them using outcome verifiers, execution-output voting, Parallel-Distill-Refine (PDR), or Recursive Tournament Voting (RTV)—and can even use a proposer agent to iteratively edit the harness code over fixed model weights.</li>
-          <li><strong>Why it helps:</strong> Independent sampling raises the probability that at least one attempt solves the task (`1 - (1-p)^k`), while distillation (PDR/RTV) merges partial insights across candidates instead of throwing away near-miss runs.</li>
+          <li><strong>Why it helps:</strong> Independent sampling raises the probability that at least one attempt solves the task (`1 - (1-p)^k`), while teacher-to-student compression (PDR/RTV) merges partial insights across candidates instead of throwing away near-miss runs.</li>
           <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Extra sampling hits a hard ceiling set by verifier false positives: in our local L20 lab (`p=0.20, q=0.90, r=0.15`), oracle `Pass@64` reaches 1.000, yet verifier-selected accuracy plateaus at 0.600 because false accepts flood the candidate pool.</li>
           <li><strong>Simple picture:</strong> Hiring sixty-four lockpickers guarantees someone opens the safe, but if the night guard mistakes ten broken locks for opened ones, hiring more pickers will not raise your odds of picking the real winner.</li>
           <li><strong>Disproof test:</strong> If scaling `k` from 4 to 256 kept raising verifier-selected accuracy toward 100% even when the verifier had a 15% false-positive rate, verifier error would not cap test-time scaling.</li>
@@ -42,7 +42,7 @@
 
         <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
         <p><strong>Familiar situation:</strong> Auditioning a hundred singers for a choir when the judge is tone-deaf—more auditions put great singers in the room, yet the judge still picks at random among loud performers.</p>
-        <p><strong>What the analogy does not preserve:</strong> Unlike independent singers, test-time distillation methods like PDR and RTV let later attempts read summaries of earlier candidates to synthesize a stronger hybrid solution.</p>
+        <p><strong>What the analogy does not preserve:</strong> Unlike independent singers, test-time teacher-to-student compression methods like PDR and RTV let later attempts read summaries of earlier candidates to synthesize a stronger hybrid solution.</p>
         <div class="desk-card">
           <h3>Transfer Puzzle</h3>
           <p>A coding team scales best-of-N sampling from N=4 to N=128 using an LLM judge that has a 20% false-positive rate on subtle edge cases. Solve rate jumps from N=1 to N=4, then flatlines from N=16 to N=128. Why?</p>

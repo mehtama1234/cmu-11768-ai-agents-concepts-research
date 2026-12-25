@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction · CMU 11-768 Signal Desk</title>
+  <title>Quadratic Context Growth, key-value-Cache Prefix Stability, and Compaction · CMU 11-768 Signal Desk</title>
   <link rel="stylesheet" href="../kit/tokens.css" />
   <link rel="stylesheet" href="../reader.css" />
 </head>
@@ -22,7 +22,7 @@
     
         <p><a href="../index.html">&larr; Back to CMU 11-768 Signal Desk</a></p>
         <div><span class="pill pill-accent">L3</span><span class="pill pill-accent">A1</span><span class="pill">waiting_or_movement</span><span class="pill">draft_awaiting_meaning_review</span></div>
-        <h1>Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction</h1>
+        <h1>Quadratic Context Growth, key-value-Cache Prefix Stability, and Compaction</h1>
         <div class="meta-box">
           <strong>Everyday Puzzle:</strong> Why does a thirty-step helper suddenly get slow and expensive, and why can summarizing its notes make it forget a clear safety rule?
         </div>
@@ -33,11 +33,11 @@
 
         <h2 class="section-title">5-Rung Why-Ladder</h2>
         <ol>
-          <li><strong>What changed:</strong> Long-running agents keep their early prompt prefix byte-identical across turns so the inference engine reuses cached attention states, and summarize old middle turns once context crosses a token threshold while pinning standing rules verbatim.</li>
-          <li><strong>Why it helps:</strong> Reusing an unchanged prefix avoids recomputing attention over every past turn on every step, and summarizing old tool logs bounds prompt length so later turns do not drown in quadratic token bills.</li>
-          <li><strong>Why that matters (waiting_or_movement):</strong> In a 30-turn loop, linear history growth creates quadratic total input tokens; our local lab shows breaking prefix stability costs 238.5k billable tokens vs. 36.1k with stable caching (84.9% reduction) and 38.7k with 6k-token compaction.</li>
+          <li><strong>What changed:</strong> Long-running agents keep their early prompt prefix byte-identical across turns so the inference engine reuses cached attention states, and summarize old middle turns once context crosses a word piece threshold while pinning standing rules verbatim.</li>
+          <li><strong>Why it helps:</strong> Reusing an unchanged prefix avoids recomputing attention over every past turn on every step, and summarizing old tool logs bounds prompt length so later turns do not drown in quadratic word piece bills.</li>
+          <li><strong>Why that matters (waiting_or_movement):</strong> In a 30-turn loop, linear history growth creates quadratic total input word pieces; our local lab shows breaking prefix stability costs 238.5k billable word pieces vs. 36.1k with stable caching (84.9% reduction) and 38.7k with 6k-word piece compaction.</li>
           <li><strong>Simple picture:</strong> Reading a book by photocopying every previous chapter onto the desk before reading each new page—unless you keep a bookmark on the desk (cache) and replace finished chapters with a short index card (compaction) without erasing the house rules.</li>
-          <li><strong>Disproof test:</strong> If mutating the top of a prompt mid-run incurred zero latency or token-cost penalty, or if lossy summarization never dropped standing user constraints, prefix stability and rule pinning would not matter.</li>
+          <li><strong>Disproof test:</strong> If mutating the top of a prompt mid-run incurred zero latency or word piece-cost penalty, or if lossy summarization never dropped standing user constraints, prefix stability and rule pinning would not matter.</li>
         </ol>
 
         <h2 class="section-title">Layer 2 · Analogy, Break Point &amp; Transfer Check</h2>
@@ -52,16 +52,16 @@
             <ul>
               <li><strong>Strong:</strong> Identifies that line-1 timestamps break prefix cache reuse on every step (spiking cost/latency) and warns that repeated summaries can drop standing constraints unless pinned verbatim.</li>
               <li><strong>Partial:</strong> Spots the timestamp cache-busting issue or the summary loss issue, but not both.</li>
-              <li><strong>Misconception:</strong> Thinks moving the timestamp by a few bytes only affects the cost of those few tokens.</li>
+              <li><strong>Misconception:</strong> Thinks moving the timestamp by a few bytes only affects the cost of those few word pieces.</li>
             </ul>
           </details>
         </div>
 
         <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
-        <ul><li><strong>KV-Cache Prefix Stability</strong>: Keeping the leading tokens of a multi-turn prompt identical so cached key-value attention tensors are reused instead of recomputed.</li><li><strong>Context Compaction</strong>: Replacing older middle turns with a compact working summary while keeping the system prompt, task, and latest tool step verbatim.</li></ul>
+        <ul><li><strong>key-value-Cache Prefix Stability</strong>: Keeping the leading word pieces of a multi-turn prompt identical so cached key-value attention tensors are reused instead of recomputed.</li><li><strong>Context Compaction</strong>: Replacing older middle turns with a compact working summary while keeping the system prompt, task, and latest tool step verbatim.</li></ul>
         <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-03-long-context.txt</code> (SHA-256: <code>203ecacaf29dee90…</code> · scope: <code>selected_sections_read</code>)</p>
-        <ul><li>L3 slides (lecture-03-long-context.txt): &#x27;Quadratic input from linear history growth&#x27;, KV-cache pricing comparisons, and production compaction designs.</li><li>L1 &amp; A1 Part 2.1: OpenClaw inbox-deletion failure after compaction dropped a user constraint; 6,000-token compaction trigger on django__django-15368.</li></ul>
-        <p><strong>Evidence boundaries:</strong> The local lab models fixed per-turn token increments and a 90% cache-read discount; real provider discounts and compaction compression ratios vary by task and model.</p>
+        <ul><li>L3 slides (lecture-03-long-context.txt): &#x27;Quadratic input from linear history growth&#x27;, key-value-cache pricing comparisons, and production compaction designs.</li><li>L1 &amp; A1 Part 2.1: OpenClaw inbox-deletion failure after compaction dropped a user constraint; 6,000-word piece compaction trigger on django__django-15368.</li></ul>
+        <p><strong>Evidence boundaries:</strong> The local lab models fixed per-turn word piece increments and a 90% cache-read discount; real provider discounts and compaction compression ratios vary by task and model.</p>
         
   </main>
   <script>

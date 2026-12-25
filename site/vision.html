@@ -37,7 +37,7 @@ A **Multi-Product Agent Company** wins by inverting the architecture:
 - Launch **four flagship vertical products** on top of that single substrate, where each vertical plugs in only two domain-specific adapters:
   1. **A Scoped Action Space &amp; Sandbox Runtime** (tools, APIs, containers, credential scopes).
   2. **An Immutable Domain Verifier Cage** (tests, schema checks, policy monitors, citation grounders).
-- Every user session across all 4 products feeds **Token-In Token-Out (TITO) verified trajectories** back into the shared Eval &amp; RL Flywheel—making every product faster, safer, and cheaper over time.
+- Every user session across all 4 products feeds **Word piece-In Word piece-Out (TITO) verified trajectories** back into the shared Eval &amp; RL Flywheel—making every product faster, safer, and cheaper over time.
 
 ## 2. The 4-Plane Agent OS Architecture
 
@@ -59,11 +59,11 @@ PLANE 4 · POST-IDE TRUST &amp; DELEGATION SURFACE        [Limit: information / 
 --------------------------------------------------------------------------------
 PLANE 3 · SELF-IMPROVING FLYWHEEL                    [Limit: feedback / support]
   • Fast Loop (Minutes): Proposer-Agent Harness &amp; SKILL.md Optimizer + Regression Gate
-  • Slow Loop (Weeks):   TITO Traces -&gt; Action-Masked SFT -&gt; Bounded-Staleness Async GRPO
+  • Slow Loop (Weeks):   TITO Traces -&gt; Action-Masked example-following training -&gt; Bounded-Staleness Async group-scored policy updates
   • Model-Upgrade Pruning: Auto-ablate old harness patches when base models upgrade
 --------------------------------------------------------------------------------
 PLANE 2 · VERIFICATION, EVAL &amp; TITO TRACE PLANE      [Limit: incentive_or_proxy_gap]
-  • Immutable TITO Trajectory Store (exact token IDs, logprobs, tool I/O, diffs)
+  • Immutable TITO Trajectory Store (exact word piece IDs, logprobs, tool I/O, diffs)
   • Error-Family Macro-MCC Calibrated Judges (terminal exclusion; 0.000 on rubber-stamps)
   • Test-Time Distillation Engine (Pass@k + Parallel-Distill-Refine + RTV)
 --------------------------------------------------------------------------------
@@ -71,25 +71,25 @@ PLANE 1 · EXECUTION, CONTEXT &amp; SECURITY PLANE        [Limit: boundary / wai
   • Ephemeral MicroVM / Container Sandboxes (Modal / Firecracker / Docker)
   • Least-Privilege Credential Proxy (zero raw secrets inside agent containers)
   • Deterministic + Model-Based Runtime Tool-Call &amp; Result Monitor
-  • KV-Cache-Stable Prompt Compiler + Pinned-Rule Compaction + Progressive SKILL.md
+  • key-value-Cache-Stable Prompt Compiler + Pinned-Rule Compaction + Progressive SKILL.md
 ================================================================================
 ```
 
 ## 3. How the Four Products Reinforce Each Other (The Multi-Product Flywheel)
 1. **Product 1 (Software Factory)** and **Product 2 (Enterprise Ops)** generate high-volume, high-stakes production trajectories with hard deterministic verifiers (`pytest`, SQL/API schemas, financial caps).
-2. **Product 3 (Deep Research Desk)** battles open-ended verification (`information` limit), pushing Plane 2&#x27;s citation-grounding and PDR/RTV distillation engines to frontier quality.
-3. **Product 4 (Eval &amp; RL Flywheel Studio)** starts as our internal platform powering Products 1–3, then ships externally as the **&quot;picks and shovels&quot;** developer platform—monetizing the exact macro-MCC evaluation, harness-ablation, and bounded-staleness Async GRPO infrastructure that enterprises cannot build in-house.
+2. **Product 3 (Deep Research Desk)** battles open-ended verification (`information` limit), pushing Plane 2&#x27;s citation-grounding and PDR/RTV teacher-to-student compression engines to frontier quality.
+3. **Product 4 (Eval &amp; RL Flywheel Studio)** starts as our internal platform powering Products 1–3, then ships externally as the **&quot;picks and shovels&quot;** developer platform—monetizing the exact macro-MCC evaluation, harness-ablation, and bounded-staleness Async group-scored policy updates infrastructure that enterprises cannot build in-house.
 
 ## 4. Non-Negotiable Architectural Invariants (Company Constitution)
 1. **Zero Raw Credentials Inside Agent Sandboxes:** Every external API key lives in Plane 1&#x27;s Credential Proxy behind deterministic policy caps (e.g., max refund amount, read-only DB role).
 2. **Zero Unpinned Context Compaction:** Standing safety rules, active user constraints, and task specs are structurally pinned outside the summarized middle-turn buffer.
-3. **Zero Prefix-Busting Dynamic Headers:** Leading system prompts and skill catalogs are byte-stable across turns to preserve ~85% KV-cache read savings.
-4. **Zero String-Only RL Logging:** Every LLM call stores exact token IDs and sampling logprobs (TITO) so trajectories stitch cleanly into SFT/RL without retokenization drift.
+3. **Zero Prefix-Busting Dynamic Headers:** Leading system prompts and skill catalogs are byte-stable across turns to preserve ~85% key-value-cache read savings.
+4. **Zero String-Only RL Logging:** Every LLM call stores exact word piece IDs and sampling logprobs (TITO) so trajectories stitch cleanly into SFT/RL without retokenization drift.
 5. **Zero Uncalibrated Accuracy Dashboards:** Every automated judge is scored with error-family **terminal-exclusion macro-MCC** before it is allowed to gate deployments or reward training.
 6. **Zero Silent Giant Diffs:** High-impact runs clarify ambiguity upfront and ship with an attached machine-verified proof bundle.
 </pre></details><details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">4 North-Star Vertical Products (ForgeProof · VaultOps · CiteDesk · ScottyStudio) (<code>research/vision/PRODUCT-PORTFOLIO.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Multi-Product Portfolio: Four North-Star Products on One Agent OS
 
-Each product below is built strictly as a **thin vertical configuration** on top of the shared 4-Plane Agent OS Substrate (`PLATFORM-NORTH-STAR.md`). All four share Plane 1 (Sandbox + Cred Proxy + KV-Compiler + Skills), Plane 2 (TITO Store + Macro-MCC Eval), Plane 3 (Fast Harness Opt + Slow Async GRPO), and Plane 4 (Post-IDE Supervision UI).
+Each product below is built strictly as a **thin vertical configuration** on top of the shared 4-Plane Agent OS Substrate (`PLATFORM-NORTH-STAR.md`). All four share Plane 1 (Sandbox + Cred Proxy + key-value-Compiler + Skills), Plane 2 (TITO Store + Macro-MCC Eval), Plane 3 (Fast Harness Opt + Slow Async group-scored policy updates), and Plane 4 (Post-IDE Supervision UI).
 
 ---
 
@@ -99,7 +99,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Domain Action Adapter:** Ephemeral repo sandbox (Modal/Docker), AST/ripgrep search, search-replace diff editor (never blind full-file rewrites), immutable test runner.
 - **Domain Verifier Cage:** Locked `FAIL_TO_PASS` test harness (agent cannot edit grading tests), static type/lint checks, Authority-Map ADR conflict linter, and minimal-diff budget gate.
 - **Post-IDE UX Differentiator:** **PR Proof Bundle** — every PR arrives with (1) the exact reproduction test that failed before the patch, (2) the minimal diff, (3) green execution trace, and (4) a 3-bullet human verification checklist.
-- **Compounding Moat:** Repo-specific `SKILL.md` induction (auto-pruned via regression checks) + private TITO coding trajectories graduated into fast, cheap repo-specialized LoRA weights via Async GRPO.
+- **Compounding Moat:** Repo-specific `SKILL.md` induction (auto-pruned via regression checks) + private TITO coding trajectories graduated into fast, cheap repo-specialized LoRA weights via Async group-scored policy updates.
 - **90-Day MVP Wedge:** Automated bug-fix &amp; dependency-upgrade PR factory on GitHub with locked reproduction tests and &lt;150-line diff enforcement.
 - **Kill Criteria:** Kill if merged-PR reviewer time is not reduced by &gt;=40% vs. baseline Copilot/Claude Code PRs, or if test-tampering/escaped-defect rate exceeds 2%.
 
@@ -125,20 +125,20 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **Split-Pane Evidence Dossier** — click any sentence in the report to jump straight to the highlighted primary filing/paper span with explicit *&quot;What Proof Does Not Establish&quot;* boundaries.
 - **Compounding Moat:** Private organizational knowledge graphs + verified multi-hop research trajectories + domain-specific calibrated rubrics.
 - **90-Day MVP Wedge:** SEC 10-K/10-Q + earnings-transcript + arXiv competitive intelligence desk with zero-ungrounded-claim gating.
-- **Kill Criteria:** Kill if ungrounded/hallucinated citation rate exceeds 1% on audited analyst memos, or if end-to-end memo verification takes analysts longer than writing the memo manually.
+- **Kill Criteria:** Kill if ungrounded/hallucinated citation rate exceeds 1% on audited analyst memos, or if all-in-one memo verification takes analysts longer than writing the memo manually.
 
 ---
 
 ## Product 4 · **ScottyStudio** — Agentic Eval, Harness Opt &amp; Async RL Flywheel *(Developer &amp; ML Platform — &quot;Picks &amp; Shovels&quot;)*
 - **Target Buyer:** AI engineering teams building internal or vertical agents who are stuck in &quot;vibe-eval&quot; and prompt-patch hell.
 - **Core Pain Solved:** Teams deploy tracing tools (`Laminar`/`MLflow`) without calibrated error-family evals (`A2` macro-MCC), suffer silent scaffold drag on model upgrades, and cannot run multi-turn RL due to TITO, sequence-extension, and GPU straggler walls (`L12`, `A3`, `lab06`).
-- **Domain Action Adapter:** Drop-in OpenAI/Tinker-compatible proxy SDK that captures TITO trajectories (`token_ids`, `logprobs`, tool calls, costs, KV-cache hit rates) from any agent harness.
+- **Domain Action Adapter:** Drop-in OpenAI/Tinker-compatible proxy SDK that captures TITO trajectories (`token_ids`, `logprobs`, tool calls, costs, key-value-cache hit rates) from any agent harness.
 - **Domain Verifier Cage:** **Error-Family Macro-MCC Eval Workbench** (terminal exclusion, controlled observation A/B runner, positive + near-miss `SKILL.md` trigger test suite) + **Automated Harness Optimizer** (proposer agent editing `SKILL.md`/prompts over fixed weights, gated by held-out MCC).
-- **Slow-Loop RL Engine:** One-click **Action-Masked SFT → Bounded-Staleness Async GRPO** (`SkyRL`/`Tinker`-compatible backend with `preserve_thinking_history`, sequence-extension stitching, prefix-tree packing, and staleness&lt;=4 importance weighting).
+- **Slow-Loop RL Engine:** One-click **Action-Masked example-following training → Bounded-Staleness Async group-scored policy updates** (`SkyRL`/`Tinker`-compatible backend with `preserve_thinking_history`, sequence-extension stitching, prefix-tree packing, and staleness&lt;=4 importance weighting).
 - **Compounding Moat:** Owns the system of record for agent trajectories, rubrics, and post-training checkpoints across customer fleets.
-- **90-Day MVP Wedge:** TITO trace proxy + Macro-MCC Eval &amp; Harness Ablation Dashboard (zero-GPU value on Day 1), upselling managed Async GRPO LoRA specialization on Day 30.
+- **90-Day MVP Wedge:** TITO trace proxy + Macro-MCC Eval &amp; Harness Ablation Dashboard (zero-GPU value on Day 1), upselling managed Async group-scored policy updates LoRA specialization on Day 30.
 - **Kill Criteria:** Kill if customers cannot graduate at least 1 recurring harness failure mode into a faster/cheaper LoRA checkpoint with &gt;=10pp gain on held-out evals within 14 days.
-</pre></details><details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">Backend System Design (Postgres/TITO, Credential Proxy, Async GRPO) (<code>research/vision/SYSTEM-DESIGN-BACKEND.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Backend System Design: 4-Plane Agent OS Platform
+</pre></details><details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">Backend System Design (Postgres/TITO, Credential Proxy, Async group-scored policy updates) (<code>research/vision/SYSTEM-DESIGN-BACKEND.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Backend System Design: 4-Plane Agent OS Platform
 
 This document specifies the build-ready backend architecture powering all four products (`ForgeProof`, `VaultOps`, `CiteDesk`, `ScottyStudio`) from a single modular Python 3.12 + FastAPI + Postgres/ClickHouse/Object-Store + MicroVM codebase.
 
@@ -152,9 +152,9 @@ Clients (Web UI / CLI / GitHub App / Slack)
    ▼
 [API Gateway &amp; Auth Service]  (JWT/OAuth, RBAC, Tenant Isolation, Rate Limits)
    ├──► [Plane 1: Orchestrator &amp; Prompt Compiler]
-   │       ├── KV-Cache-Stable Prompt Compiler (immutable prefix + pinned rules + tail log)
+   │       ├── key-value-Cache-Stable Prompt Compiler (immutable prefix + pinned rules + tail log)
    │       ├── Progressive SKILL.md Registry (YAML metadata only until invoke_skill)
-   │       ├── Compaction Engine (6k-token threshold, pinned header + latest step verbatim)
+   │       ├── Compaction Engine (6k-word piece threshold, pinned header + latest step verbatim)
    │       ├── Runtime Tool-Call Monitor (deterministic policy engine + fast safety model)
    │       └── Least-Privilege Credential Proxy (holds Vault/KMS secrets; enforces hard caps)
    │               └──► [Ephemeral Sandbox Pool] (Modal / Firecracker / Docker; zero raw secrets)
@@ -166,7 +166,7 @@ Clients (Web UI / CLI / GitHub App / Slack)
    │
    └──► [Plane 3: Self-Improving Flywheel Service]
            ├── Fast Loop: Proposer-Agent Harness &amp; SKILL.md Optimizer (gated by held-out MCC)
-           └── Slow Loop: Sequence-Extension Stitcher -&gt; Action-Masked SFT -&gt; Async GRPO
+           └── Slow Loop: Sequence-Extension Stitcher -&gt; Action-Masked example-following training -&gt; Async group-scored policy updates
                           (Tinker/SkyRL-compatible worker queue; staleness &lt;= 4 + IS weights)
 ```
 
@@ -203,7 +203,7 @@ CREATE TABLE agent_runs (
   completed_at    TIMESTAMPTZ
 );
 
--- Plane 2: Token-In, Token-Out (TITO) exact trajectory storage (NEVER string-only)
+-- Plane 2: Word piece-In, Word piece-Out (TITO) exact trajectory storage (NEVER string-only)
 CREATE TABLE tito_turns (
   turn_id            UUID PRIMARY KEY,
   run_id             UUID NOT NULL REFERENCES agent_runs(run_id),
@@ -212,7 +212,7 @@ CREATE TABLE tito_turns (
   prompt_token_ids   JSONB NOT NULL,      -- exact int[] sent to inference engine
   output_token_ids   JSONB NOT NULL,      -- exact int[] sampled from inference engine
   sampling_logprobs  JSONB NOT NULL,      -- exact float[] aligned to output_token_ids
-  action_loss_mask   JSONB NOT NULL,      -- 1 for assistant tokens, 0 for observations
+  action_loss_mask   JSONB NOT NULL,      -- 1 for assistant word pieces, 0 for observations
   extends_prev_turn  BOOLEAN NOT NULL,    -- true iff sequence-extension property holds
   tool_calls         JSONB NOT NULL DEFAULT &#x27;[]&#x27;,
   tool_observations  JSONB NOT NULL DEFAULT &#x27;[]&#x27;,
@@ -260,7 +260,7 @@ CREATE TABLE eval_runs (
   created_at      TIMESTAMPTZ DEFAULT now()
 );
 
--- Plane 3: Async GRPO Training Jobs
+-- Plane 3: Async group-scored policy updates Training Jobs
 CREATE TABLE rl_jobs (
   job_id              UUID PRIMARY KEY,
   tenant_id           UUID NOT NULL REFERENCES tenants(tenant_id),
@@ -280,20 +280,20 @@ CREATE TABLE rl_jobs (
 
 ## 3. Core Backend Engine Algorithms &amp; Invariants
 
-### 3.1 KV-Cache-Stable Prompt Compiler &amp; Pinned-Rule Compaction (`plane1/prompt_compiler.py`)
-1. **Immutable Prefix Layout:** `[SYSTEM_PROMPT + PINNED_RULES + SKILL_METADATA_INDEX]` sits strictly at index 0. Dynamic timestamps, random IDs, or active turn counters are **forbidden** inside this block (preserving ~85% KV-cache read savings).
+### 3.1 key-value-Cache-Stable Prompt Compiler &amp; Pinned-Rule Compaction (`plane1/prompt_compiler.py`)
+1. **Immutable Prefix Layout:** `[SYSTEM_PROMPT + PINNED_RULES + SKILL_METADATA_INDEX]` sits strictly at index 0. Dynamic timestamps, random IDs, or active turn counters are **forbidden** inside this block (preserving ~85% key-value-cache read savings).
 2. **Progressive Disclosure (`load_skills`):** Only YAML `name` and `description` (~35 tokens/skill) enter the prefix. Full `body_markdown` appends to the tail as a `tool` observation only when `invoke_skill(slug)` is called.
-3. **Compaction (`maybe_compact_context`):** Calibrates token estimates via latest provider `usage`. Above `compact_threshold_tokens` (default `6,000`), summarizes *only* middle turns `[first_action .. latest_step - keep_recent]`, keeping `[SYSTEM_PROMPT + PINNED_RULES + TASK_SPEC]` and `latest_step` **100% verbatim** (eliminating OpenClaw-style rule loss).
+3. **Compaction (`maybe_compact_context`):** Calibrates word piece estimates via latest provider `usage`. Above `compact_threshold_tokens` (default `6,000`), summarizes *only* middle turns `[first_action .. latest_step - keep_recent]`, keeping `[SYSTEM_PROMPT + PINNED_RULES + TASK_SPEC]` and `latest_step` **100% verbatim** (eliminating OpenClaw-style rule loss).
 
 ### 3.2 Least-Privilege Credential Proxy &amp; Runtime Monitor (`plane1/security_proxy.py`)
-1. **Zero-Secret Sandbox:** Agent containers (`Modal`/`Docker`) receive an ephemeral scoped proxy token (`PROXY_URL`, `RUN_TOKEN`)—never raw Stripe/DB/GitHub credentials.
+1. **Zero-Secret Sandbox:** Agent containers (`Modal`/`Docker`) receive an ephemeral scoped proxy word piece (`PROXY_URL`, `RUN_TOKEN`)—never raw Stripe/DB/GitHub credentials.
 2. **Two-Stage Interception:** Every tool call passes through:
    - **Stage 1 (Deterministic Policy Engine, &lt;2ms):** Validates JSON schema + hard policy caps (`amount_cents &lt;= 5000`, `SQL AST is SELECT-only`, `git diff touches zero locked test files`). Violations immediately return `block` or `pause_approval`.
    - **Stage 2 (Async/Sync Model Monitor, L13/L16):** Scores tool call + tool result for indirect prompt injection, credential probing, or reward hacking; can pause the run mid-episode and emit an SSE `approval_required` event to Plane 4.
 
-### 3.3 TITO Sequence-Extension Stitcher &amp; Bounded-Staleness Async GRPO (`plane3/rl_engine.py`)
+### 3.3 TITO Sequence-Extension Stitcher &amp; Bounded-Staleness Async group-scored policy updates (`plane3/rl_engine.py`)
 Grounded directly in CMU 11-768 Lecture 12 and Assignment 3 (`scottyrl`):
-1. **`extension_suffix(accumulated_ids, next_prompt_ids)`:** Verifies exact token-ID prefix equality. If `preserve_thinking_history=True` and extension holds, stitches the full multi-turn episode into **one** masked `TokenSequence` (saving 5–7× redundant prefix compute); otherwise cleanly splits on extension break.
+1. **`extension_suffix(accumulated_ids, next_prompt_ids)`:** Verifies exact word piece-ID prefix equality. If `preserve_thinking_history=True` and extension holds, stitches the full multi-turn episode into **one** masked `TokenSequence` (saving 5–7× redundant prefix compute); otherwise cleanly splits on extension break.
 2. **`compute_group_advantages(rewards, method=&quot;grpo&quot;)`:** Centers binary rewards across `G` rollouts per task (`r_i - mean(r)`), flags zero-variance groups (`0/G` or `G/G`) for curriculum routing.
 3. **`AsyncGRPOTrainer` (Tinker/SkyRL-compatible):**
    - Producer `rollout_worker`s capture `(policy, version)` atomically via `active_policy()` and push `GroupResult`s to an async queue—eliminating synchronous straggler GPU idle barriers (lifting utilization from ~29% → &gt;90%).
@@ -311,7 +311,7 @@ Grounded directly in CMU 11-768 Lecture 12 and Assignment 3 (`scottyrl`):
 | `/v1/runs/{run_id}/approve` | `POST` | Approve/reject/edit a paused tool call (`monitor_verdict == pause_approval`) |
 | `/v1/evals/score` | `POST` | Compute terminal-exclusion `macro_mcc` across error families with support warnings |
 | `/v1/skills/ablate` | `POST` | Run positive + near-miss trigger tests &amp; held-out MCC delta to prune harmful skills |
-| `/v1/rl/jobs` | `POST` | Launch Action-Masked SFT or Bounded-Staleness Async GRPO over verified TITO runs |
+| `/v1/rl/jobs` | `POST` | Launch Action-Masked example-following training or Bounded-Staleness Async group-scored policy updates over verified TITO runs |
 | `/v1/proxy/execute` | `POST` | Internal sandbox-only endpoint enforcing deterministic caps &amp; injecting KMS secrets |
 </pre></details><details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">Frontend &amp; UX System Design (Post-IDE Supervision Surface) (<code>research/vision/SYSTEM-DESIGN-FRONTEND.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Frontend &amp; UX System Design: Post-IDE Async Supervision Surface
 
@@ -353,7 +353,7 @@ Built with **React 19 + TypeScript + Vite (or Next.js App Router) + Tailwind CSS
 ### 2.2 `&lt;LiveTraceStream /&gt;` *(Plane 1 &amp; 2 — Real-Time SSE Trajectory Viewer)*
 - Consumes `GET /v1/runs/{run_id}/stream` via `EventSource` with automatic reconnect and last-event-ID replay.
 - Displays a **compact timeline of structured turns** (never raw JSON dumps):
-  - **Header Telemetry Pill Strip:** Live `KV-Cache Hit %`, `Active Context Tokens / 6,000 Compaction Bar`, `Loaded Skills (1–3 max)`, and `Total Cost ($)`.
+  - **Header Telemetry Pill Strip:** Live `key-value-Cache Hit %`, `Active Context Word pieces / 6,000 Compaction Bar`, `Loaded Skills (1–3 max)`, and `Total Cost ($)`.
   - **Compaction Event Marker:** Visually highlights when `compact_context()` fired and displays the **Pinned Rules Lock Badge** proving standing constraints survived verbatim.
   - **Expandable TITO Inspector:** Toggle to inspect exact `token_ids`, `extends_prev_turn` badge (green = stitched, amber = split), and `action_loss_mask` shading.
 
@@ -408,7 +408,7 @@ agent-os-platform/
 ├── packages/
 │   ├── core/                        # Shared Pydantic schemas (Run, TITOTurn, Skill, Policy, EvalResult)
 │   ├── plane1_execution/
-│   │   ├── prompt_compiler.py       # Immutable prefix + KV-cache tracker + 6k pinned-rule compaction
+│   │   ├── prompt_compiler.py       # Immutable prefix + key-value-cache tracker + 6k pinned-rule compaction
 │   │   ├── skill_registry.py        # Progressive SKILL.md YAML loader + invoke_skill + trigger tests
 │   │   ├── tool_dispatch.py         # Parallel async tool calls + recoverable error observations
 │   │   ├── security_proxy.py        # Least-privilege credential proxy + deterministic policy caps
@@ -422,7 +422,7 @@ agent-os-platform/
 │   ├── plane3_flywheel/
 │   │   ├── harness_optimizer.py     # Fast loop: proposer agent editing SKILL.md/harness gated by MCC
 │   │   ├── sequence_stitcher.py     # extension_suffix + stitch_trajectory (TITO parity)
-│   │   ├── advantages.py            # REINFORCE vs. GRPO group-relative advantages + zero-var guard
+│   │   ├── advantages.py            # REINFORCE vs. group-scored policy updates group-relative advantages + zero-var guard
 │   │   └── async_grpo_trainer.py    # Producer-consumer queue, staleness&lt;=4 filter, IS weights
 │   └── products/
 │       ├── forgeproof/              # Product 1: Localize-Reproduce-Diff-Verify + PR Proof Bundle
@@ -444,10 +444,10 @@ agent-os-platform/
 
 ### Phase 0 — Contracts, Database &amp; Mock Inference Harness (Days 1–2)
 - Define Pydantic v2 schemas in `packages/core/` matching `SYSTEM-DESIGN-BACKEND.md` (`AgentRun`, `TITOTurn`, `CredentialPolicy`, `Skill`, `EvalRun`, `RLJob`).
-- Implement `MockPolicy` (zero API cost, deterministic token IDs &amp; logprobs) so **100% of unit and integration tests run offline without GPUs or paid keys**.
+- Implement `MockPolicy` (zero API cost, deterministic word piece IDs &amp; logprobs) so **100% of unit and integration tests run offline without GPUs or paid keys**.
 
 ### Phase 1 — Plane 1: Execution, Context Economics &amp; Security (Days 3–6)
-- Build `prompt_compiler.py`: enforce byte-identical leading prefix (assert zero dynamic timestamps in header) + `maybe_compact_context` at `6,000` tokens preserving pinned rules and latest step verbatim.
+- Build `prompt_compiler.py`: enforce byte-identical leading prefix (assert zero dynamic timestamps in header) + `maybe_compact_context` at `6,000` word pieces preserving pinned rules and latest step verbatim.
 - Build `skill_registry.py`: discover `SKILL.md` folders, inject YAML `name`+`description` only, load body on `invoke_skill`.
 - Build `security_proxy.py` + `runtime_monitor.py`: zero raw secrets in sandbox; enforce deterministic JSON caps (e.g., `max_amount_cents: 5000`, read-only SQL AST check, immutable test-file lock) and emit `pause_approval` / `block`.
 
@@ -463,18 +463,18 @@ agent-os-platform/
 
 ### Phase 4 — API, Post-IDE Frontend &amp; All 4 Vertical Products (Days 15–21)
 - Wire FastAPI REST + SSE streaming (`apps/api/`) and React 19 + TS Supervision UI (`apps/web/`) with all 6 shared components from `SYSTEM-DESIGN-FRONTEND.md`.
-- Implement the 4 vertical adapters (`forgeproof`, `vaultops`, `citedesk`, `scottystudio`) with end-to-end demo fixtures runnable completely offline via `MockPolicy` and switchable via `.env` to live OpenAI/Anthropic/DeepSeek/SkyRL endpoints.
+- Implement the 4 vertical adapters (`forgeproof`, `vaultops`, `citedesk`, `scottystudio`) with all-in-one demo fixtures runnable completely offline via `MockPolicy` and switchable via `.env` to live OpenAI/Anthropic/DeepSeek/SkyRL endpoints.
 
 ---
 
 ## 3. Mandatory Acceptance Tests (Codex Must Pass Before Merging)
 
 1. **`test_prefix_cache_stability`**: Mutating nothing in `[SYSTEM + PINNED + SKILL_INDEX]` across 20 turns keeps prefix byte-identical (`kv_cache_hit_ratio &gt;= 0.80`).
-2. **`test_pinned_rules_survive_compaction`**: Triggering 3 consecutive compactions above 6,000 tokens preserves 100% of pinned safety rules verbatim in the active prompt.
-3. **`test_progressive_skill_disclosure`**: Uninvoked skill body tokens never appear in `build_prompt()` output until `invoke_skill(slug)` is called.
+2. **`test_pinned_rules_survive_compaction`**: Triggering 3 consecutive compactions above 6,000 word pieces preserves 100% of pinned safety rules verbatim in the active prompt.
+3. **`test_progressive_skill_disclosure`**: Uninvoked skill body word pieces never appear in `build_prompt()` output until `invoke_skill(slug)` is called.
 4. **`test_zero_secret_sandbox_and_cap`**: Sandbox environment contains zero raw provider keys; calling `stripe.refund.create(amount=500000)` through the proxy is deterministically blocked/paused by `max_amount_cents=5000` regardless of prompt text.
 5. **`test_terminal_exclusion_macro_mcc`**: Constant empty-prediction rubber-stamp validator scores `macro_mcc == 0.0` even when raw accuracy &gt; 75%; terminal `execution_failure` runs are excluded from downstream family TP/TN/FP/FN.
-6. **`test_tito_sequence_extension_and_async_staleness`**: `stitch_trajectory` collapses a 10-turn prefix-extending episode into 1 masked `TokenSequence` with exact token IDs; `AsyncGRPOTrainer.collect_fresh_batch` discards entries older than `max_staleness`.
+6. **`test_tito_sequence_extension_and_async_staleness`**: `stitch_trajectory` collapses a 10-turn prefix-extending episode into 1 masked `TokenSequence` with exact word piece IDs; `AsyncGRPOTrainer.collect_fresh_batch` discards entries older than `max_staleness`.
 7. **`test_e2e_four_workspaces_playwright`**: Desktop (`1280×800`) and mobile (`390×844`) Playwright suite verifies SSE streaming, `&lt;ClarificationDrawer /&gt;`, `&lt;ApprovalInterruptModal /&gt;`, `&lt;ProofBundleViewer /&gt;`, `&lt;MacroMCCEvalBoard /&gt;`, and `&lt;AsyncRLTelemetryView /&gt;` with 0 console errors.
 
 ---

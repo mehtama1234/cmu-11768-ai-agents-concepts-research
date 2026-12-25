@@ -58,7 +58,7 @@
         </div>
 
         <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
-        <ul><li><strong>Asynchronous Producer-Consumer GRPO</strong>: Decoupling rollout workers from the trainer loop so GPUs stay utilized despite heavy-tailed straggler episodes.</li><li><strong>Prefix-Tree Packing (AReaL-DTA / ZoRRo)</strong>: Merging shared prefixes across a group of multi-turn rollouts into a tree so redundant context attention is computed once.</li></ul>
+        <ul><li><strong>Asynchronous Producer-Consumer group-scored policy updates</strong>: Decoupling rollout workers from the trainer loop so GPUs stay utilized despite heavy-tailed straggler episodes.</li><li><strong>Prefix-Tree Packing (AReaL-DTA / ZoRRo)</strong>: Merging shared prefixes across a group of multi-turn rollouts into a tree so redundant context attention is computed once.</li></ul>
         <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-12-rl-systems.txt</code> (SHA-256: <code>5e34e9b7aca64dbc…</code> · scope: <code>selected_sections_read</code>)</p>
         <ul><li>L12 slides (lecture-12-rl-systems.txt): Prefix trees compress multi-turn tau^2-bench rollouts 9.43x (AReaL-DTA / ZoRRo); overlapping inference and weight updates removes straggler idle time but requires staleness/off-policy corrections.</li><li>A3 ASSIGNMENT.md (`scottyrl/train/async_grpo.py`): Controlled ablations `p43_number_search_async_stale4_iw` vs. `p43_number_search_async_stale4_noiw`.</li></ul>
         <p><strong>Evidence boundaries:</strong> The local lab models synthetic heavy-tailed rollout durations; actual GPU utilization depends on hardware topology, weight-sync bandwidth, and environment latency.</p>

@@ -28,7 +28,7 @@ In multi-turn trajectories, `85.0%` of the text can be environment outputs that 
 - Group-relative binary outcome RL eliminates critic memory overhead but assigns uniform credit across all turns in a long episode unless paired with turn-level credit assignment.
 
 ## Code-Level Walkthrough (`raw-material/assignments/code/assignment-3/scottyrl/`)
-- **`scottyrl/advantages.py` (`compute_group_advantages(rewards, method)`):** Computes per-trajectory advantages over a group of `G` rollouts for one task, supporting raw `reinforce` (binary `0/1` reward) vs. group-centered `grpo` (`r_i - mean(r)`), isolating why uncentered `0/1` rewards stall on failed rollouts and why all-zero groups collapse gradient variance to `0`.
+- **`scottyrl/advantages.py` (`compute_group_advantages(rewards, method)`):** Computes per-trajectory advantages over a group of `G` rollouts for one task, supporting raw `reinforce` (binary `0/1` reward) vs. group-centered scoring (`r_i - mean(r)`), isolating why uncentered `0/1` rewards stall on failed rollouts and why all-zero groups collapse gradient variance to `0`.
 - **`scottyrl/train/sync.py` (`SyncTrainer`):** Implements `collect_batch(policy)` → `build_batch(groups)` → `update(seqs)` → `evaluate_now(policy)` over `Qwen/Qwen3.5-4B` (LoRA rank `32`) on Number Search and TextCraft-Synth.
 
 ## Primary arXiv Literature (Pinned from `raw-material/readings/arxiv-papers-digest.json`)

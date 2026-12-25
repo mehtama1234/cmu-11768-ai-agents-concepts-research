@@ -65,7 +65,7 @@ PLANE 3 · SELF-IMPROVING FLYWHEEL                    [Limit: feedback / support
 PLANE 2 · VERIFICATION, EVAL &amp; TITO TRACE PLANE      [Limit: incentive_or_proxy_gap]
   • Immutable TITO Trajectory Store (exact word piece IDs, logprobs, tool I/O, diffs)
   • Error-Family Macro-MCC Calibrated Judges (terminal exclusion; 0.000 on rubber-stamps)
-  • Test-Time Distillation Engine (Pass@k + Parallel-Distill-Refine + RTV)
+  • Test-Time Compression Engine (Pass@k + Parallel-Distill-Refine + RTV)
 --------------------------------------------------------------------------------
 PLANE 1 · EXECUTION, CONTEXT &amp; SECURITY PLANE        [Limit: boundary / waiting]
   • Ephemeral MicroVM / Container Sandboxes (Modal / Firecracker / Docker)
@@ -162,7 +162,7 @@ Clients (Web UI / CLI / GitHub App / Slack)
    ├──► [Plane 2: TITO Trace Store &amp; Eval Engine]
    │       ├── TITO Ingestion Pipeline (exact token_ids, sampling logprobs, action masks)
    │       ├── Terminal-Exclusion Macro-MCC Scorer (4+ error families; 0.000 on rubber-stamps)
-   │       └── Test-Time Distillation Engine (Pass@k, PDR summary distiller, RTV tournament)
+   │       └── Test-Time Compression Engine (Pass@k, PDR summary distiller, RTV tournament)
    │
    └──► [Plane 3: Self-Improving Flywheel Service]
            ├── Fast Loop: Proposer-Agent Harness &amp; SKILL.md Optimizer (gated by held-out MCC)
@@ -294,7 +294,7 @@ CREATE TABLE rl_jobs (
 ### 3.3 TITO Sequence-Extension Stitcher &amp; Bounded-Staleness Async group-scored policy updates (`plane3/rl_engine.py`)
 Grounded directly in CMU 11-768 Lecture 12 and Assignment 3 (`scottyrl`):
 1. **`extension_suffix(accumulated_ids, next_prompt_ids)`:** Verifies exact word piece-ID prefix equality. If `preserve_thinking_history=True` and extension holds, stitches the full multi-turn episode into **one** masked `TokenSequence` (saving 5–7× redundant prefix compute); otherwise cleanly splits on extension break.
-2. **`compute_group_advantages(rewards, method=&quot;grpo&quot;)`:** Centers binary rewards across `G` rollouts per task (`r_i - mean(r)`), flags zero-variance groups (`0/G` or `G/G`) for curriculum routing.
+2. **`compute_group_advantages(rewards, method=&quot;group&quot;)`:** Centers binary rewards across `G` rollouts per task (`r_i - mean(r)`), flags zero-variance groups (`0/G` or `G/G`) for curriculum routing.
 3. **`AsyncGRPOTrainer` (Tinker/SkyRL-compatible):**
    - Producer `rollout_worker`s capture `(policy, version)` atomically via `active_policy()` and push `GroupResult`s to an async queue—eliminating synchronous straggler GPU idle barriers (lifting utilization from ~29% → &gt;90%).
    - Learner `collect_fresh_batch` drops any `GroupResult` where `current_version - result.version &gt; max_staleness` (default `4`), applies off-policy importance weighting using exact TITO `sampling_logprobs`, runs `forward_backward` + `optim_step`, and publishes updated weights in-flight via `publish_policy()`.
@@ -451,13 +451,13 @@ agent-os-platform/
 - Build `skill_registry.py`: discover `SKILL.md` folders, inject YAML `name`+`description` only, load body on `invoke_skill`.
 - Build `security_proxy.py` + `runtime_monitor.py`: zero raw secrets in sandbox; enforce deterministic JSON caps (e.g., `max_amount_cents: 5000`, read-only SQL AST check, immutable test-file lock) and emit `pause_approval` / `block`.
 
-### Phase 2 — Plane 2: TITO Store, Macro-MCC Eval &amp; Distillation (Days 7–10)
+### Phase 2 — Plane 2: TITO Store, Macro-MCC Eval &amp; Compression (Days 7–10)
 - Build `tito_store.py`: persist exact `prompt_token_ids`, `output_token_ids`, `sampling_logprobs`, `action_loss_mask`, and `extends_prev_turn`.
 - Build `macro_mcc.py`: exact terminal-exclusion `macro_mcc` formula with `insufficient_support` flags; verify rubber-stamp predictor scores `0.000`.
 - Build `distillation.py`: `Pass@k` curve tracker + PDR summary distiller + RTV tournament voting.
 
 ### Phase 3 — Plane 3: Fast &amp; Slow Self-Improving Flywheel (Days 11–14)
-- Build `sequence_stitcher.py` (`extension_suffix`, `stitch_trajectory`) and `advantages.py` (`reinforce` vs. `grpo`).
+- Build `sequence_stitcher.py` (`extension_suffix`, `stitch_trajectory`) and `advantages.py` (`reinforce` vs. `group`).
 - Build `async_grpo_trainer.py` compatible with Tinker/SkyRL service interface (`forward_backward`, `optim_step`, `sample`), enforcing `max_staleness &lt;= 4` and off-policy importance weighting (verified offline with `MockPolicy`).
 - Build `harness_optimizer.py`: proposer loop that edits `SKILL.md` and promotes changes **only** when held-out `macro_mcc` strictly improves without regressions.
 

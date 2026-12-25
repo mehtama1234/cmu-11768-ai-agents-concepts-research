@@ -15,8 +15,8 @@
 
 In multi-turn trajectories, `85.0%` of the text can be environment outputs that the model cannot control, while raw `0/1` outcome rewards multiply every failed attempt by zero and give zero signal to push down bad moves.
 
-1. **Observation Loss Masking in Trajectory SFT (L8, A3):** Multi-turn logs interleave model actions with environment observations. Computing training error on observation pieces wastes capacity and teaches the model to invent fake tool outputs; masking observations restricts weight updates strictly to assistant choices.
-2. **Why Raw 0/1 REINFORCE Stalls on Failures (L9, A3):** With binary outcome reward `r in {0, 1}`, a failed timeout rollout multiplies the weight nudge by `0`, giving zero signal to suppress bad moves, while easy tasks (`95%` solve rate) dominate positive updates.
+1. **Observation Loss Masking in Trajectory SFT :** Multi-turn logs interleave model actions with environment observations. Computing training error on observation pieces wastes capacity and teaches the model to invent fake tool outputs; masking observations restricts weight updates strictly to assistant choices.
+2. **Why Raw 0/1 REINFORCE Stalls on Failures :** With binary outcome reward `r in {0, 1}`, a failed timeout rollout multiplies the weight nudge by `0`, giving zero signal to suppress bad moves, while easy tasks (`95%` solve rate) dominate positive updates.
 3. **Group-Relative Advantage Centering (L9, L11, A3):** Sampling `G` rollouts per task and centering against the group mean (`A_i = r_i - mean(r)`) turns failed rollouts on solvable tasks into negative updates and normalizes difficulty without training a separate value critic.
 4. **Zero-Variance Degeneracy (L9, L11):** When all `G` rollouts fail (`0%` pass) or all succeed (`100%` pass), every group-centered advantage is identically `0`, requiring curriculum, SFT warm-start, or denser shaping.
 

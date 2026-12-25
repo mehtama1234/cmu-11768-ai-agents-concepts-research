@@ -5,7 +5,7 @@
 - **Verified Local Sources:**
   - `raw-material/slides/text/lecture-03-long-context.txt` (54 pages — Quadratic input from linear history growth, KV-cache pricing, context compaction, sub-agent context isolation)
   - `raw-material/slides/text/lecture-01-agents.txt` (OpenClaw unapproved inbox-deletion failure after context compaction dropped a standing user rule)
-  - `raw-material/assignments/assignment-1/ASSIGNMENT.md` (Part 2.1 — `compact_context` triggered at `6,000` word-pieces on SWE-bench `django__django-15368`, keeping system/task and latest tool step verbatim)
+  - `raw-material/assignments/assignment-1/ASSIGNMENT.md` (Assignment — `compact_context` triggered at `6,000` word-pieces on SWE-bench `django__django-15368`, keeping system/task and latest tool step verbatim)
   - `analysis/why-ladder/kv_cache_prefix_and_context_compaction.json`
   - `experiments/results/summary.json` (`kv_prefix_and_compaction`)
 - **Verification Lab:** `labs/lab02_context_economics_and_compaction.py`
@@ -14,9 +14,9 @@
 
 Appending every tool output to the prompt across `T` turns forces the model to re-read `O(T^2)` total input word-pieces unless earlier prompt states are cached. Worse, summarizing old turns to stay under context limits can silently erase standing user rules unless those rules are pinned outside the summary.
 
-1. **Quadratic Prefill Economics (L3):** Linear per-turn history growth across `T` turns makes total billed input scale as `O(T^2)` when no prefix cache hits occur.
-2. **KV-Cache Prefix Stability (L3):** Provider prompt caching discounts repeated leading prefixes sharply (~`90%` read discount in standard pricing), but changing even one item near the top of the prompt (such as a live timestamp or dynamic system-prompt edit) invalidates the entire downstream cache.
-3. **Compaction & Constraint Survival (L1, A1 Part 2):** Summarizing old middle turns once context crosses a threshold (`6,000` word-pieces in A1) bounds prompt length, yet lossy summarization risks dropping standing user instructions (the OpenClaw inbox-deletion incident). Pinned system rules, task specs, and the latest tool step must stay verbatim outside the summarized prefix.
+1. **Quadratic Prefill Economics :** Linear per-turn history growth across `T` turns makes total billed input scale as `O(T^2)` when no prefix cache hits occur.
+2. **KV-Cache Prefix Stability :** Provider prompt caching discounts repeated leading prefixes sharply (~`90%` read discount in standard pricing), but changing even one item near the top of the prompt (such as a live timestamp or dynamic system-prompt edit) invalidates the entire downstream cache.
+3. **Compaction & Constraint Survival :** Summarizing old middle turns once context crosses a threshold (`6,000` word-pieces in A1) bounds prompt length, yet lossy summarization risks dropping standing user instructions (the OpenClaw inbox-deletion incident). Pinned system rules, task specs, and the latest tool step must stay verbatim outside the summarized prefix.
 4. **Sub-Agent Context Isolation (L1, L3):** Delegating noisy exploration sub-tasks to a sub-agent lets the sub-agent hold bulky intermediate traces and return only a compact summary to the parent context.
 
 ## Deterministic Verification Evidence (`labs/lab02_context_economics_and_compaction.py`)

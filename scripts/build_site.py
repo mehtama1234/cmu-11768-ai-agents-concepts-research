@@ -146,9 +146,9 @@ def page_shell(title: str, body: str, depth: int = 0) -> str:
     <div>
       <a href="{prefix}index.html">Start</a>
       <a href="{prefix}syllabus.html">Syllabus &amp; Readings</a>
-      <a href="{prefix}papers.html">Papers Matrix (61)</a>
-      <a href="{prefix}vision.html">Platform Vision</a>
-      <a href="{prefix}labs.html">Zero-GPU Labs</a>
+      <a href="{prefix}papers.html">Research Papers</a>
+      <a href="{prefix}vision.html">System Design</a>
+      <a href="{prefix}labs.html">Interactive Labs</a>
     </div>
     <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
   </nav>
@@ -289,15 +289,15 @@ def main() -> int:
       <h1>AI Agents from First Principles: Harness, Evals, RL Systems &amp; Trust</h1>
       <p>Evidence-pinned 5-Rung Why-Ladder and 3-Layer Plain-Language briefs covering all 30 sessions, 21 ingested slide decks, 75 syllabus readings, Assignments 1–3, and 6 deterministic zero-GPU verification labs.</p>
       <div class="desk-stats">
-        <div class="desk-stat"><strong>{len(packets)}</strong><span>Validated MML Briefs</span></div>
+        <div class="desk-stat"><strong>{len(packets)}</strong><span>Agent Mechanisms Unpacked</span></div>
         <div class="desk-stat"><strong>{slides_idx['slides_ingested']} / 21</strong><span>Slide Decks ({slides_idx['total_pages']} pages)</span></div>
         <div class="desk-stat"><strong>{syllabus['readings_count']}</strong><span>Pinned Syllabus Readings</span></div>
-        <div class="desk-stat"><strong>{labs_data['lab_count']}</strong><span>Zero-GPU Verification Labs</span></div>
+        <div class="desk-stat"><strong>{labs_data['lab_count']}</strong><span>Hands-On Agent Experiments</span></div>
       </div>
     </section>
     {"".join(theme_sections)}
     """
-    (SITE / "earlier-index.html").write_text(page_shell("Overview", index_body, depth=0), encoding="utf-8")
+    (SITE / "earlier-index.html").write_text(page_shell("How Agents Work", index_body, depth=0), encoding="utf-8")
 
     # 3. Syllabus & Readings page
     rows_html = []
@@ -355,11 +355,11 @@ def main() -> int:
         </article>
         """)
     labs_body = f"""
-    <h1>Zero-GPU Local Verification Labs</h1>
+    <h1>Hands-On Agent Experiments</h1>
     <p>Deterministic pure-Python experiments (<code>experiments/run_all.py</code>) verifying each CMU 11-768 theme's core mechanism and boundary condition.</p>
     <div class="desk-grid">{"".join(lab_cards)}</div>
     """
-    (SITE / "labs.html").write_text(page_shell("Zero-GPU Labs", labs_body, depth=0), encoding="utf-8")
+    (SITE / "labs.html").write_text(page_shell("Interactive Labs", labs_body, depth=0), encoding="utf-8")
 
     # 4b. Papers Matrix page (61 arXiv papers)
     papers_path = ROOT / "research" / "papers" / "papers-matrix.json"
@@ -385,7 +385,7 @@ def main() -> int:
         """
         (SITE / "papers.html").write_text(page_shell("Papers Matrix", papers_body, depth=0), encoding="utf-8")
 
-    # 4c. Platform Vision page (Multi-Product Company + Codex Handoff)
+    # 4c. System Design page (Multi-Product Company + Codex Handoff)
     vision_docs = [
         ("PLATFORM-NORTH-STAR.md", "Platform North Star (4-Plane Agent OS Substrate)"),
         ("PRODUCT-PORTFOLIO.md", "4 North-Star Vertical Products (ForgeProof · VaultOps · CiteDesk · ScottyStudio)"),
@@ -412,7 +412,7 @@ def main() -> int:
     </section>
     {"".join(v_cards)}
     """
-    (SITE / "vision.html").write_text(page_shell("Platform Vision", vision_body, depth=0), encoding="utf-8")
+    (SITE / "vision.html").write_text(page_shell("System Design", vision_body, depth=0), encoding="utf-8")
 
     # 5. Manifest with SHA-256 hashes
     manifest_files = {}

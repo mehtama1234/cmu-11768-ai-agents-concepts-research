@@ -16,7 +16,7 @@ Converting rollout IDs back to text and re-encoding them drifts from what the sa
 
 1. **ID-In, ID-Out (TITO, L12 & A3):** Text-to-ID encoding is one-to-one, but ID-to-text decoding is many-to-one. Passing rollouts as strings from inference to trainer causes re-encoding drift that corrupts off-policy probability ratios; passing exact piece IDs plus sampling log-probabilities preserves training-inference parity.
 2. **Sequence-Extension Stitching (L12 & A3):** When each turn's prompt strictly extends the previous prompt plus completion (`preserve_thinking_history: true`), an entire multi-turn episode stitches into **one** training sequence. Stripping prior `<think>` blocks breaks extension, forcing one separate sequence per turn (`7.15x` more processed work over `12` turns in `lab06`).
-3. **Prefix-Tree Packing (L12):** Merging shared multi-turn prefixes across a group of rollouts into a DFS prefix tree (`AReaL-DTA` / `ZoRRo`) compresses `tau^2-bench` rollouts by up to `9.43x` (up to `8.31x` vs. dense training).
+3. **Prefix-Tree Packing :** Merging shared multi-turn prefixes across a group of rollouts into a DFS prefix tree (`AReaL-DTA` / `ZoRRo`) compresses `tau^2-bench` rollouts by up to `9.43x` (up to `8.31x` vs. dense training).
 4. **Async Producer-Consumer GRPO (L12 & A3):** Heavy-tailed straggler episodes leave synchronous GPUs idle (`25.4%` utilization in `lab06` vs. `92.4%` with async overlap). Overlapping rollouts with weight updates removes GPU idle waste, provided staleness is bounded and corrected via importance weighting.
 
 ## Deterministic Verification Evidence (`labs/lab06_tito_sequence_extension_and_async_rl.py`)

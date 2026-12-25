@@ -21,8 +21,8 @@
 
 Generating `k` candidate solutions is cheap, so oracle `Pass@k` climbs toward `1.0`—yet an imperfect verifier with a non-zero false-accept rate caps which candidate gets picked, and flooding human reviewers with unverified diffs turns speed into an unreviewed backlog.
 
-1. **Pass@k Verifier Ceiling & Candidate Compression (L20):** Sampling `k` rollouts lifts oracle `Pass@k = 1 - (1-p)^k`, but an imperfect verifier with false-positive rate `r` caps selection accuracy at `p*q / (p*q + (1-p)*r)` (`0.600` ceiling vs. `1.000` oracle `Pass@64` in `lab08`). Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) break past naive best-of-N by conditioning later rollouts on summaries of earlier candidates.
-2. **Tree Search & Reversibility (L21):** Branching from intermediate states saves prefix replay cost over flat restarts, but requires cheap state snapshots or offline simulation—impossible on irreversible live actions.
+1. **Pass@k Verifier Ceiling & Candidate Compression :** Sampling `k` rollouts lifts oracle `Pass@k = 1 - (1-p)^k`, but an imperfect verifier with false-positive rate `r` caps selection accuracy at `p*q / (p*q + (1-p)*r)` (`0.600` ceiling vs. `1.000` oracle `Pass@64` in `lab08`). Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) break past naive best-of-N by conditioning later rollouts on summaries of earlier candidates.
+2. **Tree Search & Reversibility :** Branching from intermediate states saves prefix replay cost over flat restarts, but requires cheap state snapshots or offline simulation—impossible on irreversible live actions.
 3. **Workflows vs. Open Loops & Post-IDE UX (L14–L15):** Predictable pipelines belong in deterministic workflow graphs; ambiguous debugging belongs in open event-stream loops supervised via CLI, diffs, and trace logs.
 4. **Generation-Verification Asymmetry (L17–L19, L22):** *"Generation is cheap"* (Narasimhan, L22). When agents generate diffs faster than humans can audit them, upfront clarification, minimal scoped diffs, and attached verification proof govern real team velocity and trust.
 

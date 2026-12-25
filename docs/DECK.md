@@ -26,7 +26,7 @@ Agent Realities & Limits · Slide 02
 
 ## Five Agent Realities and Six Limits Govern Every System Choice
 
-Every design decision in `cmu-11768-ai-agents-concepts-research` resolves one of six fundamental limits.
+Every design decision in CMU 11-768: AI Agents resolves one of six fundamental limits.
 
 - **`boundary_constraint` (`lab01`, `lab07`):** Grammar masks enforce syntax (`41.5% → 87.0%`), while OS sandboxes + credential proxies + runtime monitors contain unsafe actions (`38.0% → 1.5%`).
 - **`waiting_or_movement` (`lab02`, `lab06`):** Stable KV-cache prefixes save `84.6%` prompt work; sequence stitching (`7.15x`) and async GRPO (`25.4% → 92.4%`) remove replay and straggler waits.

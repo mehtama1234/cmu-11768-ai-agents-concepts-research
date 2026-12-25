@@ -69,7 +69,7 @@ Sampling `k` attempts lifts oracle `Pass@k = 1 - (1-p)^k`, but an imperfect veri
 
 In `labs/lab08_trajectory_search_frameworks_and_trust.py`, oracle `Pass@64` reaches `1.0`, while a `15%` false-positive verifier caps selection at `0.6`. Dumping `40` bloated PRs/day clears `9` with a `31`-PR daily backlog, whereas `12` clarified, test-verified PRs clear with `0` backlog.
 
-## Reproducible Verification Ledger Across All 8 Agent Mechanisms
+## How Every Agent Experiment Tests Memory, Tools, and Training
 
 | # | Pillar (Plain Name) | Fundamental Limit | Key Verified Lab Result |
 | --- | --- | --- | --- |

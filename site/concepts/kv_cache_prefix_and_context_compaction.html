@@ -24,9 +24,9 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     <div>
       <a href="../earlier-index.html">Start</a>
       <a href="../syllabus.html">Syllabus &amp; Readings</a>
-      <a href="../papers.html">Papers Matrix (61)</a>
-      <a href="../vision.html">Platform Vision</a>
-      <a href="../labs.html">Zero-GPU Labs</a>
+      <a href="../papers.html">Research Papers</a>
+      <a href="../vision.html">System Design</a>
+      <a href="../labs.html">Interactive Labs</a>
     </div>
     <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
   </nav>
@@ -39,7 +39,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           <strong>Everyday Puzzle:</strong> Why does a thirty-step helper suddenly get slow and expensive, and why can summarizing its notes make it forget a clear safety rule?
         </div>
         <h2 class="section-title">Layer 1 · Everyday Answer</h2>
-        <div><span class="pill">notes</span><span class="pill">reuse</span><span class="pill">summary</span><span class="pill">rules</span><span class="pill">cost</span></div>
+        <div><span class="pill">notes</span><span class="pill">reuse</span><span class="pill">plain-language guide</span><span class="pill">rules</span><span class="pill">cost</span></div>
         <p>Every new step rereads all older notes, so total reading work grows fast. Keeping early notes unchanged lets the system reuse prior work and cut cost sharply. When you shrink old notes into a summary, pin strict rules outside the summary so they never vanish.</p>
         <p><strong>What changes the answer:</strong> If you edit a single line at the top of the notes every turn, reuse breaks and you pay full reading cost all over again.</p>
 
@@ -72,7 +72,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
         <h2 class="section-title">Layer 3 · Technical Terms &amp; Provenance</h2>
         <ul><li><strong>KV-Cache Prefix Stability</strong>: Keeping the leading tokens of a multi-turn prompt identical so cached key-value attention tensors are reused instead of recomputed.</li><li><strong>Context Compaction</strong>: Replacing older middle turns with a compact working summary while keeping the system prompt, task, and latest tool step verbatim.</li></ul>
         <p><strong>Pinned Source:</strong> <code>raw-material/slides/text/lecture-03-long-context.txt</code> (SHA-256: <code>203ecacaf29dee90…</code> · scope: <code>selected_sections_read</code>)</p>
-        <ul><li>L3 slides (lecture-03-long-context.txt): &#x27;Quadratic input from linear history growth&#x27;, KV-cache pricing comparisons, and production compaction designs.</li><li>L1 &amp; A1 Part 2.1: OpenClaw inbox-deletion failure after compaction dropped a user constraint; 6,000-token compaction trigger on django__django-15368.</li></ul>
+        <ul><li>L3 slides (lecture-03-long-context.txt): &#x27;Quadratic input from linear history growth&#x27;, KV-cache pricing comparisons, and production compaction designs.</li><li>Context management: OpenClaw inbox-deletion failure after compaction dropped a user constraint; 6,000-token compaction trigger on django__django-15368.</li></ul>
         <p><strong>Evidence boundaries:</strong> The local lab models fixed per-turn token increments and a 90% cache-read discount; real provider discounts and compaction compression ratios vary by task and model.</p>
         
   </main>

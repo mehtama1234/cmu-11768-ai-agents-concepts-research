@@ -5,7 +5,7 @@
 - **Verified Local Sources:**
   - `raw-material/slides/text/lecture-01-agents.txt` (39 pages — Agent loop, harness vs. model training)
   - `raw-material/slides/text/lecture-02-tool-use.txt` (60 pages — Tool definitions, chat-template encoding, PDA constrained decoding, programmatic tool calling)
-  - `raw-material/assignments/assignment-1/ASSIGNMENT.md` (Parts 1.1–1.3 and Part 3 — `Agent.build_prompt`, `Agent.run`, parallel tool calls with recoverable error observations, sandboxed `ChessAgent` + `run_python`)
+  - `raw-material/assignments/assignment-1/ASSIGNMENT.md` (Assignment — `Agent.build_prompt`, `Agent.run`, parallel tool calls with recoverable error observations, sandboxed `ChessAgent` + `run_python`)
   - `analysis/why-ladder/harness_vs_weights_loop.json`
   - `analysis/why-ladder/tool_protocols_and_constrained_decoding.json`
 - **Verification Lab:** `labs/lab01_harness_loops_and_tool_protocols.py`
@@ -14,10 +14,10 @@
 
 A language model only outputs text one step at a time and cannot run shell commands, inspect files, or recover from a malformed tool call on its own. Over a 30-turn task, even a `3%` unmasked formatting error compounds into `58.5%` episode crashes unless the surrounding harness enforces valid syntax and turns mistakes into readable feedback.
 
-1. **Harness-First Migration (L1):** Agents pair a language model with an outer observe-think-act loop (`ReAct`). Builders fix failures in the harness first (minutes of code edits) and fold recurring patterns into model weights later when training compute is justified.
-2. **Syntactic Boundaries via Constrained Decoding (L2):** Tool calls cross the boundary from free-form word-pieces to typed APIs. Pushdown-automaton (PDA) grammar masks track nested state across subword piece boundaries (where one piece can cross multiple grammar terminals). Lecture 2 states explicitly: *"Constraints ensure form—not truth, permissions, tool choice, or task success."*
-3. **Recoverable Tool Errors & Parallel Dispatch (A1 Part 1.3):** Rather than crashing the run on malformed JSON or unknown tool names, the harness converts tool-parsing errors into structured `tool` observations so the model can self-correct on the next turn.
-4. **Code as a Meta-Tool (L2, A1 Part 3):** Programmatic tool calling (`CodeAct` / sandboxed `run_python` in `ChessAgent`) combines loops, filtering, and multi-tool calls inside one sandboxed execution turn, cutting round-trip wait time and intermediate text bloat.
+1. **Harness-First Migration :** Agents pair a language model with an outer observe-think-act loop (`ReAct`). Builders fix failures in the harness first (minutes of code edits) and fold recurring patterns into model weights later when training compute is justified.
+2. **Syntactic Boundaries via Constrained Decoding :** Tool calls cross the boundary from free-form word-pieces to typed APIs. Pushdown-automaton (PDA) grammar masks track nested state across subword piece boundaries (where one piece can cross multiple grammar terminals). Lecture 2 states explicitly: *"Constraints ensure form—not truth, permissions, tool choice, or task success."*
+3. **Recoverable Tool Errors & Parallel Dispatch :** Rather than crashing the run on malformed JSON or unknown tool names, the harness converts tool-parsing errors into structured `tool` observations so the model can self-correct on the next turn.
+4. **Code as a Meta-Tool :** Programmatic tool calling (`CodeAct` / sandboxed `run_python` in `ChessAgent`) combines loops, filtering, and multi-tool calls inside one sandboxed execution turn, cutting round-trip wait time and intermediate text bloat.
 
 ## Deterministic Verification Evidence (`labs/lab01_harness_loops_and_tool_protocols.py`)
 - Across `200` simulated `30`-turn episodes (`labs/lab01_harness_loops_and_tool_protocols.py`), a `3%` unmasked parse error compounds to `41.5%` completion (`58.5%` crashes).

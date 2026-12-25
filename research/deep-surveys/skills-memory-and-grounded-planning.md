@@ -5,7 +5,7 @@
 - **Verified Local Sources:**
   - `raw-material/slides/text/lecture-04-memory-and-skills.txt` (46 pages — Episodic memory retrieval ExpeL/Synapse/Agent S, `SKILL.md` progressive disclosure, SkillsBench empirical gains and failure cases, automated skill induction Voyager/DreamCoder/Stitch/LILO, OpenHands PR-review skill loop)
   - `raw-material/slides/text/lecture-05-planning.txt` (48 pages — Plans vs. skills, revisable proposals, affordance grounding / SayCan value functions, Plan Mode approval gates)
-  - `raw-material/assignments/assignment-1/ASSIGNMENT.md` (Part 1.4 — Discover `SKILL.md`, parse YAML frontmatter, expose only name+description until `invoke_skill`)
+  - `raw-material/assignments/assignment-1/ASSIGNMENT.md` (Assignment — Discover `SKILL.md`, parse YAML frontmatter, expose only name+description until `invoke_skill`)
   - `analysis/why-ladder/progressive_disclosure_skills_and_induction.json`
   - `analysis/why-ladder/affordance_grounded_planning.json`
 - **Verification Lab:** `labs/lab03_skills_memory_and_grounded_planning.py`
@@ -15,9 +15,9 @@
 Loading every possible skill manual into the base prompt bloats context and crowds out relevant rules, while executing a fixed multi-step plan without checking live environment state breaks whenever the world shifts mid-run.
 
 1. **Progressive Disclosure (`SKILL.md`, L4 & A1 Part 1.4):** Only compact YAML `name` and `description` metadata live in the base system prompt; full skill instructions and scripts load on demand via `invoke_skill`.
-2. **SkillsBench Empirical Tradeoff (L4):** Focused skills lift average pass rate from `33.9%` to `50.5%`, and tasks with `1–3` skills improve more than tasks with `>=4` skills. Crucially, skills still **hurt on 13 of 87 tasks** by displacing a better default strategy.
-3. **Automated Skill Induction (L4):** Agents extract reusable parameterized workflows or code functions from verified past trajectories (Voyager, DreamCoder, Stitch, LILO, OpenHands post-PR failure analysis updating `SKILL.md`).
-4. **Plans as Revisable Affordance-Grounded Proposals (L5):** A skill is reusable across tasks, whereas a plan is a task-specific proposal that must be checked against what the environment can currently execute (affordances) and revised as observations arrive.
+2. **SkillsBench Empirical Tradeoff :** Focused skills lift average pass rate from `33.9%` to `50.5%`, and tasks with `1–3` skills improve more than tasks with `>=4` skills. Crucially, skills still **hurt on 13 of 87 tasks** by displacing a better default strategy.
+3. **Automated Skill Induction :** Agents extract reusable parameterized workflows or code functions from verified past trajectories (Voyager, DreamCoder, Stitch, LILO, OpenHands post-PR failure analysis updating `SKILL.md`).
+4. **Plans as Revisable Affordance-Grounded Proposals :** A skill is reusable across tasks, whereas a plan is a task-specific proposal that must be checked against what the environment can currently execute (affordances) and revised as observations arrive.
 
 ## Deterministic Verification Evidence (`labs/lab03_skills_memory_and_grounded_planning.py`)
 - For a `20`-skill catalog (`labs/lab03_skills_memory_and_grounded_planning.py`), progressive disclosure cuts base prompt size from `13,000` to `1,350` word-pieces (`89.6%` reduction).

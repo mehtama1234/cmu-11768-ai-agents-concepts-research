@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Platform Vision · CMU 11-768 Signal Desk</title>
+  <title>System Design · CMU 11-768 Signal Desk</title>
   <link rel="stylesheet" href="kit/tokens.css" />
   <link rel="stylesheet" href="reader.css" />
 <style id="s2s-house-kit">
@@ -24,9 +24,9 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     <div>
       <a href="earlier-index.html">Start</a>
       <a href="syllabus.html">Syllabus &amp; Readings</a>
-      <a href="papers.html">Papers Matrix (61)</a>
-      <a href="vision.html">Platform Vision</a>
-      <a href="labs.html">Zero-GPU Labs</a>
+      <a href="papers.html">Research Papers</a>
+      <a href="vision.html">System Design</a>
+      <a href="labs.html">Interactive Labs</a>
     </div>
     <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
   </nav>
@@ -113,7 +113,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **PR Proof Bundle** — every PR arrives with (1) the exact reproduction test that failed before the patch, (2) the minimal diff, (3) green execution trace, and (4) a 3-bullet human verification checklist.
 - **Compounding Moat:** Repo-specific `SKILL.md` induction (auto-pruned via regression checks) + private TITO coding trajectories graduated into fast, cheap repo-specialized LoRA weights via Async GRPO.
 - **90-Day MVP Wedge:** Automated bug-fix &amp; dependency-upgrade PR factory on GitHub with locked reproduction tests and &lt;150-line diff enforcement.
-- **Kill Criteria:** Kill if merged-PR reviewer time is not reduced by &gt;=40% vs. baseline Copilot/Claude Code PRs, or if test-tampering/escaped-defect rate exceeds 2%.
+- **When This Breaks:** Kill if merged-PR reviewer time is not reduced by &gt;=40% vs. baseline Copilot/Claude Code PRs, or if test-tampering/escaped-defect rate exceeds 2%.
 
 ---
 
@@ -125,7 +125,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **One-Click Risk-Tiered Approval Queue** — low-risk read/draft actions auto-execute; medium/high-risk mutations pause with exact before/after state diff and policy-check badge.
 - **Compounding Moat:** Enterprise-grade audit trails, pre-built deterministic policy proxies for top SaaS tools (Stripe, Salesforce, Jira, Zendesk, NetSuite), and zero-secret container compliance.
 - **90-Day MVP Wedge:** Support refund &amp; billing-reconciliation agent with hard proxy dollar caps, hybrid browser fallback for legacy ERP portals, and full audit logs.
-- **Kill Criteria:** Kill if unsafe policy-escape rate in red-team prompt-injection suites exceeds 0.5%, or if false-alarm approval interrupts exceed 15% of routine tickets.
+- **When This Breaks:** Kill if unsafe policy-escape rate in red-team prompt-injection suites exceeds 0.5%, or if false-alarm approval interrupts exceed 15% of routine tickets.
 
 ---
 
@@ -137,7 +137,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Post-IDE UX Differentiator:** **Split-Pane Evidence Dossier** — click any sentence in the report to jump straight to the highlighted primary filing/paper span with explicit *&quot;What Proof Does Not Establish&quot;* boundaries.
 - **Compounding Moat:** Private organizational knowledge graphs + verified multi-hop research trajectories + domain-specific calibrated rubrics.
 - **90-Day MVP Wedge:** SEC 10-K/10-Q + earnings-transcript + arXiv competitive intelligence desk with zero-ungrounded-claim gating.
-- **Kill Criteria:** Kill if ungrounded/hallucinated citation rate exceeds 1% on audited analyst memos, or if end-to-end memo verification takes analysts longer than writing the memo manually.
+- **When This Breaks:** Kill if ungrounded/hallucinated citation rate exceeds 1% on audited analyst memos, or if end-to-end memo verification takes analysts longer than writing the memo manually.
 
 ---
 
@@ -149,7 +149,7 @@ Each product below is built strictly as a **thin vertical configuration** on top
 - **Slow-Loop RL Engine:** One-click **Action-Masked SFT → Bounded-Staleness Async GRPO** (`SkyRL`/`Tinker`-compatible backend with `preserve_thinking_history`, sequence-extension stitching, prefix-tree packing, and staleness&lt;=4 importance weighting).
 - **Compounding Moat:** Owns the system of record for agent trajectories, rubrics, and post-training checkpoints across customer fleets.
 - **90-Day MVP Wedge:** TITO trace proxy + Macro-MCC Eval &amp; Harness Ablation Dashboard (zero-GPU value on Day 1), upselling managed Async GRPO LoRA specialization on Day 30.
-- **Kill Criteria:** Kill if customers cannot graduate at least 1 recurring harness failure mode into a faster/cheaper LoRA checkpoint with &gt;=10pp gain on held-out evals within 14 days.
+- **When This Breaks:** Kill if customers cannot graduate at least 1 recurring harness failure mode into a faster/cheaper LoRA checkpoint with &gt;=10pp gain on held-out evals within 14 days.
 </pre></details><details class="desk-card" style="margin-bottom:1rem" open><summary style="cursor:pointer;font-size:1.08rem;font-weight:700">Backend System Design (Postgres/TITO, Credential Proxy, Async GRPO) (<code>research/vision/SYSTEM-DESIGN-BACKEND.md</code>)</summary><pre style="white-space:pre-wrap;font-family:var(--font-sans,system-ui,sans-serif);font-size:0.88rem;margin-top:0.8rem"># Backend System Design: 4-Plane Agent OS Platform
 
 This document specifies the build-ready backend architecture powering all four products (`ForgeProof`, `VaultOps`, `CiteDesk`, `ScottyStudio`) from a single modular Python 3.12 + FastAPI + Postgres/ClickHouse/Object-Store + MicroVM codebase.

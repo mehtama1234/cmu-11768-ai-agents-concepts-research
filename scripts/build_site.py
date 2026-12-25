@@ -82,7 +82,7 @@ body {
 .desk-stat span { font-size: 0.82rem; color: #cfc5b7; font-family: var(--font-sans, system-ui, sans-serif); }
 .desk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .desk-card {
-  background: var(--surface, #fffdf9);
+  background: var(--surface, #fbf8f2);
   border: 1px solid var(--rule, #d8d0c3);
   border-radius: 10px;
   padding: 1.15rem 1.25rem;

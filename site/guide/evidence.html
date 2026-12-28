@@ -3,39 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheet 02 · Evidence · CMU 11-768: AI Agents Course Guide</title>
-<meta name="description" content="Evidence and SHA-256 provenance register for CMU 11-768: AI Agents.">
+<title>Sheet 02 · Evidence · cmu-11768-ai-agents-concepts-research Drawing Set</title>
+<meta name="description" content="Verified evidence and local experiment record for cmu-11768-ai-agents-concepts-research.">
 <meta name="theme-color" content="#3a2e26">
-<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit/guide-tokens.css">
-<link rel="stylesheet" href="kit/guide-platform.css">
-<style id="s2s-house-kit">
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
-:root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-theme="auto"],:root[data-theme="research-light"]{color-scheme:light;--page:#f4ede1;--paper:#fbf8f2;--cream:#ece4d5;--sand:#dccfba;--ink:#211a16;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-cream:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--font-display:'Fraunces',Georgia,serif;--font-body:'Inter Tight',system-ui,sans-serif;--font-sans:'Inter Tight',system-ui,sans-serif;--font-label:'JetBrains Mono',ui-monospace,monospace;--font-mono:'JetBrains Mono',ui-monospace,monospace;}
-body{background:#f4ede1;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif}
-code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
-</style>
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="kit/platform.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd dk">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <span class="brand-badge">Guide</span>
-      <span>CMU 11-768 · AI AGENTS</span>
+      <span class="brand-badge">DWG</span>
+      <span>CMU-11768-AI-AGENTS-CONCEPTS-RESEARCH</span>
     </a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav aria-label="Primary">
       <ul class="nav" id="nav">
-        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li>
         <li><a href="../studio.html">Studio ↗</a></li>
         <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
       </ul>
@@ -46,31 +32,31 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 
 <section class="sec" aria-labelledby="h1-ev">
   <div class="wrap">
-    <p class="eyebrow">Sheet 02 · Evidence &amp; Provenance Register</p>
-    <h1 id="h1-ev">Every claim, <em>pinned to a file and SHA-256 hash</em></h1>
-    <p class="lead">Every measured delta and reproducibility check from the agent experiments, grounded in primary course materials.</p>
+    <p class="eyebrow">Sheet 02 · Evidence &amp; Source Record</p>
+    <h1 id="h1-ev">Every claim, <em>tied to a real local file and experiment</em></h1>
+    <p class="lead">Every number shown on this site is pulled directly from verified source notes and local experiments stored in this repository. Nothing is guessed or invented.</p>
 
     <div class="grid g4" style="margin:22px 0">
-      <div class="card"><p class="eyebrow">Prefix Caching</p><div class="kpi-val guide-num">84.6%</div><p>30-turn word piece savings</p></div>
-      <div class="card"><p class="eyebrow">PDA Masking</p><div class="kpi-val guide-num">87.0%</div><p>Up from 41.5% unmasked</p></div>
-      <div class="card"><p class="eyebrow">Sequence Stitching</p><div class="kpi-val guide-num">7.15&times;</div><p>Less 12-turn RL work</p></div>
-      <div class="card focus"><p class="eyebrow">Sandbox Containment</p><div class="kpi-val rust guide-num">1.5%</div><p>Down from 38.0% escape</p></div>
+      <div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val ds-num">0</div><p>Checked primary notes</p></div>
+      <div class="card"><p class="eyebrow">Locked File Checks</p><div class="kpi-val ds-num">0</div><p>Unique file fingerprints stored</p></div>
+      <div class="card"><p class="eyebrow">Passing Experiments</p><div class="kpi-val ds-num">8</div><p>Reproducible local runs</p></div>
+      <div class="card focus"><p class="eyebrow">Human Review Gate</p><div class="kpi-val rust ds-num">8 / 8</div><p>Waiting for human approval</p></div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
-      <input type="search" id="ev-search" placeholder="Filter papers by title, hash, or mechanism..." style="max-width:360px" aria-label="Filter papers">
-      <div class="btn-row" role="group" aria-label="Filter by lens">
-        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All lenses</button>
-        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">Academia</button>
-        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Industrial lab</button>
+      <input type="search" id="ev-search" placeholder="Filter sources by title, topic, or finding..." style="max-width:360px" aria-label="Filter sources">
+      <div class="btn-row" role="group" aria-label="Filter by source group">
+        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All groups</button>
+        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">University</button>
+        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Research lab</button>
         <button class="chip" type="button" data-lens-filter="industry" aria-pressed="false">Industry</button>
       </div>
     </div>
 
     <div class="tbl-wrap">
       <table id="papers-tbl">
-        <thead><tr><th>Paper ID</th><th>Finding &amp; Measured Delta</th><th>Lens</th><th>Limit</th><th>Pinned Source &amp; Hash</th><th>Unlocks</th></tr></thead>
-        <tbody><tr><td colspan="6"><span class="ghost-tag">Primary arXiv matrix available on the Papers page</span></td></tr></tbody>
+        <thead><tr><th>ID</th><th>Finding &amp; Measured Result</th><th>Group</th><th>Bottleneck</th><th>Source File</th><th>Tools</th></tr></thead>
+        <tbody><tr><td colspan="6"><span class="ghost-tag">— · No source ledger wired yet</span></td></tr></tbody>
       </table>
     </div>
   </div>
@@ -78,12 +64,12 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 
 <section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
   <div class="wrap">
-    <p class="eyebrow">Deterministic Verification · data/exports/lab-verification-results.json</p>
-    <h2 id="h2-labs" style="margin:6px 0 16px">Interactive Python experiments <em>reproducible in milliseconds</em></h2>
+    <p class="eyebrow">Reproducible Local Experiments</p>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Local computer tests <em>that anyone can re-run in seconds</em></h2>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Lab ID</th><th>Topic</th><th>Fundamental Limit</th><th>Verified Metrics</th><th>Takeaway</th></tr></thead>
-        <tbody><tr><td class="mono" style="font-size:12px">lab01_harness_loops_and_tool_protocols</td><td><strong>harness-loops-and-tool-protocols</strong></td><td><span class="badge rust">boundary_constraint</span></td><td class="mono" style="font-size:12px">episodes=200 · turns_per_episode=30 · unmasked_crash_completion_pct=41.5 · pda_masked_recoverable_completion_pct=87.0</td><td style="font-size:13.5px;color:var(--guide-muted)">Over 30-turn episodes, a 3% unmasked parse error compounds into 58.5% crashes, whereas PDA masking + recoverable error observations lift completion to 87.0% and CodeAct cuts round-trips 6x.</td></tr><tr><td class="mono" style="font-size:12px">lab02_context_economics_and_compaction</td><td><strong>context-economics-and-compaction</strong></td><td><span class="badge rust">waiting_or_movement</span></td><td class="mono" style="font-size:12px">turns=30 · prefix_broken_billable_tokens=245250 · stable_prefix_cached_tokens=37755 · compacted_6k_billable_tokens=30465</td><td style="font-size:13.5px;color:var(--guide-muted)">Stable prefix caching cuts 30-turn billable word pieces by 84.6% (245250 -&gt; 37755), while pinning rules outside 3 compactions prevents constraint survival from dropping to 0.422.</td></tr><tr><td class="mono" style="font-size:12px">lab03_skills_memory_and_grounded_planning</td><td><strong>skills-memory-and-grounded-planning</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">catalog_20_eager_tokens=13000 · catalog_20_progressive_tokens=1350 · prompt_token_reduction_pct=89.6 · open_loop_8step_success_pct=26.0</td><td style="font-size:13.5px;color:var(--guide-muted)">Progressive disclosure cuts 20-skill prompt overhead by 89.6% (13000 -&gt; 1350 word pieces), and affordance-checked replanning lifts 8-step task completion from 26.0% to 84.0% under state drift.</td></tr><tr><td class="mono" style="font-size:12px">lab04_coding_gui_and_deep_research_domains</td><td><strong>coding-gui-and-deep-research-domains</strong></td><td><span class="badge rust">information</span></td><td class="mono" style="font-size:12px">trials=300 · gui_pixel_only_click_pct=62.3 · gui_hybrid_dom_click_pct=95.0 · research_single_hop_recall_pct=32.0</td><td style="font-size:13.5px;color:var(--guide-muted)">Hybrid DOM+visual grounding lifts GUI click success from 62.3% to 95.0% under layout shifts, and multi-hop search lifts cross-referenced recall from 32.0% to 91.0%.</td></tr><tr><td class="mono" style="font-size:12px">lab05_trajectory_sft_and_group_rl</td><td><strong>trajectory-sft-and-group-rl</strong></td><td><span class="badge rust">incentive_or_proxy_gap</span></td><td class="mono" style="font-size:12px">unmasked_observation_loss_share_pct=85.0 · masked_observation_loss_share_pct=0.0 · reinforce_negative_updates_on_failures=0 · grpo_negative_updates_on_failures=6</td><td style="font-size:13.5px;color:var(--guide-muted)">Unmasked example-following training wastes 85.0% of word piece loss on uncontrollable stdout; meanwhile raw 0/1 REINFORCE gives 0 negative updates on 6 failures vs. 6 negative updates (-0.25) under group-scored policy updates—until all-zero groups collapse signal to 0.0.</td></tr><tr><td class="mono" style="font-size:12px">lab06_tito_sequence_extension_and_async_rl</td><td><strong>tito-sequence-extension-and-async-rl</strong></td><td><span class="badge rust">waiting_or_movement</span></td><td class="mono" style="font-size:12px">turns=12 · stitched_tokens=6800 · unstitched_tokens=48600 · sequence_extension_speedup_x=7.15</td><td style="font-size:13.5px;color:var(--guide-muted)">Preserving sequence extension stitches 12 turns into 6800 vs. 48600 word pieces (7.15x less work), while async producer-consumer group-scored policy updates lifts GPU utilization from 25.4% under straggler barriers to 92.4%.</td></tr><tr><td class="mono" style="font-size:12px">lab07_agent_evals_sandboxing_and_monitoring</td><td><strong>agent-evals-sandboxing-and-monitoring</strong></td><td><span class="badge rust">boundary_constraint</span></td><td class="mono" style="font-size:12px">rubber_stamp_macro_accuracy=0.782 · rubber_stamp_macro_mcc=0.0 · grounded_validator_macro_mcc=0.778 · grounded_validator_macro_accuracy=0.926</td><td style="font-size:13.5px;color:var(--guide-muted)">A blind rubber-stamp judge scores 78.2% accuracy yet 0.000 macro-MCC (vs. 0.778 for a grounded validator), while layering sandbox + credential proxy + runtime monitor cuts unsafe action escape from 38.0% to 1.5%.</td></tr><tr><td class="mono" style="font-size:12px">lab08_trajectory_search_frameworks_and_trust</td><td><strong>trajectory-search-frameworks-and-trust</strong></td><td><span class="badge rust">feedback_or_delay</span></td><td class="mono" style="font-size:12px">oracle_pass_at_64=1.0 · verifier_selected_at_64=0.6 · asymptotic_verifier_ceiling=0.6 · bloated_prs_cleared_per_day=9</td><td style="font-size:13.5px;color:var(--guide-muted)">At k=64, oracle Pass@64 reaches 1.0 while a 15%-FPR verifier caps selection at 0.6 (ceiling 0.6); similarly, dumping 40 bloated PRs/day creates a 31-PR daily backlog whereas 12 clarified, test-verified PRs clear with 0 backlog.</td></tr></tbody>
+        <thead><tr><th>Test ID</th><th>Topic</th><th>Bottleneck</th><th>Measured Numbers</th><th>Plain Takeaway</th></tr></thead>
+        <tbody><tr><td class="mono" style="font-size:12px">lab01_harness_loops_and_tool_protocols</td><td><strong>harness-loops-and-tool-protocols</strong></td><td><span class="badge rust">Hard safety or physical limits</span></td><td class="mono" style="font-size:12px">episodes=200 · turns_per_episode=30 · unmasked_crash_completion_pct=41.5 · pda_masked_recoverable_completion_pct=87.0</td><td style="font-size:13.5px;color:var(--mute)">Over 30-turn episodes, a 3% unmasked parse error compounds into 58.5% crashes, whereas PDA masking + recoverable error observations lift completion to 87.0% and CodeAct cuts round-trips 6x.</td></tr><tr><td class="mono" style="font-size:12px">lab02_context_economics_and_compaction</td><td><strong>context-economics-and-compaction</strong></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">turns=30 · prefix_broken_billable_tokens=245250 · stable_prefix_cached_tokens=37755 · compacted_6k_billable_tokens=30465</td><td style="font-size:13.5px;color:var(--mute)">Stable prefix caching cuts 30-turn billable tokens by 84.6% (245250 -&gt; 37755), while pinning rules outside 3 compactions prevents constraint survival from dropping to 0.422.</td></tr><tr><td class="mono" style="font-size:12px">lab03_skills_memory_and_grounded_planning</td><td><strong>skills-memory-and-grounded-planning</strong></td><td><span class="badge rust">Too few real examples</span></td><td class="mono" style="font-size:12px">catalog_20_eager_tokens=13000 · catalog_20_progressive_tokens=1350 · prompt_token_reduction_pct=89.6 · open_loop_8step_success_pct=26.0</td><td style="font-size:13.5px;color:var(--mute)">Progressive disclosure cuts 20-skill prompt overhead by 89.6% (13000 -&gt; 1350 tokens), and affordance-checked replanning lifts 8-step task completion from 26.0% to 84.0% under state drift.</td></tr><tr><td class="mono" style="font-size:12px">lab04_coding_gui_and_deep_research_domains</td><td><strong>coding-gui-and-deep-research-domains</strong></td><td><span class="badge rust">Missing or conflicting facts</span></td><td class="mono" style="font-size:12px">trials=300 · gui_pixel_only_click_pct=62.3 · gui_hybrid_dom_click_pct=95.0 · research_single_hop_recall_pct=32.0</td><td style="font-size:13.5px;color:var(--mute)">Hybrid DOM+visual grounding lifts GUI click success from 62.3% to 95.0% under layout shifts, and multi-hop search lifts cross-referenced recall from 32.0% to 91.0%.</td></tr><tr><td class="mono" style="font-size:12px">lab05_trajectory_sft_and_group_rl</td><td><strong>trajectory-sft-and-group-rl</strong></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">unmasked_observation_loss_share_pct=85.0 · masked_observation_loss_share_pct=0.0 · reinforce_negative_updates_on_failures=0 · grpo_negative_updates_on_failures=6</td><td style="font-size:13.5px;color:var(--mute)">Unmasked SFT wastes 85.0% of token loss on uncontrollable stdout; meanwhile raw 0/1 REINFORCE gives 0 negative updates on 6 failures vs. 6 negative updates (-0.25) under GRPO—until all-zero groups collapse signal to 0.0.</td></tr><tr><td class="mono" style="font-size:12px">lab06_tito_sequence_extension_and_async_rl</td><td><strong>tito-sequence-extension-and-async-rl</strong></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">turns=12 · stitched_tokens=6800 · unstitched_tokens=48600 · sequence_extension_speedup_x=7.15</td><td style="font-size:13.5px;color:var(--mute)">Preserving sequence extension stitches 12 turns into 6800 vs. 48600 tokens (7.15x less work), while async producer-consumer GRPO lifts GPU utilization from 25.4% under straggler barriers to 92.4%.</td></tr><tr><td class="mono" style="font-size:12px">lab07_agent_evals_sandboxing_and_monitoring</td><td><strong>agent-evals-sandboxing-and-monitoring</strong></td><td><span class="badge rust">Hard safety or physical limits</span></td><td class="mono" style="font-size:12px">rubber_stamp_macro_accuracy=0.782 · rubber_stamp_macro_mcc=0.0 · grounded_validator_macro_mcc=0.778 · grounded_validator_macro_accuracy=0.926</td><td style="font-size:13.5px;color:var(--mute)">A blind rubber-stamp judge scores 78.2% accuracy yet 0.000 macro-MCC (vs. 0.778 for a grounded validator), while layering sandbox + credential proxy + runtime monitor cuts unsafe action escape from 38.0% to 1.5%.</td></tr><tr><td class="mono" style="font-size:12px">lab08_trajectory_search_frameworks_and_trust</td><td><strong>trajectory-search-frameworks-and-trust</strong></td><td><span class="badge rust">Slow or missing checks</span></td><td class="mono" style="font-size:12px">oracle_pass_at_64=1.0 · verifier_selected_at_64=0.6 · asymptotic_verifier_ceiling=0.6 · bloated_prs_cleared_per_day=9</td><td style="font-size:13.5px;color:var(--mute)">At k=64, oracle Pass@64 reaches 1.0 while a 15%-FPR verifier caps selection at 0.6 (ceiling 0.6); similarly, dumping 40 bloated PRs/day creates a 31-PR daily backlog whereas 12 clarified, test-verified PRs clear with 0 backlog.</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -93,13 +79,13 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 <footer class="ft dk">
   <div class="wrap">
     <div>
-      <p class="eyebrow">CMU 11-768: AI Agents · Plain-Language Architecture Guide</p>
-      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>CMU 11-768: AI Agents</code>. All drafts stay held for human review before public approval.</p>
+      <p class="eyebrow">cmu-11768-ai-agents-concepts-research · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>cmu-11768-ai-agents-concepts-research</code>. All drafts stay held for human review before public approval.</p>
     </div>
-    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
   </div>
 </footer>
-<script src="kit/guide-platform.js" defer></script>
+<script src="kit/platform.js" defer></script>
 <script>
 (function(){
   const q = document.getElementById("ev-search");

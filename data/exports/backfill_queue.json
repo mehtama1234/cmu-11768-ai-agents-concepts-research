@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T08:11:18+00:00",
+  "generated_at": "2026-12-28T08:11:05+00:00",
   "domain_id": "cmu-11768-ai-agents-concepts-research",
   "source_type": "course",
   "drive_subfolder": "cmu-11768-ai-agents-concepts-research",
   "files_scanned": 66,
   "new_files": 0,
-  "changed_files": 0,
-  "unchanged_files": 66,
+  "changed_files": 8,
+  "unchanged_files": 58,
   "existing_mml_packets": 8,
   "cluster_count": 5,
   "wave_size": 4,
@@ -14,9 +14,9 @@
     {
       "wave": 1,
       "clusters": [
+        "research-deep-surveys",
         "raw-material",
         "analysis",
-        "research-deep-surveys",
         "research-vision"
       ]
     },
@@ -28,6 +28,31 @@
     }
   ],
   "clusters": [
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 42.9,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/agent-evals-sandboxing-and-monitoring.md",
+        "research/deep-surveys/coding-gui-and-deep-research-domains.md",
+        "research/deep-surveys/context-economics-and-compaction.md",
+        "research/deep-surveys/harness-loops-and-tool-protocols.md",
+        "research/deep-surveys/skills-memory-and-grounded-planning.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/agent-evals-sandboxing-and-monitoring.md",
+        "research/deep-surveys/coding-gui-and-deep-research-domains.md",
+        "research/deep-surveys/context-economics-and-compaction.md",
+        "research/deep-surveys/harness-loops-and-tool-protocols.md",
+        "research/deep-surveys/skills-memory-and-grounded-planning.md",
+        "research/deep-surveys/tito-sequence-extension-and-async-rl.md",
+        "research/deep-surveys/trajectory-search-frameworks-and-trust.md",
+        "research/deep-surveys/trajectory-sft-and-group-rl.md"
+      ]
+    },
     {
       "cluster": "raw-material",
       "file_count": 32,
@@ -111,31 +136,6 @@
         "analysis/why-ladder/tool_protocols_and_constrained_decoding.md",
         "analysis/why-ladder/trajectory_sft_action_masking.md",
         "analysis/why-ladder/tree_search_and_simulation_in_environments.md"
-      ]
-    },
-    {
-      "cluster": "research-deep-surveys",
-      "file_count": 8,
-      "new_or_changed": 0,
-      "total_kb": 42.9,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "research/deep-surveys/agent-evals-sandboxing-and-monitoring.md",
-        "research/deep-surveys/coding-gui-and-deep-research-domains.md",
-        "research/deep-surveys/context-economics-and-compaction.md",
-        "research/deep-surveys/harness-loops-and-tool-protocols.md",
-        "research/deep-surveys/skills-memory-and-grounded-planning.md"
-      ],
-      "all_files": [
-        "research/deep-surveys/agent-evals-sandboxing-and-monitoring.md",
-        "research/deep-surveys/coding-gui-and-deep-research-domains.md",
-        "research/deep-surveys/context-economics-and-compaction.md",
-        "research/deep-surveys/harness-loops-and-tool-protocols.md",
-        "research/deep-surveys/skills-memory-and-grounded-planning.md",
-        "research/deep-surveys/tito-sequence-extension-and-async-rl.md",
-        "research/deep-surveys/trajectory-search-frameworks-and-trust.md",
-        "research/deep-surveys/trajectory-sft-and-group-rl.md"
       ]
     },
     {
